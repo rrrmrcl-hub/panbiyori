@@ -183,13 +183,10 @@ h1, h2, h3, p { margin: 0; }
 }
 .menu__card:active { transform: scale(.96); }
 .menu__icon {
-  display: grid; place-items: center;
-  width: 58px; height: 58px; border-radius: 50%;
-  background: rgba(255, 255, 255, .75);
-  color: var(--brown);
+  width: 76px; height: 68px;
+  object-fit: contain;
   margin-bottom: 6px;
 }
-.menu__card .icon { width: 32px; height: 32px; }
 .menu__title { font-size: 17px; font-weight: 700; color: var(--brown-dark); line-height: 1.4; }
 .menu__sub { font-size: 13px; color: var(--text-sub); }
 

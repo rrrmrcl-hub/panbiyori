@@ -103,7 +103,7 @@
           ${MENUS.map((m) => `
             <li>
               <a class="menu__card" href="${m.route}" style="--tint:${m.color}">
-                <span class="menu__icon">${icon(m.icon)}</span>
+                <img class="menu__icon" src="img/icons/${m.icon}.png" alt="" decoding="async">
                 <span class="menu__title">${m.title}</span>
                 <span class="menu__sub">${m.sub}</span>
               </a>
