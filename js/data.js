@@ -23,6 +23,8 @@ const CHARACTERS = [
     talk: 'パンの歴史や文化のお話なら、本を読んで調べておきましたよ。' },
   { id: 'koneko',    name: 'こねこシェフ',     role: '一緒にパン作りを楽しむ仲間',     img: 'img/chara/koneko.png', round: true,
     talk: 'めん棒を持って準備ばんたん！いっしょに楽しもうにゃ。' },
+  { id: 'meru',      name: 'メルちゃん',       role: '遊び好きでいたずら好きな犬', img: 'img/meru/meru_normal.png',
+    talk: 'パンのいいにおいがするワン！ いっしょに遊ぼう！' },
   { id: 'hiyoko',    name: 'ひよこさん',       role: 'みんなの応援係',           img: 'img/chara/hiyoko.png', round: true,
     talk: 'がんばるみんなを応援してるよ！' }
 ];
@@ -93,3 +95,15 @@ const COLUMN_CATEGORIES = {
   other:     { name: 'パンの読みもの', icon: 'recipe',     intro: 'パンにまつわる読みものです。ほっとひと息つきながら読んでみてくださいね。',
                tip: 'パンは焼き上がったら網にのせて冷ましましょう。底が湿らず、おいしさが長持ちします。' }
 };
+
+/* メルちゃん（公式サブキャラクター）のポーズ
+   画像は img/meru/ にあり、いただいたポーズ集から1つずつ透過PNGで切り抜いたもの */
+const MERU_POSES = {
+  normal: 'おすわり', run: '走る', bread: 'クロワッサンを抱える', lie: '寝そべる', sleep: 'お昼寝',
+  basket: 'パンを見つけて喜ぶ', play: 'ボール遊び', happy: '食パンを持って喜ぶ', tail: 'しっぽを振る',
+  chef: 'コック帽', mix: 'ボウルでいたずら', peek: '袋からひょこっと覗く'
+};
+const MERU_SAYS = [
+  'パンのいいにおいがするワン！', 'いっしょに遊ぼうよ！', 'つまみ食いは…ちょっとだけ！',
+  'こむぎ先生には内緒だよ', 'しっぽがとまらないワン！', 'メロンパン、どこかな？'
+];

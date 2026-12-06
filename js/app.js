@@ -6,6 +6,8 @@
   'use strict';
 
   const app = document.getElementById('app');
+  const head = document.getElementById('apphead');
+  let headTitle = null;   // null のときはホーム（大きいヘッダー）
 
   /* ---------- 小さな道具 ---------- */
   const charaById = (id) => CHARACTERS.find((c) => c.id === id);
@@ -32,6 +34,17 @@
   // キャラクター画像（丸枠キャラにも対応）
   const charaImg = (c, cls = '') =>
     `<img class="chara ${c.round ? 'chara--round' : ''} ${cls}" src="${c.img}" alt="${esc(c.name)}" loading="lazy" decoding="async">`;
+
+  // メルちゃん（pose：img/meru/meru_〇〇.png、anim：動き方）
+  const meru = (pose, cls = '', anim = '') =>
+    `<img class="meru ${anim ? 'meru--' + anim : ''} ${cls}" src="img/meru/meru_${pose}.png" alt="メルちゃん（${esc(MERU_POSES[pose] || '')}）" decoding="async">`;
+
+  // 読みもの用の写真（ウィキメディア・コモンズ。撮影者とライセンスは data/photo-credits.json）
+  let photoCredits = {};
+  fetch('data/photo-credits.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column')) route(true); })
+    .catch(() => {});
 
   // 難易度を★で表示
   const stars = (n) =>
@@ -108,7 +121,9 @@
     const cat = catOf(it);
     return `
       <a class="col-card" href="#column-${esc(it.id)}">
-        <img class="col-card__icon" src="img/icons/${cat.icon}.png" alt="" loading="lazy" decoding="async">
+        ${photoCredits[it.category] || photoCredits.other
+          ? `<img class="col-card__photo" src="${(photoCredits[it.category] || photoCredits.other).file}" alt="" loading="lazy" decoding="async">`
+          : `<img class="col-card__icon" src="img/icons/${cat.icon}.png" alt="" loading="lazy" decoding="async">`}
         <span class="col-card__body">
           <span class="col-card__cat">${esc(cat.name)}</span>
           <span class="col-card__title">${esc(it.title)}</span>
@@ -126,8 +141,9 @@
   function columnsEmpty() {
     return `
       <div class="col-empty">
-        ${charaImg(charaById('komugi'), 'col-empty__chara')}
-        <p class="bubble bubble--small">新しい読みものを準備しています。2日ごとに届くので、楽しみに待っていてくださいね。</p>
+        ${columnsState === 'loading' && !(columns.items || []).length
+          ? `${meru('run', 'col-empty__meru', 'trot')}<p class="bubble bubble--small">読みものを取りに行っています…</p>`
+          : `${meru('sleep', 'col-empty__meru', 'sleep')}<p class="bubble bubble--small">新しい読みものを準備しています。2日ごとに届くので、メルちゃんとお昼寝しながら待っていてくださいね。</p>`}
       </div>`;
   }
 
@@ -139,10 +155,6 @@
     const komugi = charaById('komugi');
 
     app.innerHTML = `
-      <header class="hero">
-        <img class="hero__logo" src="img/brand/header.png" alt="パン日和（ぱんびより）作る・知る・記録する パン作りがもっと楽しくなるアプリ">
-      </header>
-
       <section class="greet" aria-label="こむぎ先生のあいさつ">
         ${charaImg(komugi, 'greet__chara')}
         <div class="bubble">
@@ -157,6 +169,7 @@
         <div class="pick__visual">
           ${charaImg(pc, 'pick__chara')}
           <span class="badge badge--illust">イラスト</span>
+          ${meru('peek', 'pick__meru', 'peek')}
         </div>
         <div class="pick__body">
           <h3 class="pick__name">${esc(pick.name)}</h3>
@@ -166,6 +179,13 @@
           <a class="btn btn--main" href="#recipes">${icon('book', 'icon--sm')}レシピを見る</a>
         </div>
       </section>
+
+      <div class="meru-lane" aria-label="メルちゃん">
+        <p class="meru-lane__say" id="meru-say" aria-live="polite"></p>
+        <button type="button" class="meru-lane__runner is-run" id="meru-runner" aria-label="メルちゃんをなでる">
+          ${meru('run', 'meru-lane__img')}
+        </button>
+      </div>
 
       <section class="card cols" aria-labelledby="cols-title">
         <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
@@ -206,19 +226,54 @@
 
       <footer class="foot">
         <p>パン日和（ぱんびより）</p>
-        <p class="foot__note">イラストはアプリのキャラクターです。実物のパンの写真には「写真」と表示します。</p>
+        <p class="foot__note">イラストはアプリのキャラクターです。実物のパンの写真には「写真」、記事とは別のイメージ写真には「イメージ写真」と表示します。</p>
       </footer>
     `;
+    setupMeruLane();
   }
 
-  /* ---------- 画面の上の帰るバー ---------- */
-  function topBar(title) {
-    return `
-      <header class="topbar">
-        <a class="topbar__back" href="#home" aria-label="ホームへ戻る">${icon('back')}<span>ホーム</span></a>
-        <h1 class="topbar__title">${esc(title)}</h1>
-        <span class="topbar__space"></span>
-      </header>`;
+  /* ---------- 固定ヘッダー ----------
+     ホームでは大きく、それ以外の画面では小さくして、帰るボタンと画面名を並べる */
+  function topBar(title) { headTitle = title; return ''; }
+
+  function renderHead() {
+    if (headTitle === null) {
+      head.className = 'apphead';
+      head.innerHTML = `<img class="apphead__img" src="img/brand/header.png" alt="パン日和（ぱんびより）">`;
+    } else {
+      head.className = 'apphead apphead--small';
+      head.innerHTML = `
+        <div class="apphead__bar">
+          <a class="apphead__back" href="#home" aria-label="ホームへ戻る">${icon('back')}<span>ホーム</span></a>
+          <a class="apphead__logo" href="#home"><img class="apphead__img" src="img/brand/header.png" alt="パン日和（ぱんびより）"></a>
+          <span></span>
+        </div>
+        <h1 class="apphead__title">${esc(headTitle)}</h1>`;
+    }
+  }
+
+  /* ---------- メルちゃん：ホームで駆けてくる ---------- */
+  function setupMeruLane() {
+    const btn = document.getElementById('meru-runner');
+    const say = document.getElementById('meru-say');
+    if (!btn) return;
+    const img = btn.querySelector('img');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sit = () => { img.src = 'img/meru/meru_tail.png'; img.alt = 'メルちゃん（しっぽを振る）'; btn.className = 'meru-lane__runner is-wag'; };
+    if (reduce) sit(); else btn.addEventListener('animationend', (e) => { if (e.animationName === 'meru-run-in') sit(); }, { once: false });
+    let n = 0;
+    btn.addEventListener('click', () => {
+      const poses = ['happy', 'play', 'basket', 'chef', 'mix', 'bread'];
+      const pose = poses[n % poses.length];
+      img.src = `img/meru/meru_${pose}.png`;
+      img.alt = `メルちゃん（${MERU_POSES[pose]}）`;
+      btn.className = 'meru-lane__runner';
+      void btn.offsetWidth;               // 動きをもう一度始めるため
+      btn.className = 'meru-lane__runner is-hop';
+      say.textContent = MERU_SAYS[n % MERU_SAYS.length];
+      say.classList.add('is-show');
+      n++;
+    });
   }
 
   /* ---------- 画面：仲間たち ---------- */
@@ -257,7 +312,8 @@
       <div class="col-list">
         ${list.length ? list.map(columnCard).join('') : columnsEmpty()}
       </div>
-      <p class="col-note">記事の文章や写真は、それぞれの掲載元のものです。このアプリでは本文を転載せず、タイトルと掲載元・リンクだけを紹介しています。</p>`;
+      <p class="col-note">記事の文章や写真は、それぞれの掲載元のものです。このアプリでは本文を転載せず、タイトルと掲載元・リンクだけを紹介しています。一覧の写真は、記事の種類ごとのイメージ写真です。</p>
+      <div class="meru-corner">${meru('mix', 'meru-corner__img', 'wiggle')}<span>メルちゃん、ボウルで何してるの…？</span></div>`;
   }
 
   /* ---------- 画面：パン読みもの 詳細 ---------- */
@@ -270,14 +326,21 @@
       return;
     }
     const cat = catOf(it);
+    const photo = photoCredits[it.category] || photoCredits.other;
     const fav = isFav('column', it.id);
     app.innerHTML = `
       ${topBar('パン読みもの')}
       <article class="col-detail">
-        <div class="col-detail__visual card">
-          <img class="col-detail__icon" src="img/icons/${cat.icon}.png" alt="${esc(cat.name)}のイラスト">
-          <span class="badge badge--illust">イラスト</span>
-        </div>
+        ${photo
+          ? `<figure class="col-photo card">
+               <img class="col-photo__img" src="${photo.file}" alt="${esc(photo.alt)}（イメージ写真）">
+               <span class="badge">イメージ写真</span>
+               <figcaption>記事の写真ではありません。写真：<a href="${esc(photo.page)}" target="_blank" rel="noopener noreferrer">${esc(photo.author)}</a>（${esc(photo.license)}）／${esc(photo.source)}</figcaption>
+             </figure>`
+          : `<div class="col-detail__visual card">
+               <img class="col-detail__icon" src="img/icons/${cat.icon}.png" alt="${esc(cat.name)}のイラスト">
+               <span class="badge badge--illust">イラスト</span>
+             </div>`}
         <p class="col-card__cat">${esc(cat.name)}</p>
         <h2 class="col-detail__title">${esc(it.title)}</h2>
         <dl class="col-detail__meta">
@@ -309,26 +372,28 @@
       if (isFav('column', it.id)) list = list.filter((f) => !(f.type === 'column' && f.id === it.id));
       else list.unshift({ type: 'column', id: it.id, title: it.title, url: it.url, sourceName: it.sourceName, savedAt: new Date().toISOString() });
       if (!saveFavs(list)) alertBox('この端末では、お気に入りを保存できませんでした。');
+      else if (list.some((f) => f.type === 'column' && f.id === it.id)) alertBox('お気に入りに登録しました！', 'happy');
       renderColumn(id);
     });
   }
 
-  function alertBox(msg) {
+  function alertBox(msg, meruPose) {
     const el = document.createElement('div');
     el.className = 'toast';
-    el.textContent = msg;
+    if (meruPose) el.innerHTML = meru(meruPose, 'toast__meru', 'hop');
+    el.appendChild(document.createTextNode(msg));
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 3500);
   }
 
   /* ---------- 画面：まだ作っていない機能（準備中） ---------- */
   const COMING = {
-    recipes:   { chara: 'shokupan',  stage: 4, text: '食パン・菓子パン・ベーグルなどのレシピを、写真とイラストで見られるようにします。分量を個数に合わせて変えることもできます。' },
-    world:     { chara: 'melonpan',  stage: 4, text: '世界のめずらしいパンを、写真・国旗・地図といっしょに紹介します。国別・種類別に探せます。' },
-    suggest:   { chara: 'komugi',    stage: 5, text: '季節のパンや、はじめて挑戦するパンなど、こむぎ先生が新しいパンを提案します。' },
-    records:   { chara: 'koneko',    stage: 2, text: '作ったパンを写真とコメントで記録できます。写真と名前だけでも保存できます。' },
-    calendar:  { chara: 'campagne',  stage: 6, text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' },
-    favorites: { chara: 'croissant', stage: 4, text: 'お気に入りに登録したレシピや世界のパンを、ここにまとめて表示します。' }
+    recipes:   { chara: 'shokupan',  stage: 4, meru: ['bread', 'hop'], text: '食パン・菓子パン・ベーグルなどのレシピを、写真とイラストで見られるようにします。分量を個数に合わせて変えることもできます。' },
+    world:     { chara: 'melonpan',  stage: 4, meru: ['peek', 'peek'], text: '世界のめずらしいパンを、写真・国旗・地図といっしょに紹介します。国別・種類別に探せます。' },
+    suggest:   { chara: 'komugi',    stage: 5, meru: ['basket', 'hop'], text: '季節のパンや、はじめて挑戦するパンなど、こむぎ先生が新しいパンを提案します。' },
+    records:   { chara: 'koneko',    stage: 2, meru: ['lie', 'sleep'], text: '作ったパンを写真とコメントで記録できます。写真と名前だけでも保存できます。' },
+    calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' },
+    favorites: { chara: 'croissant', stage: 4, meru: ['tail', 'wag'], text: 'お気に入りに登録したレシピや世界のパンを、ここにまとめて表示します。' }
   };
 
   function renderComing(id) {
@@ -339,6 +404,7 @@
       ${topBar(menu.title)}
       <section class="coming card">
         ${charaImg(c, 'coming__chara')}
+        ${meru(info.meru[0], 'coming__meru', info.meru[1])}
         <p class="bubble">${esc(info.text)}</p>
         <p class="coming__note">この画面は<strong>第${info.stage}段階</strong>で作ります。もう少しお待ちくださいね。</p>
         <a class="btn btn--main" href="#home">${icon('home', 'icon--sm')}ホームへ戻る</a>
@@ -349,12 +415,15 @@
   function route(keepScroll) {
     const hash = location.hash.replace(/^#\/?/, '');
     const [page, param] = hash.split(/[-/]/);
+    headTitle = null;
     if (!page || page === 'home') renderHome();
     else if (page === 'friends') renderFriends(param);
     else if (page === 'columns') renderColumns();
     else if (page === 'column') renderColumn(param);
     else if (COMING[page]) renderComing(page);
     else renderHome();
+    if (!page || page === 'home' || !['friends', 'columns', 'column'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
 

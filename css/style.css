@@ -50,18 +50,24 @@ h1, h2, h3, p { margin: 0; }
 }
 .icon--sm { width: 22px; height: 22px; }
 
-/* ---------- ヘッダー（ロゴ） ---------- */
-.hero {
-  margin: 0 -16px;
-  padding-top: env(safe-area-inset-top);
-  padding-left: 6px; padding-right: 6px;   /* 背景が透明な画像なので、アプリの背景色になじませる */
-  margin-bottom: 4px;
+/* ---------- 固定ヘッダー（ホームは大きく、ほかの画面では小さく） ---------- */
+.apphead {
+  position: sticky; top: 0; z-index: 30;
+  max-width: 480px; margin: 0 auto;
+  padding: env(safe-area-inset-top) 6px 2px;
+  background: rgba(255, 248, 236, .96);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.hero__logo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2172 / 724;   /* 画像の縦横比（読み込み中も場所を確保） */
+.apphead__img { width: 100%; height: auto; aspect-ratio: 2172 / 724; }
+.apphead--small { padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.apphead__bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; }
+.apphead--small .apphead__img { width: auto; height: 54px; margin: 0 auto; }
+.apphead__back {
+  display: flex; align-items: center; gap: 2px;
+  min-height: 48px; padding: 0 6px;
+  color: var(--brown); font-weight: 700; font-size: 16px;
 }
+.apphead__title { text-align: center; font-size: 18px; font-weight: 700; color: var(--brown-dark); line-height: 1.4; }
 
 /* ---------- あいさつ ---------- */
 .greet {
@@ -219,22 +225,6 @@ h1, h2, h3, p { margin: 0; }
 .friend__role { font-size: 14px; color: var(--text-sub); }
 .tag { font-size: 12px; background: var(--pink); color: var(--brown-dark); border-radius: 999px; padding: 1px 8px; }
 
-/* ---------- 画面上部の帰るバー ---------- */
-.topbar {
-  position: sticky; top: 0; z-index: 10;
-  display: grid; grid-template-columns: 96px 1fr 96px; align-items: center;
-  margin: 0 -16px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
-  background: rgba(255, 248, 236, .95);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--line);
-}
-.topbar__back {
-  display: flex; align-items: center; gap: 2px;
-  min-height: 48px; padding: 0 8px;
-  color: var(--brown); font-weight: 700; font-size: 16px;
-}
-.topbar__title { text-align: center; font-size: 19px; font-weight: 700; color: var(--brown-dark); }
-
 /* ---------- 準備中の画面 ---------- */
 .coming { margin-top: 20px; padding: 24px 18px; display: grid; gap: 16px; justify-items: center; text-align: center; }
 .coming__chara { width: 160px; height: 160px; object-fit: contain; }
@@ -297,5 +287,65 @@ h1, h2, h3, p { margin: 0; }
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--brown-dark); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; z-index: 50;
-  max-width: 90vw;
+  width: max-content; max-width: 90vw;
+}
+
+/* ---------- 読みもののイメージ写真 ---------- */
+.col-card__photo { width: 64px; height: 64px; object-fit: cover; border-radius: 16px; }
+.col-photo { position: relative; margin: 0; overflow: hidden; }
+.col-photo__img { width: 100%; height: 230px; object-fit: cover; }
+.col-photo .badge { top: 12px; bottom: auto; }
+.col-photo figcaption { font-size: 12px; color: var(--text-sub); padding: 8px 12px 10px; line-height: 1.6; }
+.col-photo figcaption a { text-decoration: underline; }
+
+/* ---------- メルちゃん ---------- */
+.meru { display: block; height: auto; pointer-events: none; }
+.pick__visual { overflow: hidden; }
+.pick__meru { position: absolute; left: 10px; bottom: -6px; width: 92px; }
+
+.meru-lane { position: relative; height: 128px; margin: 14px 0 4px; overflow: hidden; }
+.meru-lane__runner {
+  position: absolute; right: 24px; bottom: 0;
+  width: 120px; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.meru-lane__img { width: 120px; }
+.meru-lane__say {
+  position: absolute; left: 4px; top: 24px; max-width: calc(100% - 170px);
+  background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 6px 12px;
+  font-size: 14px; color: var(--brown-dark);
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+}
+.meru-lane__say.is-show { opacity: 1; transform: none; }
+.meru-lane__runner.is-run { animation: meru-run-in 1.8s cubic-bezier(.2, .7, .3, 1) both; }
+.meru-lane__runner.is-run img { animation: meru-trot .28s ease-in-out infinite alternate; }
+.meru-lane__runner.is-hop { animation: meru-hop .6s ease-out; }
+.meru-lane__runner.is-wag img { animation: meru-wag 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+
+.meru--hop { animation: meru-hop .7s ease-out 2; }
+.meru--peek { animation: meru-peek 1.4s ease-out both, meru-wag 3s ease-in-out 1.4s infinite; transform-origin: 50% 100%; }
+.meru--sleep { animation: meru-breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.meru--wag { animation: meru-wag 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.meru--wiggle { animation: meru-wiggle 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.meru--trot { animation: meru-trot .28s ease-in-out infinite alternate; }
+
+.coming { position: relative; }
+.coming__meru { position: absolute; right: 8px; top: 120px; width: 96px; }
+.col-empty__meru { width: 96px; }
+.meru-corner { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--text-sub); }
+.meru-corner__img { width: 84px; }
+.toast { display: flex; align-items: center; gap: 10px; }
+.toast__meru { width: 54px; }
+
+@keyframes meru-run-in { from { transform: translateX(110vw); } to { transform: translateX(0); } }
+@keyframes meru-trot { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes meru-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-22px); } 60% { transform: translateY(0); } 75% { transform: translateY(-6px); } }
+@keyframes meru-peek { 0% { transform: translateY(105%); } 55% { transform: translateY(-4%); } 100% { transform: translateY(0); } }
+@keyframes meru-wag { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes meru-wiggle { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-5deg); } 86% { transform: rotate(5deg); } 94% { transform: rotate(-2deg); } }
+@keyframes meru-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, .97); } }
+
+/* 動きを減らす設定の端末では、アニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
