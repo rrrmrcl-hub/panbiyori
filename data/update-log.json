@@ -1,6 +1,64 @@
 {
-  "lastRun": null,
-  "lastSuccess": null,
-  "sources": [],
-  "history": []
+  "lastRun": "2026-12-06T11:14:23.792Z",
+  "lastSuccess": "2026-12-06T11:14:23.792Z",
+  "sources": [
+    {
+      "id": "cotta",
+      "name": "cotta（コッタ）",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "ページの中にRSSが見つかりませんでした",
+      "discovered": []
+    },
+    {
+      "id": "at-s-musubime",
+      "name": "静岡新聞 むすびめ（パン職人連載コラム）",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "HTTP 405"
+    },
+    {
+      "id": "nissyoku",
+      "name": "日本食糧新聞",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://news.nissyoku.co.jp/archives/news-cat/001/feed",
+      "found": 10,
+      "matched": 0,
+      "added": 0,
+      "error": "",
+      "discovered": [
+        "https://news.nissyoku.co.jp/archives/news-cat/001/feed"
+      ]
+    },
+    {
+      "id": "pan-muchu",
+      "name": "こだわり酵母パン教室フリーゼ（ブログ）",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://rssblog.ameba.jp/pan-muchu/rss20.xml",
+      "found": 10,
+      "matched": 10,
+      "added": 10,
+      "error": ""
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-06T11:14:23.792Z",
+      "result": "一部失敗",
+      "added": 10,
+      "ok": 2,
+      "total": 4
+    }
+  ],
+  "result": "一部失敗"
 }
