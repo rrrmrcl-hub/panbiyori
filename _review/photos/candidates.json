@@ -1,265 +1,91 @@
 {
-  "tech": [
-    {
-      "n": 1,
-      "title": "File:Baker woman's hands kneading bread dough.jpg",
-      "license": "CC BY 2.0",
-      "author": "Shixart1985",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 5154,
-      "height": 3441,
-      "review": "_review/photos/tech-1.jpg"
-    },
-    {
-      "n": 2,
-      "title": "File:Kneading bread dough.jpg",
-      "license": "Public domain",
-      "author": "Man vyi",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Kneading_bread_dough.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kneading_bread_dough.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 929,
-      "height": 809,
-      "review": "_review/photos/tech-2.jpg"
-    },
-    {
-      "n": 3,
-      "title": "File:Bread machine kneading dough.jpg",
-      "license": "CC BY 2.0",
-      "author": "Your Best Digs",
-      "credit": "https://www.flickr.com/photos/yourbestdigs/28629674107/",
-      "page": "https://commons.wikimedia.org/wiki/File:Bread_machine_kneading_dough.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Bread_machine_kneading_dough.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 2000,
-      "height": 1334,
-      "review": "_review/photos/tech-3.jpg"
-    },
-    {
-      "n": 4,
-      "title": "File:Bread baked in my home using the 'no-knead' baking method.jpg",
-      "license": "CC BY-SA 3.0",
-      "author": "Kbedell",
-      "credit": "Self-photographed",
-      "page": "https://commons.wikimedia.org/wiki/File:Bread_baked_in_my_home_using_the_%27no-knead%27_baking_method.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Bread_baked_in_my_home_using_the_%27no-knead%27_baking_method.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 960,
-      "height": 720,
-      "review": "_review/photos/tech-4.jpg"
-    },
-    {
-      "n": 5,
-      "title": "File:Bread dough kneading machine.1877.jpg",
-      "license": "Public domain",
-      "author": "Louis Figuier",
-      "credit": "Les merveilles de l'industrie, vol. 4",
-      "page": "https://commons.wikimedia.org/wiki/File:Bread_dough_kneading_machine.1877.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Bread_dough_kneading_machine.1877.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 1600,
-      "height": 1093,
-      "review": "_review/photos/tech-5.jpg"
-    },
-    {
-      "n": 6,
-      "title": "File:Bakery man preparing to knead bread dough.jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Myblueberet",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Bakery_man_preparing_to_knead_bread_dough.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Bakery_man_preparing_to_knead_bread_dough.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 4000,
-      "height": 3000,
-      "review": "_review/photos/tech-6.jpg"
-    }
-  ],
   "material": [
     {
       "n": 1,
-      "title": "File:Alice Muth (1887-1952) in The Commercial Appeal of Memphis, Tennessee on October 4, 1946, part 1.jpg",
-      "license": "Public domain",
-      "author": "Ida Clemens for text and Charles Nicholas for the image",
-      "credit": "The Commercial Appeal of Memphis, Tennessee on October 4, 1946",
-      "page": "https://commons.wikimedia.org/wiki/File:Alice_Muth_(1887-1952)_in_The_Commercial_Appeal_of_Memphis,_Tennessee_on_October_4,_1946,_part_1.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/b/be/Alice_Muth_%281887-1952%29_in_The_Commercial_Appeal_of_Memphis%2C_Tennessee_on_October_4%2C_1946%2C_part_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 2976,
-      "height": 5299,
+      "title": "File:Sack of King Arthur Bread flour.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kenneth C. Zirkel",
+      "credit": "Own work",
+      "page": "https://commons.wikimedia.org/wiki/File:Sack_of_King_Arthur_Bread_flour.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/83/Sack_of_King_Arthur_Bread_flour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 2412,
+      "height": 3000,
       "review": "_review/photos/material-1.jpg"
     }
   ],
-  "world": [
+  "material2": [],
+  "material3": [
     {
       "n": 1,
-      "title": "File:Simit-2x.JPG",
-      "license": "CC BY-SA 3.0",
-      "author": "",
-      "credit": "",
-      "page": "https://commons.wikimedia.org/wiki/File:Simit-2x.JPG",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/0/07/Simit-2x.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 2560,
-      "height": 1920,
-      "review": "_review/photos/world-1.jpg"
+      "title": "File:Cardamom buns.jpg",
+      "license": "CC0",
+      "author": "W.carter",
+      "credit": "Own work",
+      "page": "https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cardamom_buns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 4124,
+      "height": 2840,
+      "review": "_review/photos/material3-1.jpg"
     },
     {
       "n": 2,
-      "title": "File:SİMİT.jpg",
+      "title": "File:One layer of cardamom buns on grate.jpg",
       "license": "CC0",
-      "author": "NGAÏPORO GAËTAN ROCH",
+      "author": "W.carter",
       "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:S%C4%B0M%C4%B0T.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/S%C4%B0M%C4%B0T.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 3048,
-      "height": 4064,
-      "review": "_review/photos/world-2.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:One_layer_of_cardamom_buns_on_grate.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d7/One_layer_of_cardamom_buns_on_grate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 4307,
+      "height": 2872,
+      "review": "_review/photos/material3-2.jpg"
     },
     {
       "n": 3,
-      "title": "File:Simit, salah satu roti khas Turki.jpg",
+      "title": "File:Cardamom buns on grate under towel.jpg",
       "license": "CC0",
-      "author": "Tianadara",
+      "author": "W.carter",
       "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Simit,_salah_satu_roti_khas_Turki.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Simit%2C_salah_satu_roti_khas_Turki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 591,
-      "height": 1280,
-      "review": "_review/photos/world-3.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Cardamom_buns_on_grate_under_towel.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cardamom_buns_on_grate_under_towel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 4338,
+      "height": 2893,
+      "review": "_review/photos/material3-3.jpg"
     },
     {
       "n": 4,
-      "title": "File:Simit (rectangular).jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "E4024",
+      "title": "File:Two layers of cardamom buns on grate.jpg",
+      "license": "CC0",
+      "author": "W.carter",
       "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Simit_(rectangular).jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/4/45/Simit_%28rectangular%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 2560,
-      "height": 1920,
-      "review": "_review/photos/world-4.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Two_layers_of_cardamom_buns_on_grate.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/02/Two_layers_of_cardamom_buns_on_grate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 4287,
+      "height": 2858,
+      "review": "_review/photos/material3-4.jpg"
     },
     {
       "n": 5,
-      "title": "File:Simit Sarayı logo.png",
-      "license": "Public domain",
-      "author": "Simit Sarayı",
-      "credit": "https://www.simitsarayi.com/biz-kimiz",
-      "page": "https://commons.wikimedia.org/wiki/File:Simit_Saray%C4%B1_logo.png",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Simit_Saray%C4%B1_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 190,
-      "height": 190,
-      "review": "_review/photos/world-5.jpg"
-    },
-    {
-      "n": 6,
-      "title": "File:Simit vendor next to checkpoint, Nicosia.jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Nicosia Turkish Municipality",
-      "credit": "https://www.lefkosabelediyesi.org/fotograflarla-lefkosa-3/",
-      "page": "https://commons.wikimedia.org/wiki/File:Simit_vendor_next_to_checkpoint,_Nicosia.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Simit_vendor_next_to_checkpoint%2C_Nicosia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 1200,
-      "height": 756,
-      "review": "_review/photos/world-6.jpg"
-    }
-  ],
-  "world2": [
-    {
-      "n": 1,
-      "title": "File:Le Croissant French Bakery - November 2023 - Sarah Stierch 05.jpg",
-      "license": "CC BY 4.0",
-      "author": "Missvain",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Le_Croissant_French_Bakery_-_November_2023_-_Sarah_Stierch_05.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/1/19/Le_Croissant_French_Bakery_-_November_2023_-_Sarah_Stierch_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 3024,
-      "height": 4032,
-      "review": "_review/photos/world2-1.jpg"
-    },
-    {
-      "n": 2,
-      "title": "File:Distributeurs viande bio et baguettes, Lunas.jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Cjp24",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Distributeurs_viande_bio_et_baguettes,_Lunas.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Distributeurs_viande_bio_et_baguettes%2C_Lunas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 3500,
-      "height": 2625,
-      "review": "_review/photos/world2-2.jpg"
-    },
-    {
-      "n": 3,
-      "title": "File:La Brea Bakery French Baguette (27072058008).jpg",
+      "title": "File:Hapalos Artos (soft bread), a traditional Ancient Roman recipe for a classic fine bread, from Athenaeus' Deipnosophistae (15734156204).jpg",
       "license": "CC BY-SA 2.0",
-      "author": "Willis Lam",
-      "credit": "La Brea Bakery French Baguette",
-      "page": "https://commons.wikimedia.org/wiki/File:La_Brea_Bakery_French_Baguette_(27072058008).jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/6/61/La_Brea_Bakery_French_Baguette_%2827072058008%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 1600,
-      "height": 1200,
-      "review": "_review/photos/world2-3.jpg"
-    },
-    {
-      "n": 4,
-      "title": "File:Boulangerie de Saint-Maurice-de-Beynost (Ain, France) - des baguettes de pain.JPG",
-      "license": "CC0",
-      "author": "Benoît Prieur",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Boulangerie_de_Saint-Maurice-de-Beynost_(Ain,_France)_-_des_baguettes_de_pain.JPG",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 3024,
-      "height": 4032,
-      "review": "_review/photos/world2-4.jpg"
-    },
-    {
-      "n": 5,
-      "title": "File:Bakers Use Baguettes To Assemble a Replica of the Eiffel Tower in Paris (23569038011).jpg",
-      "license": "Public domain",
-      "author": "U.S. Department of State from United States",
-      "credit": "Bakers Use Baguettes To Assemble a Replica of the Eiffel Tower in Paris",
-      "page": "https://commons.wikimedia.org/wiki/File:Bakers_Use_Baguettes_To_Assemble_a_Replica_of_the_Eiffel_Tower_in_Paris_(23569038011).jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/Bakers_Use_Baguettes_To_Assemble_a_Replica_of_the_Eiffel_Tower_in_Paris_%2823569038011%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 4549,
-      "height": 3033,
-      "review": "_review/photos/world2-5.jpg"
+      "author": "Carole Raddato from FRANKFURT, Germany",
+      "credit": "Hapalos Artos (soft bread), a traditional Ancient Roman recipe for a classic fine bread, from Athenaeus' Deipnosophistae",
+      "page": "https://commons.wikimedia.org/wiki/File:Hapalos_Artos_(soft_bread),_a_traditional_Ancient_Roman_recipe_for_a_classic_fine_bread,_from_Athenaeus%27_Deipnosophistae_(15734156204).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Hapalos_Artos_%28soft_bread%29%2C_a_traditional_Ancient_Roman_recipe_for_a_classic_fine_bread%2C_from_Athenaeus%27_Deipnosophistae_%2815734156204%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 4928,
+      "height": 3264,
+      "review": "_review/photos/material3-5.jpg"
     },
     {
       "n": 6,
-      "title": "File:La Baguette De Paris 01.jpg",
+      "title": "File:Rosca de Reyes, previo al horneado, México 01B.jpg",
       "license": "CC BY-SA 4.0",
-      "author": "Bohemian Baltimore",
+      "author": "Petrvs III",
       "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:La_Baguette_De_Paris_01.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cf/La_Baguette_De_Paris_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 4048,
-      "height": 3036,
-      "review": "_review/photos/world2-6.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Rosca_de_Reyes,_previo_al_horneado,_M%C3%A9xico_01B.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/80/Rosca_de_Reyes%2C_previo_al_horneado%2C_M%C3%A9xico_01B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "width": 3264,
+      "height": 2448,
+      "review": "_review/photos/material3-6.jpg"
     }
-  ],
-  "other": [
-    {
-      "n": 1,
-      "title": "File:Domaci hljeb sa sjemenkama u pekari - Bosnia and Herzegovina (2025).jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Minja Klarić",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Domaci_hljeb_sa_sjemenkama_u_pekari_-_Bosnia_and_Herzegovina_(2025).jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/0/03/Domaci_hljeb_sa_sjemenkama_u_pekari_-_Bosnia_and_Herzegovina_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 900,
-      "height": 1600,
-      "review": "_review/photos/other-1.jpg"
-    },
-    {
-      "n": 2,
-      "title": "File:Historischer Brandt Zwieback-Lkw-Kofferaufbau.jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Rolf Kranz",
-      "credit": "Own work",
-      "page": "https://commons.wikimedia.org/wiki/File:Historischer_Brandt_Zwieback-Lkw-Kofferaufbau.jpg",
-      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Historischer_Brandt_Zwieback-Lkw-Kofferaufbau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "width": 5404,
-      "height": 3935,
-      "review": "_review/photos/other-2.jpg"
-    }
-  ],
-  "other2": []
+  ]
 }
