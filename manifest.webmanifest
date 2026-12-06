@@ -1,0 +1,14 @@
+{
+  "name": "パン日和（ぱんびより）",
+  "short_name": "パン日和",
+  "description": "作る・知る・記録する。パン作りがもっと楽しくなるアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "icons": [
+    { "src": "img/brand/app_icon.png", "sizes": "252x252", "type": "image/png" }
+  ]
+}

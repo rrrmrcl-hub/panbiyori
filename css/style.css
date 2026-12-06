@@ -1,0 +1,250 @@
+/* =========================================================
+   パン日和：見た目（デザイン）
+   色は指示書のカラーパレットに合わせています。
+   ========================================================= */
+:root {
+  --milk: #FFF8EC;      /* 背景：ミルクベージュ */
+  --brown: #8B5A2B;     /* メイン：パンブラウン */
+  --brown-dark: #6B4220;
+  --pink: #F5C6C0;      /* アクセント：淡いピンク */
+  --wheat: #E9C98B;     /* サブ：小麦色 */
+  --sage: #DCE8D2;      /* 補助：セージグリーン */
+  --text: #4A3423;
+  --text-sub: #7A6150;
+  --card: #FFFFFF;
+  --line: #F0E2CC;
+  --radius: 22px;
+  --shadow: 0 4px 14px rgba(139, 90, 43, .10);
+  --font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--milk);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 17px;          /* 読みやすい大きさ */
+  line-height: 1.7;
+  -webkit-tap-highlight-color: transparent;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+
+/* アプリ全体の幅（iPhone縦画面を優先。広い画面では中央に寄せる） */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* ---------- アイコン ---------- */
+.icon {
+  width: 30px; height: 30px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.icon--sm { width: 22px; height: 22px; }
+
+/* ---------- ヘッダー（ロゴ） ---------- */
+.hero {
+  margin: 0 -16px;
+  padding-top: env(safe-area-inset-top);
+  padding-left: 6px; padding-right: 6px;   /* 背景が透明な画像なので、アプリの背景色になじませる */
+  margin-bottom: 4px;
+}
+.hero__logo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2172 / 724;   /* 画像の縦横比（読み込み中も場所を確保） */
+}
+
+/* ---------- あいさつ ---------- */
+.greet {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 4px 0 20px;
+}
+.greet__chara { width: 118px; flex-shrink: 0; }
+
+/* 吹き出し */
+.bubble {
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  flex: 1;
+}
+.greet .bubble { margin-bottom: 18px; }
+.greet .bubble::before {          /* 吹き出しのしっぽ */
+  content: '';
+  position: absolute;
+  left: -11px; bottom: 22px;
+  width: 18px; height: 18px;
+  background: var(--card);
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+.bubble__date { font-size: 14px; color: var(--text-sub); }
+.bubble__hello { font-size: 20px; font-weight: 700; color: var(--brown); }
+.bubble--small { font-size: 15px; padding: 10px 14px; margin-top: 8px; box-shadow: none; background: #FFFCF6; }
+
+/* ---------- カード共通 ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 19px; font-weight: 700; color: var(--brown);
+}
+.section-title--plain { margin: 28px 4px 12px; }
+.section-title--plain::before {
+  content: ''; width: 8px; height: 22px; border-radius: 4px; background: var(--wheat);
+}
+
+/* ---------- 今日のおすすめ ---------- */
+.pick { overflow: hidden; }
+.pick .section-title {
+  padding: 12px 16px;
+  background: #FDEBE7;
+  color: var(--brown-dark);
+}
+.pick__visual {
+  position: relative;
+  display: grid; place-items: center;
+  height: 220px;
+  background:
+    radial-gradient(circle at 50% 60%, #FFF6E3 0 45%, transparent 46%),
+    linear-gradient(160deg, #FBEBD3, #F6E0C3);
+}
+.pick__chara { max-height: 190px; width: auto; }
+.pick__body { padding: 16px 18px 20px; display: grid; gap: 10px; }
+.pick__name { font-size: 24px; font-weight: 700; color: var(--brown-dark); line-height: 1.4; }
+.pick__level { font-size: 15px; color: var(--text-sub); }
+.pick__point {
+  background: #F4F8EF;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.pick__point strong { display: block; color: #5C7A4A; }
+
+/* 画像の種類を示すラベル（実物写真・イラスト・AI生成を区別する） */
+.badge {
+  position: absolute; right: 12px; bottom: 12px;
+  font-size: 13px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .9); color: var(--text-sub);
+  border: 1.5px solid var(--line);
+}
+
+.stars span { color: #E5D6C2; letter-spacing: 2px; }
+.stars span.on { color: #E3A33B; }
+
+/* ---------- ボタン（大きく押しやすく） ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 18px; font-weight: 700;
+  transition: transform .1s ease, filter .1s ease;
+}
+.btn:active { transform: scale(.97); filter: brightness(.95); }
+.btn--main { background: var(--brown); color: #fff; box-shadow: 0 4px 0 var(--brown-dark); }
+.btn--sub { background: #fff; color: var(--brown); border: 2px solid var(--wheat); margin-top: 12px; }
+
+/* ---------- メインメニュー（6枚の大きなカード） ---------- */
+.menu {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.menu__card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  min-height: 132px;
+  padding: 14px 8px;
+  border-radius: var(--radius);
+  background: var(--tint, var(--card));
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(255, 255, 255, .8);
+  transition: transform .1s ease;
+}
+.menu__card:active { transform: scale(.96); }
+.menu__icon {
+  display: grid; place-items: center;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(255, 255, 255, .75);
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+.menu__card .icon { width: 32px; height: 32px; }
+.menu__title { font-size: 17px; font-weight: 700; color: var(--brown-dark); line-height: 1.4; }
+.menu__sub { font-size: 13px; color: var(--text-sub); }
+
+/* ---------- 仲間たち ---------- */
+.friends__row {
+  display: flex; gap: 10px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 -16px; padding: 4px 16px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.friends__item {
+  flex: 0 0 112px; scroll-snap-align: start; white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700; text-align: center; line-height: 1.3;
+  color: var(--brown-dark);
+}
+.friends__img { width: 86px; height: 86px; object-fit: contain; }
+
+.chara--round { border-radius: 50%; border: 4px solid #fff; box-shadow: var(--shadow); }
+
+.friend-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+.friend {
+  display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center;
+  padding: 14px;
+  scroll-margin: 90px;
+}
+.friend.is-focus { outline: 3px solid var(--pink); }
+.friend__img { width: 104px; height: 104px; object-fit: contain; }
+.friend__name { font-size: 18px; font-weight: 700; color: var(--brown-dark); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.friend__role { font-size: 14px; color: var(--text-sub); }
+.tag { font-size: 12px; background: var(--pink); color: var(--brown-dark); border-radius: 999px; padding: 1px 8px; }
+
+/* ---------- 画面上部の帰るバー ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; grid-template-columns: 96px 1fr 96px; align-items: center;
+  margin: 0 -16px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
+  background: rgba(255, 248, 236, .95);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--line);
+}
+.topbar__back {
+  display: flex; align-items: center; gap: 2px;
+  min-height: 48px; padding: 0 8px;
+  color: var(--brown); font-weight: 700; font-size: 16px;
+}
+.topbar__title { text-align: center; font-size: 19px; font-weight: 700; color: var(--brown-dark); }
+
+/* ---------- 準備中の画面 ---------- */
+.coming { margin-top: 20px; padding: 24px 18px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.coming__chara { width: 160px; height: 160px; object-fit: contain; }
+.coming .bubble { text-align: left; }
+.coming__note { color: var(--text-sub); font-size: 15px; }
+.coming .btn { width: 100%; }
+
+/* ---------- フッター ---------- */
+.foot { margin-top: 36px; text-align: center; color: var(--text-sub); font-size: 14px; }
+.foot__note { font-size: 12px; margin-top: 4px; }
