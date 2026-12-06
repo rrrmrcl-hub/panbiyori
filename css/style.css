@@ -360,3 +360,134 @@ h1, h2, h3, p { margin: 0; }
 
 .menu-head { position: relative; }
 .menu-head__meru { position: absolute; right: -16px; bottom: -14px; width: 74px; }
+
+/* =========================================================
+   パン作りの記録
+   ========================================================= */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn--record {
+  margin-top: 16px; min-height: 76px; border-radius: 26px; justify-content: flex-start; gap: 14px; padding: 0 20px;
+  background: var(--pink); color: var(--brown-dark); font-size: 21px; box-shadow: 0 5px 0 #E2A59E;
+}
+.btn--record__icon { width: 56px; height: auto; }
+.btn--danger { background: #B04A5A; color: #fff; box-shadow: 0 4px 0 #8A3443; }
+.btn--danger-sub { background: #fff; color: #B04A5A; border: 2px solid #F0C4CB; margin-top: 12px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.btn--insta { background: linear-gradient(90deg, #F2A65A, #E1306C 55%, #8A49C9); color: #fff; font: inherit; font-size: 17px; font-weight: 700; border: 0; cursor: pointer; }
+.btn:disabled { opacity: .45; }
+button.btn { width: 100%; font-family: inherit; cursor: pointer; border: 0; }
+button.btn--sub, label.btn--sub { border: 2px solid var(--wheat); }
+
+.rec-loading { display: grid; justify-items: center; gap: 6px; padding: 30px 0; color: var(--text-sub); }
+.rec-loading__meru { width: 110px; }
+.rec-empty { margin-top: 18px; padding: 18px; display: grid; justify-items: center; gap: 12px; }
+.rec-empty__meru { width: 150px; }
+.rec-count { margin: 18px 4px 8px; font-size: 16px; }
+.rec-count strong { font-size: 22px; color: var(--brown); }
+
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F3E7D3; border-radius: 999px; padding: 4px; }
+.seg__btn { min-height: 46px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+.seg__btn.is-on { background: #fff; color: var(--brown-dark); box-shadow: 0 2px 6px rgba(139, 90, 43, .15); }
+
+.rec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.rec-tile { display: grid; gap: 4px; }
+.rec-tile__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #F6E0C3; }
+.rec-tile__name { font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--brown-dark); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rec-noimg { display: grid; place-items: center; }
+.rec-noimg img { width: 60%; }
+.rec-group { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 4px 8px; font-size: 18px; color: var(--brown); }
+.rec-group span { font-size: 14px; color: var(--text-sub); }
+.rec-rows { padding: 2px 12px; }
+.rec-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dashed var(--line); }
+.rec-row:last-child { border-bottom: 0; }
+.rec-row__img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; background: #F6E0C3; }
+.rec-row__body { display: grid; }
+.rec-row__name { font-size: 17px; font-weight: 700; color: var(--brown-dark); }
+.rec-row__meta { font-size: 14px; color: var(--text-sub); }
+
+/* 入力画面 */
+.rec-form { display: grid; gap: 14px; margin-top: 16px; }
+.rec-form__sec { padding: 16px; display: grid; gap: 14px; }
+.rec-form__h { font-size: 18px; color: var(--brown); }
+.rec-hint { font-size: 13px; color: var(--text-sub); }
+.rec-busy { font-size: 15px; color: var(--brown); }
+.rec-error { background: #FCE6EA; color: #8A3443; border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+.field { display: grid; gap: 6px; }
+.field__label { font-size: 16px; font-weight: 700; color: var(--brown-dark); }
+.field__label em { font-style: normal; font-size: 12px; background: var(--pink); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.field__label small { font-weight: 500; color: var(--text-sub); }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.input {
+  width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: 14px; background: #FFFDF8;
+  font: inherit; font-size: 17px; color: var(--text);
+}
+.input:focus { outline: 3px solid var(--pink); border-color: var(--wheat); }
+textarea.input { line-height: 1.6; resize: vertical; }
+.unit { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.rec-more summary { font-size: 17px; font-weight: 700; color: var(--brown); cursor: pointer; min-height: 32px; }
+.rec-save { margin-top: 4px; }
+
+.ph-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ph { position: relative; display: grid; gap: 4px; }
+.ph__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; cursor: zoom-in; }
+.ph__cover { position: absolute; left: 6px; top: 6px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.92); border-radius: 999px; padding: 0 8px; color: var(--brown-dark); }
+.ph__btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.ph__btn { min-height: 40px; border: 2px solid var(--line); border-radius: 10px; background: #fff; font-size: 20px; font-weight: 700; color: var(--brown); cursor: pointer; }
+.ph__btn--del { color: #B04A5A; }
+.ph__btn:disabled { opacity: .3; }
+.ph-add { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ph-add__btn { margin-top: 0; font-size: 15px; gap: 4px; padding: 8px; flex-direction: column; min-height: 88px; cursor: pointer; }
+.ph-add__btn img { width: 44px; }
+
+.stars-input { display: flex; gap: 4px; }
+.star { width: 52px; height: 52px; border: 0; background: none; font-size: 36px; color: #E5D6C2; cursor: pointer; padding: 0; }
+.star.is-on { color: #E3A33B; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: inherit; font-size: 15px; color: var(--text-sub); cursor: pointer; display: inline-flex; align-items: center; }
+.chip.is-on { background: #EEF4E7; border-color: #BFD3AD; color: #4D6A3C; font-weight: 700; }
+.tag-add { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 8px; }
+.tag-add .btn { min-height: 52px; margin: 0; font-size: 16px; }
+
+/* 詳細 */
+.rec-detail { display: grid; gap: 14px; margin-top: 16px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 22px; -webkit-overflow-scrolling: touch; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.slide__img { width: 100%; height: 320px; object-fit: cover; cursor: zoom-in; background: #F6E0C3; }
+.slides__count { text-align: center; font-size: 14px; color: var(--text-sub); margin-top: -6px; }
+.rec-detail__noimg { display: grid; place-items: center; padding: 20px; }
+.rec-detail__meru { width: 150px; }
+.rec-detail__name { font-size: 26px; font-weight: 700; color: var(--brown-dark); line-height: 1.4; }
+.rec-detail__date { color: var(--text-sub); margin-top: -10px; }
+.rec-detail__stars { font-size: 16px; color: var(--text-sub); }
+.rec-detail__stars span { color: #E3A33B; font-size: 22px; letter-spacing: 2px; }
+.rec-detail__comment { white-space: pre-wrap; box-shadow: none; }
+.rec-info { margin: 0; padding: 6px 16px; display: grid; }
+.rec-info div { padding: 10px 0; border-bottom: 2px dashed var(--line); }
+.rec-info div:last-child { border-bottom: 0; }
+.rec-info dt { font-size: 14px; color: var(--text-sub); font-weight: 700; }
+.rec-info dd { margin: 2px 0 0; white-space: pre-wrap; }
+
+/* Instagram 投稿補助 */
+.insta { padding: 16px; display: grid; gap: 12px; border: 2px solid #F3D6E2; }
+.insta__h { display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--brown-dark); margin: 0; }
+.insta__h img { width: 40px; }
+.insta__lead { display: grid; grid-template-columns: 80px 1fr; gap: 8px; align-items: center; font-size: 15px; }
+.insta__meru { width: 80px; }
+.insta__text { font-size: 16px; }
+.insta__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.insta__steps .btn { margin: 0; }
+.insta__step3 { font-size: 15px; background: #FFF6F9; border-radius: 14px; padding: 10px 14px; line-height: 1.7; }
+
+/* 確認の小窓・写真の拡大 */
+.modal { position: fixed; inset: 0; z-index: 60; background: rgba(74, 52, 35, .45); display: grid; place-items: center; padding: 20px; }
+.modal__box { width: min(360px, 100%); background: #fff; border-radius: 24px; padding: 20px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+.modal__meru { width: 96px; }
+.modal__msg { font-size: 17px; line-height: 1.7; }
+.modal__btns { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.modal__btns .btn { margin: 0; }
+.lightbox { position: fixed; inset: 0; z-index: 70; background: rgba(20, 14, 8, .92); display: grid; place-items: center; }
+.lightbox__img { max-width: 100vw; max-height: 86vh; object-fit: contain; }
+.lightbox__close { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); font-size: 30px; color: var(--brown-dark); cursor: pointer; }
+.lightbox__nav { position: absolute; top: 50%; width: 52px; height: 64px; margin-top: -32px; border: 0; border-radius: 16px; background: rgba(255,255,255,.85); font-size: 34px; color: var(--brown-dark); cursor: pointer; }
+.lightbox__nav--prev { left: 8px; } .lightbox__nav--next { right: 8px; }
+.lightbox__count { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); color: #fff; font-size: 15px; }

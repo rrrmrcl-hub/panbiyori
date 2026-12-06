@@ -398,7 +398,6 @@
     recipes:   { chara: 'shokupan',  stage: 4, meru: ['bread', 'hop'], text: '食パン・菓子パン・ベーグルなどのレシピを、写真とイラストで見られるようにします。分量を個数に合わせて変えることもできます。' },
     world:     { chara: 'melonpan',  stage: 4, meru: ['peek', 'peek'], text: '世界のめずらしいパンを、写真・国旗・地図といっしょに紹介します。国別・種類別に探せます。' },
     suggest:   { chara: 'komugi',    stage: 5, meru: ['basket', 'hop'], text: '季節のパンや、はじめて挑戦するパンなど、こむぎ先生が新しいパンを提案します。' },
-    records:   { chara: 'koneko',    stage: 2, meru: ['lie', 'sleep'], text: '作ったパンを写真とコメントで記録できます。写真と名前だけでも保存できます。' },
     calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' },
     favorites: { chara: 'croissant', stage: 4, meru: ['tail', 'wag'], text: 'お気に入りに登録したレシピや世界のパンを、ここにまとめて表示します。' }
   };
@@ -426,13 +425,20 @@
     if (!page || page === 'home') renderHome();
     else if (page === 'friends') renderFriends(param);
     else if (page === 'columns') renderColumns();
+    else if (page === 'records') PanRecords.renderList();
+    else if (page === 'recnew') PanRecords.renderForm();
+    else if (page === 'recedit') PanRecords.renderForm(param);
+    else if (page === 'rec') PanRecords.renderDetail(param);
     else if (page === 'column') renderColumn(param);
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
+
+  // 記録の画面（js/records.js）からも使えるように、表示の道具を渡す
+  window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById };
 
   window.addEventListener('hashchange', () => route());
   route();
