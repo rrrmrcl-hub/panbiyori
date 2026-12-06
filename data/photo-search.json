@@ -1,11 +1,11 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
   "searches": [
-    { "key": "shokupan",  "q": "shokupan Japanese milk bread loaf" },
-    { "key": "shokupan2", "q": "pain de mie sandwich bread loaf" },
-    { "key": "croissant", "q": "croissants bakery" },
-    { "key": "melonpan",  "q": "melonpan" },
-    { "key": "bagel",     "q": "bagels plain sesame" },
-    { "key": "baguette",  "q": "baguette bread French" }
+    { "key": "shokupan",   "q": "食パン" },
+    { "key": "shokupan2",  "q": "white bread loaf sliced square" },
+    { "key": "croissant",  "q": "croissant plate breakfast" },
+    { "key": "croissant2", "q": "fresh croissants" },
+    { "key": "bagel",      "q": "bagel" },
+    { "key": "bagel2",     "q": "homemade bagels" }
   ]
 }
