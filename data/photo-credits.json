@@ -39,11 +39,21 @@
     "page": "https://commons.wikimedia.org/wiki/File:Sourdough_starter_001.jpg",
     "source": "ウィキメディア・コモンズ"
   },
+  "material": {
+    "file": "img/photos/material.jpg",
+    "alt": "ボウルの中で粉と生地を混ぜているところ",
+    "title": "Kneading bread dough.jpg",
+    "author": "Man vyi",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Kneading_bread_dough.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
   "interview": {
     "file": "img/photos/interview.jpg",
     "alt": "オーブンにパンを入れるパン職人",
     "title": "Putting bread in the oven (5958998763).jpg",
-    "author": "Jeremy Keith from Brighton &amp; Hove, United Kingdom",
+    "author": "Jeremy Keith from Brighton & Hove, United Kingdom",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Putting_bread_in_the_oven_(5958998763).jpg",
