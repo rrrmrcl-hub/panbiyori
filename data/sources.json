@@ -7,7 +7,18 @@
       "site": "https://www.cotta.jp/",
       "feed": "",
       "kind": "製菓・製パン材料の専門店",
-      "keywords": ["パン", "酵母", "発酵", "強力粉", "小麦", "生地", "ベーグル", "食パン", "クロワッサン", "米粉"],
+      "keywords": [
+        "パン",
+        "酵母",
+        "発酵",
+        "強力粉",
+        "小麦",
+        "生地",
+        "ベーグル",
+        "食パン",
+        "クロワッサン",
+        "米粉"
+      ],
       "approved": false
     },
     {
@@ -16,16 +27,25 @@
       "site": "https://www.at-s.com/",
       "feed": "",
       "kind": "新聞社のWebメディア",
-      "keywords": ["パン職人連載コラム", "パン職人"],
+      "keywords": [
+        "パン職人連載コラム",
+        "パン職人"
+      ],
       "approved": false
     },
     {
       "id": "nissyoku",
-      "name": "日本食糧新聞",
+      "name": "日本食糧新聞（パン特集）",
       "site": "https://news.nissyoku.co.jp/",
-      "feed": "",
+      "feed": "https://news.nissyoku.co.jp/archives/news-keyword/bread-special/feed",
       "kind": "食品業界の専門紙",
-      "keywords": ["パン", "製パン", "ベーカリー", "小麦粉", "酵母"],
+      "keywords": [
+        "パン",
+        "製パン",
+        "ベーカリー",
+        "小麦粉",
+        "酵母"
+      ],
       "approved": false
     },
     {
@@ -35,6 +55,44 @@
       "feed": "https://rssblog.ameba.jp/pan-muchu/rss20.xml",
       "kind": "パン教室のブログ",
       "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "jibt",
+      "name": "日本パン技術研究所",
+      "site": "https://www.jibt.com/",
+      "feed": "",
+      "kind": "製パン技術の研究・教育機関",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "zenpan",
+      "name": "全日本パン協同組合連合会",
+      "site": "https://www.zenpan.or.jp/",
+      "feed": "",
+      "kind": "パン屋さんの業界団体",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "pankougyokai",
+      "name": "日本パン工業会",
+      "site": "https://www.pan-kougyokai.or.jp/",
+      "feed": "",
+      "kind": "製パン業界団体",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "allabout-pan",
+      "name": "All About パン",
+      "site": "https://allabout.co.jp/gm/gt/1150/",
+      "feed": "",
+      "kind": "専門家による解説メディア",
+      "keywords": [
+        "パン"
+      ],
       "approved": false
     }
   ]
