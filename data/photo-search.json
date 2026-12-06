@@ -1,11 +1,8 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
   "searches": [
-    { "key": "tech",     "q": "kneading bread dough" },
-    { "key": "material", "q": "flour wheat grains bowl" },
-    { "key": "world",    "q": "simit sesame bread ring" },
-    { "key": "world2",   "q": "baguettes bakery France" },
-    { "key": "other",    "q": "loaves of bread bakery shelf" },
-    { "key": "other2",   "q": "homemade bread loaf cooling rack" }
+    { "key": "material",  "q": "bread flour sack baking" },
+    { "key": "material2", "q": "wheat flour heap" },
+    { "key": "material3", "q": "baking ingredients flour yeast butter" }
   ]
 }
