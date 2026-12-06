@@ -1,99 +1,38 @@
 {
-  "lastRun": "2026-12-06T11:15:20.209Z",
-  "lastSuccess": "2026-12-06T11:15:20.209Z",
+  "lastRun": "2026-12-06T11:17:47.742Z",
+  "lastSuccess": "2026-12-06T11:17:47.742Z",
   "sources": [
-    {
-      "id": "cotta",
-      "name": "cotta（コッタ）",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "ページの中にRSSが見つかりませんでした",
-      "discovered": []
-    },
-    {
-      "id": "at-s-musubime",
-      "name": "静岡新聞 むすびめ（パン職人連載コラム）",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "HTTP 405"
-    },
     {
       "id": "nissyoku",
       "name": "日本食糧新聞（パン特集）",
-      "approved": false,
+      "approved": true,
       "status": "ok",
       "feed": "https://news.nissyoku.co.jp/archives/news-keyword/bread-special/feed",
       "found": 10,
       "matched": 10,
-      "added": 10,
+      "added": 0,
       "error": ""
     },
     {
       "id": "pan-muchu",
       "name": "こだわり酵母パン教室フリーゼ（ブログ）",
-      "approved": false,
+      "approved": true,
       "status": "ok",
       "feed": "https://rssblog.ameba.jp/pan-muchu/rss20.xml",
       "found": 10,
       "matched": 10,
       "added": 0,
       "error": ""
-    },
-    {
-      "id": "jibt",
-      "name": "日本パン技術研究所",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "ページの中にRSSが見つかりませんでした",
-      "discovered": []
-    },
-    {
-      "id": "zenpan",
-      "name": "全日本パン協同組合連合会",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "fetch failed"
-    },
-    {
-      "id": "pankougyokai",
-      "name": "日本パン工業会",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "fetch failed"
-    },
-    {
-      "id": "allabout-pan",
-      "name": "All About パン",
-      "approved": false,
-      "status": "error",
-      "feed": "",
-      "found": 0,
-      "matched": 0,
-      "added": 0,
-      "error": "HTTP 403"
     }
   ],
   "history": [
+    {
+      "at": "2026-12-06T11:17:47.742Z",
+      "result": "すべて成功",
+      "added": 0,
+      "ok": 2,
+      "total": 2
+    },
     {
       "at": "2026-12-06T11:15:20.209Z",
       "result": "一部失敗",
@@ -109,5 +48,5 @@
       "total": 4
     }
   ],
-  "result": "一部失敗"
+  "result": "すべて成功"
 }

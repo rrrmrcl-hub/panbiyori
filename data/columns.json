@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:15:20.209Z",
+  "updatedAt": "2026-12-06T11:17:47.742Z",
   "items": [
     {
       "id": "c1hwyx9",
@@ -10,7 +10,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -22,7 +22,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -34,7 +34,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "material",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -46,7 +46,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "material",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -58,7 +58,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -70,7 +70,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -82,7 +82,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -94,7 +94,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -106,7 +106,7 @@
       "date": "2026-07-14T15:00:00.000Z",
       "minutes": null,
       "category": "other",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     },
     {
@@ -118,7 +118,7 @@
       "date": "2026-04-26T11:00:00.000Z",
       "minutes": 2,
       "category": "history",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -130,7 +130,7 @@
       "date": "2026-04-25T11:00:00.000Z",
       "minutes": 2,
       "category": "tech",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -142,7 +142,7 @@
       "date": "2026-04-24T11:00:00.000Z",
       "minutes": 2,
       "category": "interview",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -154,7 +154,7 @@
       "date": "2026-04-19T11:00:00.000Z",
       "minutes": 2,
       "category": "yeast",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -166,7 +166,7 @@
       "date": "2026-04-18T11:00:00.000Z",
       "minutes": 2,
       "category": "yeast",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -178,7 +178,7 @@
       "date": "2026-04-17T11:00:00.000Z",
       "minutes": 2,
       "category": "yeast",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -190,7 +190,7 @@
       "date": "2026-04-12T11:00:00.000Z",
       "minutes": 2,
       "category": "rare",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -202,7 +202,7 @@
       "date": "2026-04-11T11:00:00.000Z",
       "minutes": 2,
       "category": "season",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -214,7 +214,7 @@
       "date": "2026-04-10T11:00:00.000Z",
       "minutes": 2,
       "category": "tech",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -226,7 +226,7 @@
       "date": "2026-04-03T11:00:00.000Z",
       "minutes": 2,
       "category": "yeast",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:14:23.792Z"
     },
     {
@@ -238,7 +238,7 @@
       "date": "2025-12-25T15:00:00.000Z",
       "minutes": null,
       "category": "season",
-      "approved": false,
+      "approved": true,
       "firstSeen": "2026-12-06T11:15:20.209Z"
     }
   ]
