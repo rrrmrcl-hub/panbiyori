@@ -43,7 +43,7 @@
         "バゲット",
         "クロワッサン"
       ],
-      "approved": false
+      "approved": true
     },
     {
       "id": "onekitchen",
@@ -52,7 +52,7 @@
       "feed": "https://onekitchen-blog.com/feed/",
       "kind": "個人ブログ（自家製酵母）",
       "keywords": [],
-      "approved": false
+      "approved": true
     },
     {
       "id": "kokeshiro",
@@ -61,7 +61,7 @@
       "feed": "https://kokeshiroblog.com/feed/",
       "kind": "個人ブログ（手ごねパン）",
       "keywords": [],
-      "approved": false
+      "approved": true
     },
     {
       "id": "hotate",
@@ -81,7 +81,7 @@
         "バゲット",
         "クロワッサン"
       ],
-      "approved": false
+      "approved": true
     },
     {
       "id": "chiara",
@@ -90,27 +90,7 @@
       "feed": "https://www.da-chiara-pan.com/feed",
       "kind": "個人ブログ（自家製酵母・ハード系）",
       "keywords": [],
-      "approved": false
-    },
-    {
-      "id": "tsujicho",
-      "name": "辻調グループ コラム",
-      "site": "https://www.tsujicho.com/column/",
-      "feed": "",
-      "kind": "調理師専門学校の公式コラム",
-      "keywords": [
-        "パン",
-        "酵母",
-        "発酵",
-        "生地",
-        "小麦",
-        "ベーグル",
-        "食パン",
-        "カンパーニュ",
-        "バゲット",
-        "クロワッサン"
-      ],
-      "approved": false
+      "approved": true
     },
     {
       "id": "everydaybread",
@@ -119,7 +99,7 @@
       "feed": "https://everydaybread.jp/feed/",
       "kind": "元パン職人の製パン情報サイト",
       "keywords": [],
-      "approved": false,
+      "approved": true,
       "exclude": [
         "^【レシピ】",
         "会員限定",
