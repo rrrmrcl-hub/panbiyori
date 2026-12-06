@@ -1,6 +1,114 @@
 {
-  "updatedAt": "2026-12-06T11:14:23.792Z",
+  "updatedAt": "2026-12-06T11:15:20.209Z",
   "items": [
+    {
+      "id": "c1hwyx9",
+      "title": "パン特集：YKベーキングカンパニー 「みみまでおいしいやわらか食パン」需要応じ消費喚起",
+      "url": "https://news.nissyoku.co.jp/news/okadas20260707123040776",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c1ay7f9f",
+      "title": "パン特集：オイシス 付加価値高め利益率改善へ",
+      "url": "https://news.nissyoku.co.jp/news/okadas20260707121839929",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c1pyq5th",
+      "title": "パン特集：敷島製パン “和小麦”の認知拡大目指す",
+      "url": "https://news.nissyoku.co.jp/news/goto20260706114143683",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "material",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c1p0vt7y",
+      "title": "パン特集：フジパン ワンランク上の新ブランド",
+      "url": "https://news.nissyoku.co.jp/news/goto20260707122746997",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "material",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c1u3i15g",
+      "title": "パン特集：第一屋製パン 「成長を創る」掲げ商品提案",
+      "url": "https://news.nissyoku.co.jp/news/aoyagi20260707064118730",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c104e1aw",
+      "title": "パン特集：山崎製パン商品戦略 二極・三極化戦略を継続推進",
+      "url": "https://news.nissyoku.co.jp/news/aoyagi20260707012422771",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c17hgy9",
+      "title": "パン特集：J-オイルミルズ チップ状植物ベース「プリメノールパレッツ」上市",
+      "url": "https://news.nissyoku.co.jp/news/muraoka20260709090931520",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "c1th96d8",
+      "title": "◆パン特集：上期販売量は回復傾向",
+      "url": "https://news.nissyoku.co.jp/news/aoyagi20260707014426843",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
+    {
+      "id": "cwvz0gg",
+      "title": "パン特集2026",
+      "url": "https://news.nissyoku.co.jp/special/1302998",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-07-14T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
+    },
     {
       "id": "cki2b7v",
       "title": "狭山茶フランスパンが一発成功！甘納豆で和風に仕上げる絶品レシピ",
@@ -120,6 +228,18 @@
       "category": "yeast",
       "approved": false,
       "firstSeen": "2026-12-06T11:14:23.792Z"
+    },
+    {
+      "id": "cwhmyj9",
+      "title": "パン特集2025",
+      "url": "https://news.nissyoku.co.jp/special/1250368",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2025-12-25T15:00:00.000Z",
+      "minutes": null,
+      "category": "season",
+      "approved": false,
+      "firstSeen": "2026-12-06T11:15:20.209Z"
     }
   ]
 }

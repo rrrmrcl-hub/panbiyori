@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-06T11:14:23.792Z",
-  "lastSuccess": "2026-12-06T11:14:23.792Z",
+  "lastRun": "2026-12-06T11:15:20.209Z",
+  "lastSuccess": "2026-12-06T11:15:20.209Z",
   "sources": [
     {
       "id": "cotta",
@@ -27,17 +27,14 @@
     },
     {
       "id": "nissyoku",
-      "name": "日本食糧新聞",
+      "name": "日本食糧新聞（パン特集）",
       "approved": false,
       "status": "ok",
-      "feed": "https://news.nissyoku.co.jp/archives/news-cat/001/feed",
+      "feed": "https://news.nissyoku.co.jp/archives/news-keyword/bread-special/feed",
       "found": 10,
-      "matched": 0,
-      "added": 0,
-      "error": "",
-      "discovered": [
-        "https://news.nissyoku.co.jp/archives/news-cat/001/feed"
-      ]
+      "matched": 10,
+      "added": 10,
+      "error": ""
     },
     {
       "id": "pan-muchu",
@@ -47,11 +44,63 @@
       "feed": "https://rssblog.ameba.jp/pan-muchu/rss20.xml",
       "found": 10,
       "matched": 10,
-      "added": 10,
+      "added": 0,
       "error": ""
+    },
+    {
+      "id": "jibt",
+      "name": "日本パン技術研究所",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "ページの中にRSSが見つかりませんでした",
+      "discovered": []
+    },
+    {
+      "id": "zenpan",
+      "name": "全日本パン協同組合連合会",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "pankougyokai",
+      "name": "日本パン工業会",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "allabout-pan",
+      "name": "All About パン",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "HTTP 403"
     }
   ],
   "history": [
+    {
+      "at": "2026-12-06T11:15:20.209Z",
+      "result": "一部失敗",
+      "added": 10,
+      "ok": 2,
+      "total": 8
+    },
     {
       "at": "2026-12-06T11:14:23.792Z",
       "result": "一部失敗",
