@@ -357,3 +357,6 @@ h1, h2, h3, p { margin: 0; }
 .photo-credit { font-size: 11px; color: var(--text-sub); padding: 6px 16px 0; line-height: 1.5; }
 .photo-credit a { text-decoration: underline; }
 .cols { margin-top: 24px; }
+
+.menu-head { position: relative; }
+.menu-head__meru { position: absolute; right: -16px; bottom: -14px; width: 74px; }

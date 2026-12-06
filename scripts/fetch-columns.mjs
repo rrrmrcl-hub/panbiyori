@@ -247,8 +247,12 @@ async function main() {
     } catch (e) {
       r.error = e.message;
     }
-    // 取得元の「使ってよい」設定が変わったときも、前回の記事に反映する
-    for (const [url, it] of known) if (it.source === src.id) known.set(url, { ...it, approved: !!src.approved, sourceName: src.name });
+    // 取得元の「使ってよい」設定や除外ルールが変わったときも、前回の記事に反映する
+    for (const [url, it] of known) {
+      if (it.source !== src.id) continue;
+      if ((src.exclude || []).some((p) => new RegExp(p).test(it.title))) { known.delete(url); continue; }
+      known.set(url, { ...it, approved: !!src.approved, sourceName: src.name });
+    }
     results.push(r);
     console.log(`${r.status === 'ok' ? '◯' : '×'} ${src.name}：記事${r.found}件／対象${r.matched}件／新着${r.added}件 ${r.error}`);
   }

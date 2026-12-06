@@ -219,7 +219,7 @@
       </section>
 
       <section class="friends" aria-labelledby="friends-title">
-        <h2 id="friends-title" class="section-title section-title--plain">アプリの仲間たち</h2>
+        <h2 id="friends-title" class="section-title section-title--plain menu-head">アプリの仲間たち${meru('peekside', 'menu-head__meru', 'peek')}</h2>
         <div class="friends__row">
           ${CHARACTERS.map((c) => `
             <a class="friends__item" href="#friends-${c.id}">
@@ -269,7 +269,7 @@
     if (reduce) sit(); else btn.addEventListener('animationend', (e) => { if (e.animationName === 'meru-run-in') sit(); }, { once: false });
     let n = 0;
     btn.addEventListener('click', () => {
-      const poses = ['happy', 'play', 'basket', 'chef', 'mix', 'bread'];
+      const poses = ['jump', 'happy', 'wink', 'play', 'surprise', 'basket', 'toast', 'chef', 'mix', 'bread'];
       const pose = poses[n % poses.length];
       img.src = `img/meru/meru_${pose}.png`;
       img.alt = `メルちゃん（${MERU_POSES[pose]}）`;

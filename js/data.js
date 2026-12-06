@@ -101,7 +101,10 @@ const COLUMN_CATEGORIES = {
 const MERU_POSES = {
   normal: 'おすわり', run: '走る', bread: 'クロワッサンを抱える', lie: '寝そべる', sleep: 'お昼寝',
   basket: 'パンを見つけて喜ぶ', play: 'ボール遊び', happy: '食パンを持って喜ぶ', tail: 'しっぽを振る',
-  chef: 'コック帽', mix: 'ボウルでいたずら', peek: '袋からひょこっと覗く'
+  chef: 'コック帽', mix: 'ボウルでいたずら', peek: '袋からひょこっと覗く',
+  sit: 'にっこりおすわり', run2: '元気に走る', jump: 'ぴょんとジャンプ', croissant: 'クロワッサンと寝そべる',
+  peekside: '壁からひょこっと覗く', sleep2: 'すやすや', lie2: 'ぺたんと寝そべる', toast: '食パンをだっこ',
+  wink: 'ウインク', surprise: 'びっくり'
 };
 const MERU_SAYS = [
   'パンのいいにおいがするワン！', 'いっしょに遊ぼうよ！', 'つまみ食いは…ちょっとだけ！',
