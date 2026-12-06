@@ -1,0 +1,14 @@
+{
+  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
+  "searches": [
+    { "key": "history",   "q": "pain de campagne bread loaf" },
+    { "key": "world",     "q": "simit bread Istanbul" },
+    { "key": "tech",      "q": "shaping bread dough hands" },
+    { "key": "yeast",     "q": "sourdough starter jar" },
+    { "key": "material",  "q": "bread flour wheat kitchen" },
+    { "key": "interview", "q": "baker bakery bread oven" },
+    { "key": "rare",      "q": "pan de cristal bread" },
+    { "key": "season",    "q": "Christstollen" },
+    { "key": "other",     "q": "bread basket assorted bread" }
+  ]
+}

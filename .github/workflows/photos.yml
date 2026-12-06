@@ -1,0 +1,32 @@
+# 写真の候補探し（手動、または検索語を変えたときに動きます）
+name: 写真の候補探し
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/photo-search.json'
+      - 'scripts/search-photos.mjs'
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: rm -rf _review/photos && node scripts/search-photos.mjs
+      - run: |
+          git config user.name "panbiyori-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _review
+          git diff --cached --quiet && exit 0
+          git commit -m "写真の候補を保存"
+          git pull --rebase origin main
+          git push origin HEAD:main
