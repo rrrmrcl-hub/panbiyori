@@ -1,8 +1,11 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
   "searches": [
-    { "key": "material",  "q": "bread flour sack baking" },
-    { "key": "material2", "q": "wheat flour heap" },
-    { "key": "material3", "q": "baking ingredients flour yeast butter" }
+    { "key": "shokupan",  "q": "shokupan Japanese milk bread loaf" },
+    { "key": "shokupan2", "q": "pain de mie sandwich bread loaf" },
+    { "key": "croissant", "q": "croissants bakery" },
+    { "key": "melonpan",  "q": "melonpan" },
+    { "key": "bagel",     "q": "bagels plain sesame" },
+    { "key": "baguette",  "q": "baguette bread French" }
   ]
 }
