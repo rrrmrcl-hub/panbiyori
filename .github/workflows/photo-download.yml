@@ -8,6 +8,7 @@ on:
     paths:
       - 'data/photos.json'
       - 'scripts/fetch-photos.mjs'
+      - '.github/workflows/photo-download.yml'
 
 permissions:
   contents: write
@@ -28,5 +29,8 @@ jobs:
           git add -A img/photos data/photo-credits.json
           git diff --cached --quiet && exit 0
           git commit -m "写真を取り込み"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
