@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:45:47.068Z",
+  "updatedAt": "2026-12-06T21:48:35.327Z",
   "items": [
     {
       "id": "c1wn7w99",
@@ -10,42 +10,6 @@
       "date": "2026-12-05T09:27:59.000Z",
       "minutes": null,
       "category": "tech",
-      "approved": false,
-      "firstSeen": "2026-12-06T21:44:13.802Z"
-    },
-    {
-      "id": "c2v64oz",
-      "title": "【レシピ】ｓ-96 アプリコットのセミコンフィ",
-      "url": "https://everydaybread.jp/member-988/?utm_source=rss&utm_medium=rss&utm_campaign=member-988",
-      "source": "everydaybread",
-      "sourceName": "毎日がパン",
-      "date": "2026-12-05T00:39:59.000Z",
-      "minutes": null,
-      "category": "other",
-      "approved": false,
-      "firstSeen": "2026-12-06T21:44:13.802Z"
-    },
-    {
-      "id": "c2j289v",
-      "title": "【レシピ】ｓ-95 艶出しシロップ",
-      "url": "https://everydaybread.jp/member-987/?utm_source=rss&utm_medium=rss&utm_campaign=member-987",
-      "source": "everydaybread",
-      "sourceName": "毎日がパン",
-      "date": "2026-12-05T00:31:05.000Z",
-      "minutes": null,
-      "category": "tech",
-      "approved": false,
-      "firstSeen": "2026-12-06T21:44:13.802Z"
-    },
-    {
-      "id": "c37a143",
-      "title": "【レシピ】ｓ-94 クロワッサン ＜ポイント動画あり＞",
-      "url": "https://everydaybread.jp/member-989/?utm_source=rss&utm_medium=rss&utm_campaign=member-989",
-      "source": "everydaybread",
-      "sourceName": "毎日がパン",
-      "date": "2026-12-05T00:17:43.000Z",
-      "minutes": null,
-      "category": "interview",
       "approved": false,
       "firstSeen": "2026-12-06T21:44:13.802Z"
     },

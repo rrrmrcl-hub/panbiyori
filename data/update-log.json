@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-06T21:45:47.068Z",
-  "lastSuccess": "2026-12-06T21:45:47.068Z",
+  "lastRun": "2026-12-06T21:48:35.327Z",
+  "lastSuccess": "2026-12-06T21:48:35.327Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -32,7 +32,7 @@
       "feed": "https://fukutomo-pan.com/feed/",
       "found": 10,
       "matched": 10,
-      "added": 10,
+      "added": 0,
       "error": ""
     },
     {
@@ -43,7 +43,7 @@
       "feed": "https://onekitchen-blog.com/feed/",
       "found": 10,
       "matched": 10,
-      "added": 8,
+      "added": 0,
       "error": ""
     },
     {
@@ -54,7 +54,7 @@
       "feed": "https://kokeshiroblog.com/feed/",
       "found": 227,
       "matched": 15,
-      "added": 12,
+      "added": 0,
       "error": ""
     },
     {
@@ -104,6 +104,13 @@
     }
   ],
   "history": [
+    {
+      "at": "2026-12-06T21:48:35.327Z",
+      "result": "一部失敗",
+      "added": 0,
+      "ok": 8,
+      "total": 9
+    },
     {
       "at": "2026-12-06T21:45:47.068Z",
       "result": "一部失敗",
