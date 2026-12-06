@@ -24,6 +24,102 @@
       "kind": "パン教室のブログ",
       "keywords": [],
       "approved": true
+    },
+    {
+      "id": "fukutomo",
+      "name": "ふくともパンブログ",
+      "site": "https://fukutomo-pan.com/",
+      "feed": "https://fukutomo-pan.com/feed/",
+      "kind": "個人ブログ（パンシェルジュ1級）",
+      "keywords": [
+        "パン",
+        "酵母",
+        "発酵",
+        "生地",
+        "小麦",
+        "ベーグル",
+        "食パン",
+        "カンパーニュ",
+        "バゲット",
+        "クロワッサン"
+      ],
+      "approved": false
+    },
+    {
+      "id": "onekitchen",
+      "name": "One Kitchen（おねのパン焼きブログ）",
+      "site": "https://onekitchen-blog.com/",
+      "feed": "https://onekitchen-blog.com/feed/",
+      "kind": "個人ブログ（自家製酵母）",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "kokeshiro",
+      "name": "こけしろブログ",
+      "site": "https://kokeshiroblog.com/",
+      "feed": "https://kokeshiroblog.com/feed/",
+      "kind": "個人ブログ（手ごねパン）",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "hotate",
+      "name": "ほたてのパン作り",
+      "site": "https://hotate678.com/",
+      "feed": "https://hotate678.com/feed/",
+      "kind": "個人ブログ（天然酵母・管理栄養士）",
+      "keywords": [
+        "パン",
+        "酵母",
+        "発酵",
+        "生地",
+        "小麦",
+        "ベーグル",
+        "食パン",
+        "カンパーニュ",
+        "バゲット",
+        "クロワッサン"
+      ],
+      "approved": false
+    },
+    {
+      "id": "chiara",
+      "name": "キアラの気まぐれ料理とパン日記",
+      "site": "https://www.da-chiara-pan.com/",
+      "feed": "https://www.da-chiara-pan.com/feed",
+      "kind": "個人ブログ（自家製酵母・ハード系）",
+      "keywords": [],
+      "approved": false
+    },
+    {
+      "id": "tsujicho",
+      "name": "辻調グループ コラム",
+      "site": "https://www.tsujicho.com/column/",
+      "feed": "",
+      "kind": "調理師専門学校の公式コラム",
+      "keywords": [
+        "パン",
+        "酵母",
+        "発酵",
+        "生地",
+        "小麦",
+        "ベーグル",
+        "食パン",
+        "カンパーニュ",
+        "バゲット",
+        "クロワッサン"
+      ],
+      "approved": false
+    },
+    {
+      "id": "everydaybread",
+      "name": "毎日がパン",
+      "site": "https://everydaybread.jp/",
+      "feed": "https://everydaybread.jp/feed/",
+      "kind": "元パン職人の製パン情報サイト",
+      "keywords": [],
+      "approved": false
     }
   ]
 }

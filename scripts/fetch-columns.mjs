@@ -122,6 +122,41 @@ function parseFeed(xml, base) {
   return items;
 }
 
+// robots.txt（サイトの持ち主が決めた「自動で読みに来るプログラム」へのルール）を確かめる
+const robotsCache = new Map();
+async function robotsAllows(url) {
+  const u = new URL(url);
+  if (!robotsCache.has(u.origin)) {
+    let rules = [];
+    try {
+      const { text } = await fetchText(u.origin + '/robots.txt');
+      let applies = false, inGroup = false;
+      for (const raw of text.split(/\r?\n/)) {
+        const line = raw.replace(/#.*/, '').trim();
+        const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+        if (!m) continue;
+        const key = m[1].toLowerCase(), val = m[2].trim();
+        if (key === 'user-agent') {
+          if (!inGroup) applies = false;
+          inGroup = true;
+          if (val === '*' || /panbiyori/i.test(val)) applies = true;
+        } else {
+          inGroup = false;
+          if (applies && (key === 'disallow' || key === 'allow') && val) rules.push({ allow: key === 'allow', path: val });
+        }
+      }
+    } catch { rules = []; }   // robots.txt がないときは制限なし
+    robotsCache.set(u.origin, rules);
+  }
+  const path = u.pathname + u.search;
+  let best = null;
+  for (const r of robotsCache.get(u.origin)) {
+    const pat = r.path.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$');
+    if (new RegExp('^' + pat).test(path) && (!best || r.path.length > best.path.length)) best = r;
+  }
+  return !best || best.allow;
+}
+
 function categorize(text) {
   for (const c of CATEGORIES) if (c.words.some((w) => text.includes(w))) return c.id;
   return 'other';
@@ -166,6 +201,7 @@ async function main() {
     try {
       let feedUrl = src.feed;
       if (!feedUrl) {
+        if (!(await robotsAllows(src.site))) throw new Error('サイトのルール（robots.txt）で自動取得が禁止されています');
         const page = await fetchText(src.site);
         const feeds = discoverFeeds(page.text, page.finalUrl);
         r.discovered = feeds;
@@ -173,6 +209,7 @@ async function main() {
         feedUrl = feeds[0];
         r.feed = feedUrl;
       }
+      if (!(await robotsAllows(feedUrl))) throw new Error('サイトのルール（robots.txt）で自動取得が禁止されています');
       const { text, finalUrl } = await fetchText(feedUrl);
       const items = parseFeed(text, finalUrl);
       if (!items.length) throw new Error('RSSの中に記事が見つかりませんでした');
