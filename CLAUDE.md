@@ -15,3 +15,10 @@
 - キャラ画像・アイコン（img/icons/、29種）は依頼者提供のイラストから原寸で切り抜いたもの。ロゴ・ヘッダー・キャラ画像は縮小・圧縮・再エンコードしない
 - パンの画像は「写真（利用許可を確認した実物写真＋出典）」「イラスト」「AI生成イメージ」を使い分け、必ずラベルで区別する
 - 写真データは IndexedDB に保存（localStorage には入れない）。JSONでのバックアップ・復元を用意する
+
+## こむぎ先生のパン読みもの（追加機能）
+- GitHub Actions（.github/workflows/columns.yml）が毎日動き、前回成功から48時間たっていれば scripts/fetch-columns.mjs で記事を集める
+- 取得元は data/sources.json。approved: true の取得元の記事だけアプリに表示（依頼者の承認が必要）
+- 保存するのはタイトル・URL・公開日・掲載元・分類だけ。本文・画像は保存しない。AI要約は使わない（依頼者の決定）
+- こむぎ先生の紹介文・ワンポイントは記事の種類ごとの定型文（js/data.js の COLUMN_CATEGORIES）。記事の要約ではないと明記する
+- 結果は data/columns.json、更新記録・エラーは data/update-log.json

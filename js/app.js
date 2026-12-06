@@ -61,6 +61,76 @@
     return `${d.getMonth() + 1}月${d.getDate()}日（${w}）`;
   }
 
+  /* ---------- こむぎ先生のパン読みもの：データ ---------- */
+  // 記事一覧は GitHub の自動処理が data/columns.json に保存します。
+  // 読み込めないときは、前回読み込んだ内容（端末に保存したもの）を使います。
+  const COLUMNS_CACHE = 'panbiyori.columns';
+  const FAV_KEY = 'panbiyori.favorites';
+  let columns = { updatedAt: null, items: [] };
+  let columnsState = 'loading';   // loading / ok / offline
+
+  try { const c = JSON.parse(localStorage.getItem(COLUMNS_CACHE)); if (c && c.items) columns = c; } catch (e) { /* 使えないときは空のまま */ }
+
+  async function loadColumns() {
+    try {
+      const res = await fetch('data/columns.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      columns = data;
+      columnsState = 'ok';
+      try { localStorage.setItem(COLUMNS_CACHE, JSON.stringify(data)); } catch (e) { /* 保存できなくても表示は続ける */ }
+    } catch (e) {
+      columnsState = 'offline';
+    }
+    const page = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0];
+    if (!page || page === 'home' || page === 'columns' || page === 'column') route(true);
+  }
+
+  // 表示してよい取得元の記事だけ
+  const shownColumns = () => (columns.items || []).filter((it) => it.approved);
+  const catOf = (it) => COLUMN_CATEGORIES[it.category] || COLUMN_CATEGORIES.other;
+
+  function fmtDate(iso, withTime) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    let t = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    if (withTime) t += ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+    return t;
+  }
+
+  // お気に入り（文字だけの小さなデータなので、端末の簡易保存場所に保存）
+  function loadFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
+  function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  const isFav = (type, id) => loadFavs().some((f) => f.type === type && f.id === id);
+
+  function columnCard(it) {
+    const cat = catOf(it);
+    return `
+      <a class="col-card" href="#column-${esc(it.id)}">
+        <img class="col-card__icon" src="img/icons/${cat.icon}.png" alt="" loading="lazy" decoding="async">
+        <span class="col-card__body">
+          <span class="col-card__cat">${esc(cat.name)}</span>
+          <span class="col-card__title">${esc(it.title)}</span>
+          <span class="col-card__meta">${esc(it.sourceName)}${it.date ? '・' + fmtDate(it.date) : ''}${it.minutes ? `・約${it.minutes}分で読めます` : ''}</span>
+        </span>
+      </a>`;
+  }
+
+  function updatedLine() {
+    const t = columns.updatedAt ? `最終更新：${fmtDate(columns.updatedAt, true)}` : 'まだ更新されていません';
+    const off = columnsState === 'offline' ? '（通信できないため、前回の内容を表示しています）' : '';
+    return `<p class="col-updated">${t}${off}</p>`;
+  }
+
+  function columnsEmpty() {
+    return `
+      <div class="col-empty">
+        ${charaImg(charaById('komugi'), 'col-empty__chara')}
+        <p class="bubble bubble--small">新しい読みものを準備しています。2日ごとに届くので、楽しみに待っていてくださいね。</p>
+      </div>`;
+  }
+
   /* ---------- 画面：ホーム ---------- */
   function renderHome() {
     const g = greeting();
@@ -94,6 +164,17 @@
           <p>${esc(pick.text)}</p>
           <p class="pick__point"><strong>おすすめポイント</strong>${esc(pick.point)}</p>
           <a class="btn btn--main" href="#recipes">${icon('book', 'icon--sm')}レシピを見る</a>
+        </div>
+      </section>
+
+      <section class="card cols" aria-labelledby="cols-title">
+        <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
+        <div class="cols__body">
+          ${shownColumns().length
+            ? shownColumns().slice(0, 3).map(columnCard).join('')
+            : columnsEmpty()}
+          ${updatedLine()}
+          <a class="btn btn--sub" href="#columns">読みものをもっと見る</a>
         </div>
       </section>
 
@@ -161,6 +242,85 @@
     }
   }
 
+  /* ---------- 画面：パン読みもの 一覧 ---------- */
+  function renderColumns() {
+    const list = shownColumns();
+    app.innerHTML = `
+      ${topBar('こむぎ先生のパン読みもの')}
+      <section class="greet greet--page">
+        ${charaImg(charaById('komugi'), 'greet__chara')}
+        <div class="bubble">
+          <p>パンにまつわる読みものを、2日ごとに集めています。気になる記事は、掲載元のサイトで読めますよ。</p>
+        </div>
+      </section>
+      ${updatedLine()}
+      <div class="col-list">
+        ${list.length ? list.map(columnCard).join('') : columnsEmpty()}
+      </div>
+      <p class="col-note">記事の文章や写真は、それぞれの掲載元のものです。このアプリでは本文を転載せず、タイトルと掲載元・リンクだけを紹介しています。</p>`;
+  }
+
+  /* ---------- 画面：パン読みもの 詳細 ---------- */
+  function renderColumn(id) {
+    const it = shownColumns().find((c) => c.id === id);
+    if (!it) {
+      app.innerHTML = `${topBar('パン読みもの')}
+        <section class="coming card">${columnsEmpty()}
+          <a class="btn btn--main" href="#columns">読みもの一覧へ</a></section>`;
+      return;
+    }
+    const cat = catOf(it);
+    const fav = isFav('column', it.id);
+    app.innerHTML = `
+      ${topBar('パン読みもの')}
+      <article class="col-detail">
+        <div class="col-detail__visual card">
+          <img class="col-detail__icon" src="img/icons/${cat.icon}.png" alt="${esc(cat.name)}のイラスト">
+          <span class="badge badge--illust">イラスト</span>
+        </div>
+        <p class="col-card__cat">${esc(cat.name)}</p>
+        <h2 class="col-detail__title">${esc(it.title)}</h2>
+        <dl class="col-detail__meta">
+          <div><dt>掲載元</dt><dd>${esc(it.sourceName)}</dd></div>
+          ${it.date ? `<div><dt>公開日</dt><dd>${fmtDate(it.date)}</dd></div>` : ''}
+          ${it.minutes ? `<div><dt>読む時間</dt><dd>約${it.minutes}分</dd></div>` : ''}
+        </dl>
+
+        <section class="greet">
+          ${charaImg(charaById('komugi'), 'greet__chara')}
+          <div class="bubble"><p>${esc(cat.intro)}</p></div>
+        </section>
+
+        <section class="card col-tip">
+          <h3>${icon('star', 'icon--sm')}こむぎ先生のワンポイント</h3>
+          <p>${esc(cat.tip)}</p>
+          <p class="col-tip__note">※記事の内容ではなく、パン作りのヒントです。</p>
+        </section>
+
+        <a class="btn btn--main" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">元の記事を読む（${esc(it.sourceName)}）</a>
+        <button type="button" class="btn btn--sub btn--fav ${fav ? 'is-on' : ''}" id="fav-btn" aria-pressed="${fav}">
+          ${icon('heart', 'icon--sm')}<span>${fav ? 'お気に入りに登録済み' : 'お気に入りに登録'}</span>
+        </button>
+        <p class="col-note">元の記事は掲載元のサイトで開きます。記事の文章・写真の権利は掲載元にあります。</p>
+      </article>`;
+
+    document.getElementById('fav-btn').addEventListener('click', () => {
+      let list = loadFavs();
+      if (isFav('column', it.id)) list = list.filter((f) => !(f.type === 'column' && f.id === it.id));
+      else list.unshift({ type: 'column', id: it.id, title: it.title, url: it.url, sourceName: it.sourceName, savedAt: new Date().toISOString() });
+      if (!saveFavs(list)) alertBox('この端末では、お気に入りを保存できませんでした。');
+      renderColumn(id);
+    });
+  }
+
+  function alertBox(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
   /* ---------- 画面：まだ作っていない機能（準備中） ---------- */
   const COMING = {
     recipes:   { chara: 'shokupan',  stage: 4, text: '食パン・菓子パン・ベーグルなどのレシピを、写真とイラストで見られるようにします。分量を個数に合わせて変えることもできます。' },
@@ -186,16 +346,19 @@
   }
 
   /* ---------- 画面の切り替え（ルーター） ---------- */
-  function route() {
+  function route(keepScroll) {
     const hash = location.hash.replace(/^#\/?/, '');
     const [page, param] = hash.split(/[-/]/);
     if (!page || page === 'home') renderHome();
     else if (page === 'friends') renderFriends(param);
+    else if (page === 'columns') renderColumns();
+    else if (page === 'column') renderColumn(param);
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (page !== 'friends' || !param) window.scrollTo(0, 0);
+    if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
 
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => route());
   route();
+  loadColumns();
 })();

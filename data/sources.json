@@ -1,0 +1,41 @@
+{
+  "_説明": "こむぎ先生のパン読みもの の取得元一覧。approved が true の取得元の記事だけがアプリに表示されます。feed が空のときは site のページからRSSの場所を自動で探します。keywords に1つでも当てはまる記事だけを集めます（空ならすべて）。",
+  "sources": [
+    {
+      "id": "cotta",
+      "name": "cotta（コッタ）",
+      "site": "https://www.cotta.jp/",
+      "feed": "",
+      "kind": "製菓・製パン材料の専門店",
+      "keywords": ["パン", "酵母", "発酵", "強力粉", "小麦", "生地", "ベーグル", "食パン", "クロワッサン", "米粉"],
+      "approved": false
+    },
+    {
+      "id": "at-s-musubime",
+      "name": "静岡新聞 むすびめ（パン職人連載コラム）",
+      "site": "https://www.at-s.com/",
+      "feed": "",
+      "kind": "新聞社のWebメディア",
+      "keywords": ["パン職人連載コラム", "パン職人"],
+      "approved": false
+    },
+    {
+      "id": "nissyoku",
+      "name": "日本食糧新聞",
+      "site": "https://news.nissyoku.co.jp/",
+      "feed": "",
+      "kind": "食品業界の専門紙",
+      "keywords": ["パン", "製パン", "ベーカリー", "小麦粉", "酵母"],
+      "approved": false
+    },
+    {
+      "id": "pan-muchu",
+      "name": "こだわり酵母パン教室フリーゼ（ブログ）",
+      "site": "https://ameblo.jp/pan-muchu/",
+      "feed": "https://rssblog.ameba.jp/pan-muchu/rss20.xml",
+      "kind": "パン教室のブログ",
+      "keywords": [],
+      "approved": false
+    }
+  ]
+}

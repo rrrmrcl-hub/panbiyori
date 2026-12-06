@@ -245,3 +245,57 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- フッター ---------- */
 .foot { margin-top: 36px; text-align: center; color: var(--text-sub); font-size: 14px; }
 .foot__note { font-size: 12px; margin-top: 4px; }
+
+/* ---------- こむぎ先生のパン読みもの ---------- */
+.cols { margin-top: 20px; overflow: hidden; }
+.cols .section-title { padding: 12px 16px; background: #EAF1E2; color: var(--brown-dark); }
+.cols__body { padding: 8px 14px 18px; }
+
+.col-card {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 12px 4px;
+  border-bottom: 2px dashed var(--line);
+}
+.col-card:last-of-type { border-bottom: 0; }
+.col-card:active { background: #FFFBF3; }
+.col-card__icon { width: 64px; height: 64px; object-fit: contain; }
+.col-card__body { display: grid; gap: 2px; }
+.col-card__cat {
+  justify-self: start;
+  font-size: 12px; font-weight: 700; color: #5C7A4A;
+  background: #EEF4E7; border-radius: 999px; padding: 0 10px;
+}
+.col-card__title { font-size: 16px; font-weight: 700; color: var(--brown-dark); line-height: 1.5; }
+.col-card__meta { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+
+.col-updated { font-size: 13px; color: var(--text-sub); margin: 8px 4px 0; }
+.col-empty { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; padding: 8px 0; }
+.col-empty__chara { width: 90px; }
+.col-list { margin-top: 8px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 14px; }
+.col-note { font-size: 13px; color: var(--text-sub); margin: 14px 4px 0; }
+.greet--page { margin-top: 16px; }
+
+.col-detail { display: grid; gap: 14px; margin-top: 16px; }
+.col-detail__visual {
+  position: relative; display: grid; place-items: center; height: 200px;
+  background: linear-gradient(160deg, #FBEBD3, #F6E0C3);
+}
+.col-detail__icon { max-height: 170px; width: auto; }
+.col-detail__title { font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--brown-dark); }
+.col-detail__meta { margin: 0; display: grid; gap: 4px; font-size: 15px; }
+.col-detail__meta div { display: flex; gap: 10px; }
+.col-detail__meta dt { color: var(--text-sub); min-width: 5em; }
+.col-detail__meta dd { margin: 0; }
+.col-detail .greet { margin: 0; }
+.col-tip { padding: 14px 16px; background: #F4F8EF; box-shadow: none; }
+.col-tip h3 { display: flex; align-items: center; gap: 6px; font-size: 16px; color: #5C7A4A; margin: 0 0 4px; }
+.col-tip__note { font-size: 12px; color: var(--text-sub); margin-top: 6px; }
+.col-detail .btn { width: 100%; }
+.col-detail .btn--sub { margin-top: 0; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.btn--fav.is-on { background: #FCE6EA; border-color: var(--pink); color: #B04A5A; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--brown-dark); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; z-index: 50;
+  max-width: 90vw;
+}
