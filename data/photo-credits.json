@@ -1,0 +1,82 @@
+{
+  "history": {
+    "file": "img/photos/history.jpg",
+    "alt": "丸いカンパーニュ",
+    "title": "Boule de campagne 01.jpg",
+    "author": "Zantastik",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boule_de_campagne_01.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "world": {
+    "file": "img/photos/world.jpg",
+    "alt": "トルコのシミット",
+    "title": "Simit (rectangular).jpg",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Simit_(rectangular).jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "tech": {
+    "file": "img/photos/tech.jpg",
+    "alt": "パン生地をこねる手",
+    "title": "Baker woman's hands kneading bread dough.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "yeast": {
+    "file": "img/photos/yeast.jpg",
+    "alt": "びんに入った自家製の発酵種",
+    "title": "Sourdough starter 001.jpg",
+    "author": "Jeuwre",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sourdough_starter_001.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "interview": {
+    "file": "img/photos/interview.jpg",
+    "alt": "オーブンにパンを入れるパン職人",
+    "title": "Putting bread in the oven (5958998763).jpg",
+    "author": "Jeremy Keith from Brighton &amp; Hove, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Putting_bread_in_the_oven_(5958998763).jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "rare": {
+    "file": "img/photos/rare.jpg",
+    "alt": "スペインのパン・デ・クリスタルの断面",
+    "title": "Chapata de cristal (3).jpg",
+    "author": "El Mono Español",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapata_de_cristal_(3).jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "season": {
+    "file": "img/photos/season.jpg",
+    "alt": "焼き上がったシュトレン",
+    "title": "Stollen im Backofen.JPG",
+    "author": "ChristianSW",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stollen_im_Backofen.JPG",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "other": {
+    "file": "img/photos/other.jpg",
+    "alt": "パン屋さんに並ぶパン",
+    "title": "Domaci hljeb sa sjemenkama u pekari - Bosnia and Herzegovina (2025).jpg",
+    "author": "Minja Klarić",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Domaci_hljeb_sa_sjemenkama_u_pekari_-_Bosnia_and_Herzegovina_(2025).jpg",
+    "source": "ウィキメディア・コモンズ"
+  }
+}
