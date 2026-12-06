@@ -7,7 +7,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const UA = 'PanbiyoriBot/1.0 (https://github.com/rrrmrcl-hub/panbiyori)';
-const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const { photos } = JSON.parse(await readFile('data/photos.json', 'utf8'));
 await mkdir('img/photos', { recursive: true });
 const credits = {};

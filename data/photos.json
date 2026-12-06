@@ -1,13 +1,50 @@
 {
   "_説明": "アプリで使う写真（ウィキメディア・コモンズ）。確認して選んだものだけを書きます。自動処理が img/photos/ に保存し、撮影者とライセンスを data/photo-credits.json に書き出します。",
   "photos": [
-    { "key": "history",   "title": "File:Boule de campagne 01.jpg",                    "alt": "丸いカンパーニュ" },
-    { "key": "world",     "title": "File:Simit (rectangular).jpg",                      "alt": "トルコのシミット" },
-    { "key": "tech",      "title": "File:Baker woman's hands kneading bread dough.jpg", "alt": "パン生地をこねる手" },
-    { "key": "yeast",     "title": "File:Sourdough starter 001.jpg",                    "alt": "びんに入った自家製の発酵種" },
-    { "key": "interview", "title": "File:Putting bread in the oven (5958998763).jpg",   "alt": "オーブンにパンを入れるパン職人" },
-    { "key": "rare",      "title": "File:Chapata de cristal (3).jpg",                   "alt": "スペインのパン・デ・クリスタルの断面" },
-    { "key": "season",    "title": "File:Stollen im Backofen.JPG",                      "alt": "焼き上がったシュトレン" },
-    { "key": "other",     "title": "File:Domaci hljeb sa sjemenkama u pekari - Bosnia and Herzegovina (2025).jpg", "alt": "パン屋さんに並ぶパン" }
+    {
+      "key": "history",
+      "title": "File:Boule de campagne 01.jpg",
+      "alt": "丸いカンパーニュ"
+    },
+    {
+      "key": "world",
+      "title": "File:Simit (rectangular).jpg",
+      "alt": "トルコのシミット"
+    },
+    {
+      "key": "tech",
+      "title": "File:Baker woman's hands kneading bread dough.jpg",
+      "alt": "パン生地をこねる手"
+    },
+    {
+      "key": "yeast",
+      "title": "File:Sourdough starter 001.jpg",
+      "alt": "びんに入った自家製の発酵種"
+    },
+    {
+      "key": "material",
+      "title": "File:Kneading bread dough.jpg",
+      "alt": "ボウルの中で粉と生地を混ぜているところ"
+    },
+    {
+      "key": "interview",
+      "title": "File:Putting bread in the oven (5958998763).jpg",
+      "alt": "オーブンにパンを入れるパン職人"
+    },
+    {
+      "key": "rare",
+      "title": "File:Chapata de cristal (3).jpg",
+      "alt": "スペインのパン・デ・クリスタルの断面"
+    },
+    {
+      "key": "season",
+      "title": "File:Stollen im Backofen.JPG",
+      "alt": "焼き上がったシュトレン"
+    },
+    {
+      "key": "other",
+      "title": "File:Domaci hljeb sa sjemenkama u pekari - Bosnia and Herzegovina (2025).jpg",
+      "alt": "パン屋さんに並ぶパン"
+    }
   ]
 }

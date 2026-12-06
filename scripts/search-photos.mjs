@@ -8,7 +8,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const UA = 'PanbiyoriBot/1.0 (https://github.com/rrrmrcl-hub/panbiyori)';
 const OK_LICENSE = /^(cc0|public domain|pd|cc by(-sa)? \d)/i;
-const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 const { searches } = JSON.parse(await readFile('data/photo-search.json', 'utf8'));
 const out = {};
