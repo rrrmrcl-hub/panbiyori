@@ -152,6 +152,7 @@
     const g = greeting();
     const pick = todaysPick();
     const pc = charaById(pick.chara);
+    const pickPhoto = pick.photo && photoCredits[pick.photo];
     const komugi = charaById('komugi');
 
     app.innerHTML = `
@@ -166,11 +167,14 @@
 
       <section class="card pick" aria-labelledby="pick-title">
         <h2 id="pick-title" class="section-title">${icon('star', 'icon--sm')}今日のおすすめ</h2>
-        <div class="pick__visual">
-          ${charaImg(pc, 'pick__chara')}
-          <span class="badge badge--illust">イラスト</span>
+        <div class="pick__visual ${pickPhoto ? 'pick__visual--photo' : ''}">
+          ${pickPhoto
+            ? `<img class="pick__photo" src="${pickPhoto.file}" alt="${esc(pickPhoto.alt)}の写真">
+               <span class="badge badge--top">写真</span>`
+            : `${charaImg(pc, 'pick__chara')}<span class="badge badge--illust">イラスト</span>`}
           ${meru('peek', 'pick__meru', 'peek')}
         </div>
+        ${pickPhoto ? `<p class="photo-credit">写真：<a href="${esc(pickPhoto.page)}" target="_blank" rel="noopener noreferrer">${esc(pickPhoto.author)}</a>（${esc(pickPhoto.license)}）／${esc(pickPhoto.source)}</p>` : ''}
         <div class="pick__body">
           <h3 class="pick__name">${esc(pick.name)}</h3>
           <p class="pick__level">難易度 ${stars(pick.level)}</p>
@@ -187,16 +191,6 @@
         </button>
       </div>
 
-      <section class="card cols" aria-labelledby="cols-title">
-        <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
-        <div class="cols__body">
-          ${shownColumns().length
-            ? shownColumns().slice(0, 3).map(columnCard).join('')
-            : columnsEmpty()}
-          ${updatedLine()}
-          <a class="btn btn--sub" href="#columns">読みものをもっと見る</a>
-        </div>
-      </section>
 
       <nav aria-label="メインメニュー">
         <h2 class="section-title section-title--plain">メニュー</h2>
@@ -211,6 +205,17 @@
             </li>`).join('')}
         </ul>
       </nav>
+
+      <section class="card cols" aria-labelledby="cols-title">
+        <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
+        <div class="cols__body">
+          ${shownColumns().length
+            ? shownColumns().slice(0, 3).map(columnCard).join('')
+            : columnsEmpty()}
+          ${updatedLine()}
+          <a class="btn btn--sub" href="#columns">読みものをもっと見る</a>
+        </div>
+      </section>
 
       <section class="friends" aria-labelledby="friends-title">
         <h2 id="friends-title" class="section-title section-title--plain">アプリの仲間たち</h2>
