@@ -467,7 +467,7 @@ const PanRecords = (function () {
     return `
       <section class="card insta" aria-labelledby="insta-h">
         <h3 id="insta-h" class="insta__h"><img src="img/icons/photos.png" alt="">Instagramに投稿する</h3>
-        <div class="insta__lead">${meru('wink', 'insta__meru')}<p>こむぎ先生が投稿文を考えました。自由に書き直してから使ってくださいね。</p></div>
+        <div class="insta__lead">${meru('wink', 'insta__meru')}<p>メルちゃんが投稿文を考えました。自由に書き直してから使ってくださいね。</p></div>
         <label class="field"><span class="field__label">投稿文</span>
           <textarea class="input insta__text" id="insta-text" rows="8">${esc(makeCaption(r))}</textarea></label>
         <ol class="insta__steps">
