@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-06T11:28:11.873Z",
-  "lastSuccess": "2026-12-06T11:28:11.873Z",
+  "lastRun": "2026-12-06T21:44:13.802Z",
+  "lastSuccess": "2026-12-06T21:44:13.802Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -23,9 +23,94 @@
       "matched": 10,
       "added": 0,
       "error": ""
+    },
+    {
+      "id": "fukutomo",
+      "name": "ふくともパンブログ",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://fukutomo-pan.com/feed/",
+      "found": 10,
+      "matched": 10,
+      "added": 10,
+      "error": ""
+    },
+    {
+      "id": "onekitchen",
+      "name": "One Kitchen（おねのパン焼きブログ）",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://onekitchen-blog.com/feed/",
+      "found": 10,
+      "matched": 10,
+      "added": 10,
+      "error": ""
+    },
+    {
+      "id": "kokeshiro",
+      "name": "こけしろブログ",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://kokeshiroblog.com/feed/",
+      "found": 227,
+      "matched": 15,
+      "added": 15,
+      "error": ""
+    },
+    {
+      "id": "hotate",
+      "name": "ほたてのパン作り",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://hotate678.com/feed/",
+      "found": 10,
+      "matched": 10,
+      "added": 10,
+      "error": ""
+    },
+    {
+      "id": "chiara",
+      "name": "キアラの気まぐれ料理とパン日記",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://www.da-chiara-pan.com/feed",
+      "found": 30,
+      "matched": 15,
+      "added": 15,
+      "error": ""
+    },
+    {
+      "id": "tsujicho",
+      "name": "辻調グループ コラム",
+      "approved": false,
+      "status": "error",
+      "feed": "",
+      "found": 0,
+      "matched": 0,
+      "added": 0,
+      "error": "ページの中にRSSが見つかりませんでした",
+      "discovered": []
+    },
+    {
+      "id": "everydaybread",
+      "name": "毎日がパン",
+      "approved": false,
+      "status": "ok",
+      "feed": "https://everydaybread.jp/feed/",
+      "found": 10,
+      "matched": 10,
+      "added": 10,
+      "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-06T21:44:13.802Z",
+      "result": "一部失敗",
+      "added": 70,
+      "ok": 8,
+      "total": 9
+    },
     {
       "at": "2026-12-06T11:28:11.873Z",
       "result": "すべて成功",
@@ -55,5 +140,5 @@
       "total": 4
     }
   ],
-  "result": "すべて成功"
+  "result": "一部失敗"
 }
