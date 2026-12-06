@@ -88,5 +88,55 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Domaci_hljeb_sa_sjemenkama_u_pekari_-_Bosnia_and_Herzegovina_(2025).jpg",
     "source": "ウィキメディア・コモンズ"
+  },
+  "bread-shokupan": {
+    "file": "img/photos/bread-shokupan.jpg",
+    "alt": "角形の食パン",
+    "title": "乃が美 食パン (46743612265).jpg",
+    "author": "lazy fri13th",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E4%B9%83%E3%81%8C%E7%BE%8E_%E9%A3%9F%E3%83%91%E3%83%B3_(46743612265).jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "bread-croissant": {
+    "file": "img/photos/bread-croissant.jpg",
+    "alt": "クロワッサン",
+    "title": "Croissant-Petr Kratochvil.jpg",
+    "author": "Petr Kratochvil",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "bread-melonpan": {
+    "file": "img/photos/bread-melonpan.jpg",
+    "alt": "かごに並んだメロンパン",
+    "title": "Melonpan.jpg",
+    "author": "Sakurai Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Melonpan.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "bread-bagel": {
+    "file": "img/photos/bread-bagel.jpg",
+    "alt": "ごまのベーグル",
+    "title": "Bagel with sesame 3.jpg",
+    "author": "Shisma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bagel_with_sesame_3.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "bread-baguette": {
+    "file": "img/photos/bread-baguette.jpg",
+    "alt": "バゲット",
+    "title": "Baguettes - stonesoup.jpg",
+    "author": "jules / stonesoup",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg",
+    "source": "ウィキメディア・コモンズ"
   }
 }
