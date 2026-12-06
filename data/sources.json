@@ -1,5 +1,5 @@
 {
-  "_説明": "こむぎ先生のパン読みもの の取得元一覧。approved が true の取得元の記事だけがアプリに表示されます。feed が空のときは site のページからRSSの場所を自動で探します。keywords に1つでも当てはまる記事だけを集めます（空ならすべて）。",
+  "_説明": "こむぎ先生のパン読みもの の取得元一覧。approved が true の取得元の記事だけがアプリに表示されます。feed が空のときは site のページからRSSの場所を自動で探します。keywords に1つでも当てはまる記事だけを集めます（空ならすべて）。 exclude に書いた文字の並び（正規表現）に当てはまる記事は集めません。",
   "sources": [
     {
       "id": "nissyoku",
@@ -119,7 +119,12 @@
       "feed": "https://everydaybread.jp/feed/",
       "kind": "元パン職人の製パン情報サイト",
       "keywords": [],
-      "approved": false
+      "approved": false,
+      "exclude": [
+        "^【レシピ】",
+        "会員限定",
+        "メンバー限定"
+      ]
     }
   ]
 }

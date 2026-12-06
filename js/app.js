@@ -127,7 +127,8 @@
         <span class="col-card__body">
           <span class="col-card__cat">${esc(cat.name)}</span>
           <span class="col-card__title">${esc(it.title)}</span>
-          <span class="col-card__meta">${esc(it.sourceName)}${it.date ? '・' + fmtDate(it.date) : ''}${it.minutes ? `・約${it.minutes}分で読めます` : ''}</span>
+          <span class="col-card__meta">${esc(it.sourceName)}</span>
+          <span class="col-card__meta">${it.date ? '公開 ' + fmtDate(it.date) : ''}${it.minutes ? `・約${it.minutes}分で読めます` : ''}</span>
         </span>
       </a>`;
   }
@@ -351,6 +352,7 @@
         <dl class="col-detail__meta">
           <div><dt>掲載元</dt><dd>${esc(it.sourceName)}</dd></div>
           ${it.date ? `<div><dt>公開日</dt><dd>${fmtDate(it.date)}</dd></div>` : ''}
+          ${it.firstSeen ? `<div><dt>アプリに届いた日</dt><dd>${fmtDate(it.firstSeen)}</dd></div>` : ''}
           ${it.minutes ? `<div><dt>読む時間</dt><dd>約${it.minutes}分</dd></div>` : ''}
         </dl>
 

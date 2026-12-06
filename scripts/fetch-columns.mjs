@@ -17,7 +17,7 @@ const COLUMNS_FILE = 'data/columns.json';
 const LOG_FILE = 'data/update-log.json';
 
 const INTERVAL_HOURS = 48;       // 更新の間隔
-const MAX_ITEMS = 60;            // 保存しておく記事の最大数
+const MAX_ITEMS = 300;           // 保存しておく記事の最大数（新着がなくても過去の記事を残す）
 const MAX_PER_SOURCE = 15;       // 1回で1つの取得元から取り込む最大数
 const TIMEOUT_MS = 20000;        // 1回の通信を待つ最大時間
 const USER_AGENT = 'PanbiyoriBot/1.0 (+https://github.com/rrrmrcl-hub/panbiyori)';
@@ -157,8 +157,11 @@ async function robotsAllows(url) {
   return !best || best.allow;
 }
 
-function categorize(text) {
-  for (const c of CATEGORIES) if (c.words.some((w) => text.includes(w))) return c.id;
+// タイトル → 記事のカテゴリー → 本文の順に見て、最初に当てはまった種類にする
+function categorize(...texts) {
+  for (const text of texts) {
+    for (const c of CATEGORIES) if (c.words.some((w) => text.includes(w))) return c.id;
+  }
   return 'other';
 }
 
@@ -218,6 +221,7 @@ async function main() {
       const kw = src.keywords || [];
       const picked = items
         .filter((it) => !kw.length || kw.some((w) => (it.title + ' ' + it.cats + ' ' + it.body).includes(w)))
+        .filter((it) => !(src.exclude || []).some((p) => new RegExp(p).test(it.title + ' ' + it.cats)))
         .slice(0, MAX_PER_SOURCE);
       r.matched = picked.length;
 
@@ -231,7 +235,7 @@ async function main() {
           sourceName: src.name,
           date: it.date,
           minutes: readingMinutes(it.body),
-          category: categorize(it.title + ' ' + it.cats + ' ' + it.body.slice(0, 600)),
+          category: categorize(it.title, it.cats, it.body.slice(0, 600)),
           approved: !!src.approved,
           firstSeen: prev ? prev.firstSeen : now.toISOString()
         };
