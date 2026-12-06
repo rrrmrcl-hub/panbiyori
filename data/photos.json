@@ -45,6 +45,31 @@
       "key": "other",
       "title": "File:Domaci hljeb sa sjemenkama u pekari - Bosnia and Herzegovina (2025).jpg",
       "alt": "パン屋さんに並ぶパン"
+    },
+    {
+      "key": "bread-shokupan",
+      "title": "File:乃が美 食パン (46743612265).jpg",
+      "alt": "角形の食パン"
+    },
+    {
+      "key": "bread-croissant",
+      "title": "File:Croissant-Petr Kratochvil.jpg",
+      "alt": "クロワッサン"
+    },
+    {
+      "key": "bread-melonpan",
+      "title": "File:Melonpan.jpg",
+      "alt": "かごに並んだメロンパン"
+    },
+    {
+      "key": "bread-bagel",
+      "title": "File:Bagel with sesame 3.jpg",
+      "alt": "ごまのベーグル"
+    },
+    {
+      "key": "bread-baguette",
+      "title": "File:Baguettes - stonesoup.jpg",
+      "alt": "バゲット"
     }
   ]
 }
