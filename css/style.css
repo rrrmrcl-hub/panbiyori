@@ -979,3 +979,21 @@ span.friends__tagged { height: auto; }
 .menu--tiles .menu__sub { display: block; white-space: nowrap; font-size: clamp(11px, 3.1vw, 13px); margin-top: 2px; }
 .menu--tiles li:last-child:nth-child(odd) .menu__title { padding-right: 0; }
 @media (max-width: 350px) { .menu--tiles .menu__icon { width: 40px; height: 40px; } }
+
+/* ---------- ダイエットパン ---------- */
+.rc-card__nutri { display: block; font-size: 12px; font-weight: 700; color: #4F8A63; margin-top: 2px; }
+.dt-today { margin-top: 18px; }
+.dt-today .rc-card { box-shadow: 0 0 0 3px #CFE6D7, var(--shadow); }
+.rc-nutri__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.rc-nutri__grid div { background: #EEF6F0; border-radius: 12px; padding: 8px 4px; text-align: center; }
+.rc-nutri__grid dt { font-size: 11.5px; color: var(--text-sub); }
+.rc-nutri__grid dd { margin: 2px 0 0; font-size: 12px; color: #2F6B45; }
+.rc-nutri__grid b { font-size: 20px; }
+.rc-nutri__ref { font-size: 13px; background: #FFF8E8; border-radius: 10px; padding: 6px 10px; }
+.dt-flours { margin-top: 20px; }
+.dt-flour { border-bottom: 1px dashed rgba(160,120,80,.3); padding: 10px 0; }
+.dt-flour:last-child { border-bottom: 0; }
+.dt-flour summary { font-weight: 700; color: var(--brown-dark); cursor: pointer; min-height: 32px; }
+.dt-flour p { margin: 6px 0 0; line-height: 1.8; }
+.dt-links { margin-top: 22px; }
+@media (max-width: 350px) { .rc-nutri__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

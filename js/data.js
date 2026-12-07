@@ -37,6 +37,7 @@ const CHARACTERS = [
 const MENUS = [
   { id: 'recipes',   title: 'パンのレシピ',   sub: '作り方を見る',       icon: 'recipe',     color: '#FBE3DF', route: '#recipes' },
   { id: 'world',     title: '世界のパン図鑑', sub: 'めずらしいパン',     icon: 'world',    color: '#E6EFDD', route: '#world' },
+  { id: 'diet',      title: 'ダイエットパン', sub: 'おから・大豆粉・米粉', icon: 'scale',    color: '#E4F1EA', route: '#diet' },
   { id: 'suggest',   title: '今日のパン提案', sub: 'こむぎ先生のアイデア', icon: 'idea',     color: '#FBF0D2', route: '#suggest' },
   { id: 'records',   title: 'パン作りの記録', sub: '写真で記録する',     icon: 'camera',   color: '#E3ECF7', route: '#records' },
   { id: 'calendar',  title: 'パンカレンダー', sub: '作った日をふり返る', icon: 'calendar', color: '#EEE5F5', route: '#calendar' },

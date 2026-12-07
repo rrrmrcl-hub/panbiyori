@@ -44,7 +44,7 @@
   let photoCredits = {};
   fetch('data/photo-credits.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
-    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news'].includes(pg)) route(true); })
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news', 'diet'].includes(pg)) route(true); })
     .catch(() => {});
 
   // 図鑑に毎週足すもの（data/zukan-more.json）を ZUKAN に加える
@@ -488,9 +488,10 @@
     else if (page === 'calendar') PanCalendar.render();
     else if (page === 'backup') PanCalendar.renderBackup();
     else if (page === 'news') PanNews.render();
+    else if (page === 'diet') PanRecipes.renderDiet();
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news', 'diet'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }

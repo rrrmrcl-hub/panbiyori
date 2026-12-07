@@ -15,7 +15,7 @@ const PanRecipes = (function () {
   function cleanup() { urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
 
   // 画面の状態（一覧の絞りこみ、分量の個数）
-  const state = { cat: 'all', tab: 'all', area: 'all', kind: 'all', favType: 'all', counts: {}, linkCat: 'all' };
+  const state = { cat: 'all', tab: 'all', area: 'all', kind: 'all', dietType: 'all', favType: 'all', counts: {}, linkCat: 'all' };
 
   /* ---------- みつけたレシピ（ウェブのレシピへのリンク集。料理名・サイト名・URLだけ） ---------- */
   let links = null;
@@ -157,6 +157,9 @@ const PanRecipes = (function () {
     sugar: svg(`<path d="M24 80c0-22 26-30 56-30s56 8 56 30z" fill="#FFFDF8" stroke="${DS}"/><path d="M66 16h40l-6 12H72z" fill="${W}"/><path d="M86 28v-4"/><circle cx="74" cy="38" r="1.6" fill="${DS}" stroke="none"/><circle cx="86" cy="42" r="1.6" fill="${DS}" stroke="none"/><circle cx="96" cy="36" r="1.6" fill="${DS}" stroke="none"/>`),
     face: svg(`<circle cx="80" cy="54" r="32" fill="#E7B877" stroke="${DS}"/><circle cx="68" cy="50" r="3.5" fill="${B}" stroke="none"/><circle cx="92" cy="50" r="3.5" fill="${B}" stroke="none"/><path d="M72 64c5 5 11 5 16 0"/><circle cx="62" cy="60" r="4" fill="${P}" stroke="none"/><circle cx="98" cy="60" r="4" fill="${P}" stroke="none"/><path d="M128 20l-20 24" stroke-width="6" stroke="#6B4220"/><path d="M108 44l-4 6" stroke-width="3"/>`),
     cut: svg(`<circle cx="70" cy="60" r="28" fill="${D}" stroke="${DS}"/><path d="M70 32v14M44 50l12 5M96 50l-12 5M52 82l9-10M88 82l-9-10" stroke="${B}"/><circle cx="128" cy="30" r="7"/><circle cx="140" cy="44" r="7"/><path d="M122 36l-24 20M134 48l-36 8" stroke-width="3"/>`),
+    micro: svg(`<rect x="22" y="18" width="116" height="70" rx="10" fill="${W}"/><rect x="32" y="28" width="72" height="50" rx="6" fill="#EAF1F7"/><rect x="112" y="30" width="16" height="6" rx="2" fill="${G}"/><circle cx="120" cy="50" r="4"/><circle cx="120" cy="64" r="4"/><path d="M50 66h36" stroke="${DS}"/><path d="M54 66c0-10 6-14 14-14s14 4 14 14" fill="${D}" stroke="${DS}"/><path d="M58 44c-2-4 2-6 0-10M68 42c-2-4 2-6 0-10M78 44c-2-4 2-6 0-10" stroke="#B9C9DD"/>`),
+    steam: svg(`<path d="M36 46h88v34a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="#E9C98B"/><path d="M36 58h88M36 70h88" stroke="${DS}"/><path d="M30 46h100" stroke-width="4"/><circle cx="62" cy="40" r="9" fill="${W}" stroke="${DS}"/><circle cx="98" cy="40" r="9" fill="${W}" stroke="${DS}"/><path d="M56 26c-3-5 3-7 0-12M80 24c-3-5 3-7 0-12M104 26c-3-5 3-7 0-12" stroke="#B9C9DD"/>`),
+    fry: svg(`<ellipse cx="72" cy="62" rx="48" ry="16" fill="#D9D3CB"/><ellipse cx="72" cy="58" rx="40" ry="11" fill="#7A7068" stroke="none"/><ellipse cx="72" cy="56" rx="22" ry="7" fill="${D}" stroke="${DS}"/><path d="M118 60l32-10" stroke-width="6" stroke="#6B4220"/><path d="M52 36c-2-4 2-6 0-10M72 34c-2-4 2-6 0-10M92 36c-2-4 2-6 0-10" stroke="#E07B53"/>`),
     tie: svg(`<circle cx="80" cy="56" r="30" fill="#F2B84B" stroke="${DS}"/><path d="M80 26v60M50 56h60M59 35l42 42M101 35L59 77" stroke="#FFF8EC" stroke-width="2"/><circle cx="80" cy="56" r="4" fill="#7DAA5E" stroke="none"/>`)
   };
 
@@ -199,7 +202,7 @@ const PanRecipes = (function () {
               <span class="rc-card__visual">${thumb(r.photo, r.chara, r.name)}</span>
               <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(r.cat).name)}</span>
                 <strong>${esc(r.name)}</strong>
-                <span class="rc-card__meta">${U().stars(r.level)}<span class="rc-time">⏱ ${esc(r.time.replace(/（.*）/, ''))}</span></span></span>
+                <span class="rc-card__meta">${U().stars(r.level)}<span class="rc-time">⏱ ${esc(r.time.replace(/（.*）/, ''))}</span></span>${r.nutri ? `<span class="rc-card__nutri">${r.nutri.kcal}kcal・糖質${r.nutri.carb}g</span>` : ''}</span>
             </a>`).join('')}
         </div>
         <p class="rc-note">写真はパンのイメージです（このアプリのレシピで焼いたものではありません）。写真がないものはイラストで表示しています。</p>`;
@@ -317,6 +320,8 @@ const PanRecipes = (function () {
       let rest = text;
       const hit = [];
       const add = (x) => { if (x && !hit.includes(x)) hit.push(x); };
+      // 「すべての材料を混ぜ」と書いた手順は、全部の材料
+      if (/すべての材料|材料をすべて/.test(text) && !/の材料をすべて/.test(text)) { ingList.forEach(add); return hit.slice(); }
       // 「パン生地の材料（バター以外）」「上の生地は、材料を…」のような書き方は、そのグループの材料をまとめて
       const gm = text.match(/([^\s、。・「」]+?)の材料(?:（([^）]+)以外）)?/);
       if (gm) {
@@ -333,7 +338,7 @@ const PanRecipes = (function () {
       const found = [];
       allBases.slice().sort((p, q) => q.length - p.length).forEach((base) => {
         const f = formsOf(base).find((t) => {
-          const re = t === '水' ? /(?<!霧)水(?![けっ分が]|をふ)/ : t === '塩' ? /塩(?!を抜|抜|漬|が)/ : new RegExp(escRe(t) + '(?!が|）?をふ|をつけ)');
+          const re = t === '水' ? /(?<!霧)水(?![けっ分が]|をふ)/ : t === '塩' ? /塩(?!を抜|抜|漬|が)/ : new RegExp(escRe(t) + '(?!が|）?をふ|をつけ|（分量外）)');
           return re.test(rest);
         });
         if (!f) return;
@@ -383,7 +388,26 @@ const PanRecipes = (function () {
         <h2 class="rc-detail__title">${esc(r.name)}</h2>
         ${r.lead ? `<p class="rc-detail__lead">${esc(r.lead)}</p>` : ''}
         ${info.length ? `<dl class="rc-info card">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          ${r.ferment || r.bakeTemp || r.bakeTime ? `<p class="rc-mini">発酵…生地をふくらませること／焼成…オーブンで焼くこと</p>
+          ${r.nutri ? `<section class="card rc-sec rc-nutri"><h3>1${esc(y.unit)}あたりの目安</h3>
+            <dl class="rc-nutri__grid">
+              <div><dt>エネルギー</dt><dd><b>${r.nutri.kcal}</b>kcal</dd></div>
+              <div><dt>糖質</dt><dd><b>${r.nutri.carb}</b>g</dd></div>
+              <div><dt>たんぱく質</dt><dd><b>${r.nutri.protein}</b>g</dd></div>
+              <div><dt>食物繊維</dt><dd><b>${r.nutri.fiber}</b>g</dd></div>
+            </dl>
+            <p class="rc-nutri__ref">くらべてみよう：ふつうのロールパン1個（30g）は、およそ93kcal・糖質14g</p>
+            <p class="rc-mini">日本食品標準成分表（八訂）増補2023年をもとに計算した目安です。使う粉や製品、作る大きさで変わります。甘味料（エリスリトール）は糖質に入れていません。サイリウムは市販品の一般的な値で計算しています。</p>
+          </section>` : ''}
+          ${r.cat === 'diet' ? `<section class="card rc-sec rc-guide"><h3>時間は目安です</h3><ul>
+            <li>電子レンジやオーブン、フライパンの加熱時間は、機種や大きさで変わります。竹串をさして、ぬれた生地がついてこないかで確かめましょう。</li>
+            <li>おからパウダーやサイリウムは、水分を吸うまで少し時間がかかります。生地を5分ほど休ませてから形を作りましょう。</li>
+          </ul></section>
+          <section class="card rc-sec rc-guide rc-guide--safe"><h3>食べる前に</h3><ul>
+            <li>大豆・卵・乳などを使います。食物アレルギーのある方は、材料をよく確かめてください。</li>
+            <li>食物繊維の多い粉を使っています。食べるときは、お茶や水などの水分もいっしょにとりましょう。</li>
+            <li>持病のある方や、お医者さんから食事のことを言われている方は、お医者さんに相談してから取り入れてください。</li>
+            <li>焼きたて・蒸したては熱いので、やけどに気をつけてください。</li>
+          </ul></section>` : r.ferment || r.bakeTemp || r.bakeTime ? `<p class="rc-mini">発酵…生地をふくらませること／焼成…オーブンで焼くこと</p>
           <section class="card rc-sec rc-guide"><h3>時間は目安です</h3><ul>
             <li>一次発酵は、生地が約2倍にふくらむことを確認しましょう。</li>
             <li>二次発酵は、成形した生地がひとまわり大きくなることを目安にしてください。</li>
@@ -608,6 +632,68 @@ const PanRecipes = (function () {
     });
   }
 
+
+  /* ---------- 画面：ダイエットパン（糖質・カロリーひかえめのレシピ） ---------- */
+  const dayIndex = (n, salt = 0) => { const d = new Date(); return (Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + salt) % n; };
+  function dietCard(r, wide) {
+    return `<a class="rc-card card ${wide ? 'rc-card--wide' : ''}" href="#recipe-${r.id}">
+      <span class="rc-card__visual">${thumb(r.photo, r.chara, r.name)}</span>
+      <span class="rc-card__body"><span class="rc-card__cat">${r.dtype === 'sweet' ? 'おやつ' : '食事パン'}</span>
+        <strong>${esc(r.name)}</strong>
+        <span class="rc-card__meta">${U().stars(r.level)}<span class="rc-time">⏱ ${esc(r.time.replace(/（.*）/, ''))}</span></span>
+        <span class="rc-card__nutri">1${esc(r.yield.unit)} ${r.nutri.kcal}kcal・糖質${r.nutri.carb}g</span></span></a>`;
+  }
+  async function renderDiet() {
+    const { app, topBar, charaById, charaImg } = U();
+    cleanup();
+    const all = RECIPES.filter((r) => r.cat === 'diet');
+    const today = all[dayIndex(all.length, 3)];
+    const list = all.filter((r) => state.dietType === 'all' || r.dtype === state.dietType);
+    const d = await loadLinks();
+    if (location.hash !== '#diet') return;
+    const links = (d.items || []).filter((x) => x.cat === 'ダイエット').sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+    const isNew = (x) => x.addedAt && (Date.now() - Date.parse(x.addedAt)) < 8 * 86400000;
+    app.innerHTML = `
+      ${topBar('ダイエットパン')}
+      <section class="greet greet--page">
+        ${charaImg(charaById('hiyoko'), 'greet__chara')}
+        <div class="bubble"><p>おからパウダーや大豆粉、米粉、サイリウムで作る、糖質やカロリーをひかえたパンとおやつだよ。おいしく、むりなく続けようね！</p></div>
+      </section>
+
+      ${today ? `<section class="dt-today">
+        <h2 class="section-title">${U().icon('star', 'icon--sm')}今日のヘルシーレシピ</h2>
+        ${dietCard(today, true)}
+      </section>` : ''}
+
+      <h2 class="section-title section-title--plain">レシピ（${all.length}こ）</h2>
+      <div class="chips rc-chips" role="group" aria-label="種類で絞りこむ">
+        ${[['all', 'すべて'], ['sweet', 'おやつ'], ['meal', '食事パン']].map(([id, n]) => `<button type="button" class="chip ${state.dietType === id ? 'is-on' : ''}" data-dt="${id}">${n}</button>`).join('')}
+      </div>
+      <div class="rc-grid">${list.map(dietCard).join('')}</div>
+      <p class="rc-note">カロリーや糖質は1個あたりの目安です。日本食品標準成分表（八訂）増補2023年をもとに計算しています。</p>
+
+      <section class="card rc-sec dt-flours">
+        <h3>粉と材料のはなし</h3>
+        ${DIET_FLOURS.map((f) => `<details class="dt-flour"><summary>${esc(f.name)}</summary><p>${esc(f.text)}</p></details>`).join('')}
+      </section>
+
+      <section class="dt-links">
+        <h2 class="section-title">${U().icon('book', 'icon--sm')}みつけたダイエットレシピ</h2>
+        <p class="rc-mini">ひよこさんとこむぎ先生が、毎週ウェブで見つけたレシピです。作り方は元のサイトで見てね。</p>
+        ${links.length ? `<ul class="lk-list">${links.map((x) => `<li class="lk-item card">
+          <div class="lk-item__head"><span class="lk-item__cat">ダイエット</span>${isNew(x) ? '<span class="lk-item__new">NEW</span>' : ''}<small>${esc(x.site)}</small></div>
+          <a class="lk-item__title" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a></li>`).join('')}</ul>`
+          : '<p class="rc-note">もうすぐ届きます。月・水・金曜日に、新しいレシピが増えます。</p>'}
+      </section>
+
+      <section class="card rc-sec rc-guide rc-guide--safe"><h3>ダイエットのパンを楽しむときに</h3><ul>
+        <li>パンだけを食べるより、野菜やたんぱく質のおかずといっしょに、食事全体のバランスを考えるのが大切です。</li>
+        <li>食物繊維の多い粉を使うので、水分もしっかりとりましょう。</li>
+        <li>持病のある方や、お医者さんから食事のことを言われている方は、お医者さんに相談してください。</li>
+      </ul></section>`;
+    app.querySelectorAll('[data-dt]').forEach((b) => b.addEventListener('click', () => { state.dietType = b.dataset.dt; renderDiet(); }));
+  }
+
   /* ---------- 画面：世界のパン図鑑 一覧 ---------- */
   function renderZukan() {
     const { app, topBar, charaById, charaImg } = U();
@@ -762,7 +848,7 @@ const PanRecipes = (function () {
   }
 
   return {
-    renderList, renderDetail, renderForm, renderZukan, renderBread, renderFavorites,
+    renderList, renderDetail, renderForm, renderZukan, renderBread, renderFavorites, renderDiet,
     leave() { cleanup(); }
   };
 })();
