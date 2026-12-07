@@ -22,9 +22,14 @@ const PanSuggest = (function () {
 
   /* ---------- 行事（日付は毎年計算。〇月の第〇日曜日なども計算） ---------- */
   const nthWeekday = (y, m, weekday, n) => { const d = new Date(y, m - 1, 1); const add = (weekday - d.getDay() + 7) % 7; return new Date(y, m - 1, 1 + add + (n - 1) * 7); };
+  // 節分＝立春の前日。2021〜2057年は4年ごと（2021・2025・2029…）と2058年が2月2日、ほかは2月3日（国立天文台の計算による）
+  const setsubunDay = (y) => ((y >= 2021 && y <= 2057 && y % 4 === 1) || y === 2058 ? 2 : 3);
+  // 十五夜（旧暦8月15日）は毎年変わる。国立天文台の暦にもとづく日付（2032年より先は表を足すこと）
+  const TSUKIMI = { 2025: [10, 6], 2026: [9, 25], 2027: [9, 15], 2028: [10, 3], 2029: [9, 22], 2030: [9, 12], 2031: [10, 1], 2032: [9, 19] };
+  const tsukimiDate = (y) => { const t = TSUKIMI[y]; return t ? new Date(y, t[0] - 1, t[1]) : new Date(y, 8, 25); };
   const EVENTS = [
     { id: 'shogatsu', name: 'お正月', date: (y) => new Date(y, 0, 1), before: 6, after: 6, recipe: 'kuromame', msg: '新しい年のはじまりに、おせちの黒豆をパンにしてみませんか。' },
-    { id: 'setsubun', name: '節分', date: (y) => new Date(y, 1, 3), dateLabel: '2月3日ごろ', before: 10, recipe: 'onipan', msg: '節分には、にこにこ顔の鬼さんパンはいかが。' },
+    { id: 'setsubun', name: '節分', date: (y) => new Date(y, 1, setsubunDay(y)), dateLabel: '立春の前の日（2月2日か3日）', before: 10, recipe: 'onipan', msg: '節分には、にこにこ顔の鬼さんパンはいかが。' },
     { id: 'valentine', name: 'バレンタイン', date: (y) => new Date(y, 1, 14), before: 12, recipe: 'cocoachoco', msg: '大切な人に、手作りのチョコパンを。' },
     { id: 'hina', name: 'ひな祭り', date: (y) => new Date(y, 2, 3), before: 12, recipe: 'sakuraanpan', msg: '桜の花をのせた、春らしいあんパンを。' },
     { id: 'kodomo', name: 'こどもの日', date: (y) => new Date(y, 4, 5), before: 12, recipe: 'koinobori', msg: 'こいのぼりのパンで、元気にお祝い。' },
@@ -32,7 +37,7 @@ const PanSuggest = (function () {
     { id: 'chichi', name: '父の日', date: (y) => nthWeekday(y, 6, 0, 3), dateLabel: '6月の第3日曜日', before: 12, recipe: 'baconepi', msg: 'お父さんには、ベーコンエピはいかが。' },
     { id: 'tanabata', name: '七夕', date: (y) => new Date(y, 6, 7), before: 12, recipe: 'starcheese', msg: '願いごとをしながら、お星さまのパンを。' },
     { id: 'keiro', name: '敬老の日', date: (y) => nthWeekday(y, 9, 1, 3), dateLabel: '9月の第3月曜日', before: 10, recipe: 'satsumaimo', msg: 'やわらかいおいものパンを、贈りものに。' },
-    { id: 'tsukimi', name: 'お月見（十五夜）', date: (y) => new Date(y, 8, 25), dateLabel: '9月中ごろ', before: 15, after: 10, recipe: 'usagi', msg: '十五夜（年によって9月中ごろ〜10月はじめ）には、うさぎのパンでお月見を。' },
+    { id: 'tsukimi', name: 'お月見（十五夜）', date: (y) => tsukimiDate(y), dateLabel: '', before: 14, after: 1, recipe: 'usagi', msg: '十五夜（中秋の名月）は、年によって9月中ごろから10月はじめごろ。うさぎのパンでお月見を楽しみましょう。' },
     { id: 'meru', name: 'メルちゃんのお誕生日', date: (y) => new Date(y, 9, 23), before: 7, recipe: 'wanchan', meru: true, msg: '10月23日はメルちゃんのお誕生日！ わんちゃんの顔パンで、家族みんなでお祝いしましょう。' },
     { id: 'halloween', name: 'ハロウィン', date: (y) => new Date(y, 9, 31), before: 12, recipe: 'nekopan', msg: 'ハロウィンには、ねこの顔パンを焼いてみませんか。' },
     { id: 'christmas', name: 'クリスマス', date: (y) => new Date(y, 11, 25), before: 24, recipe: 'wreath', msg: 'リースのパンで、テーブルをクリスマスらしく。' }
@@ -70,14 +75,14 @@ const PanSuggest = (function () {
   /* ---------- アレンジの提案（もとのレシピ＋変えるところ） ---------- */
   const ARRANGES = [
     { id: 'matchamelon', base: 'melonpan', name: '抹茶メロンパン', idea: 'クッキー生地に抹茶を混ぜて、緑色のメロンパンに。', change: 'クッキー生地の薄力粉100gのうち、5gを抹茶にかえます。' },
-    { id: 'walnutcampagne', base: 'campagne', name: 'くるみのカンパーニュ', idea: '香ばしいくるみを混ぜこんだ、カリッと楽しいカンパーニュ。', change: 'フライパンで軽くいったくるみ40gを、こね終わりに混ぜこみます。' },
-    { id: 'raisinloaf', base: 'yamagata', name: 'レーズン山型パン', idea: 'レーズンを巻きこんだ、朝ごはんにうれしい山型パン。', change: 'お湯をかけて水けをふいたレーズン60gを、成形のときに巻きこみます。' },
+    { id: 'walnutcampagne', base: 'campagne', name: 'くるみのカンパーニュ', idea: '香ばしいくるみを混ぜこんだ、カリッと楽しいカンパーニュ。', change: 'くるみ40gをフライパンで軽くいり、しっかり冷ましてから、こね終わりに混ぜこみます。' },
+    { id: 'raisinloaf', base: 'yamagata', name: 'レーズン山型パン', idea: 'レーズンを巻きこんだ、朝ごはんにうれしい山型パン。', change: 'レーズン60gにお湯をかけてやわらかくし、水けをしっかりふき取って冷ましてから、成形のときに巻きこみます。' },
     { id: 'cheesebagel', base: 'sesamebagel', name: 'チーズベーグル', idea: 'ごまの代わりにチーズを巻きこんだ、もっちりベーグル。', change: 'ごまを入れず、成形でのばした生地に角切りのプロセスチーズ40gをのせて巻きます。' },
     { id: 'chococroissant', base: 'croissant', name: 'チョコクロワッサン', idea: '巻くときにチョコを入れた、おやつのクロワッサン。', change: '三角形の底辺に板チョコをひとかけずつのせてから巻きます。' },
     { id: 'kurianpan', base: 'anpan', name: '栗あんパン', idea: 'あんこに栗の甘露煮をひとつ。秋らしいあんパン。', change: 'あんこで栗の甘露煮を包んでから、パン生地で包みます。' },
     { id: 'hamcheeseroll', base: 'butterroll', name: 'ハムチーズロール', idea: 'バターロールの生地に、ハムとチーズを巻きこみます。', change: 'のばした生地にハム半分とスライスチーズ半分をのせて巻きます。' },
     { id: 'tomatofocaccia', base: 'focaccia', name: 'トマトとオリーブのフォカッチャ', idea: 'ミニトマトとオリーブをのせて、色あざやかに。', change: '指で穴をあけたあと、半分に切ったミニトマトとオリーブを押しこみます。' },
-    { id: 'kinakochigiri', base: 'komekochigiri', name: 'きなこのちぎりパン', idea: 'きなこの香ばしさがやさしい、和風のちぎりパン。', change: '粉に、きなこ10gを加えます。' },
+    { id: 'kinakochigiri', base: 'komekochigiri', name: 'きなこのちぎりパン', idea: 'きなこの香ばしさがやさしい、和風のちぎりパン。', change: '粉に、きなこ10gを加えます。生地がかたく感じるときは、牛乳を少しずつ足して調整しましょう。' },
     { id: 'cheesewiener', base: 'wiener', name: 'チーズウインナーロール', idea: 'ウインナーといっしょにチーズを巻いて、とろ〜り。', change: '巻き終わったら、上にピザ用チーズをのせて焼きます。' }
   ];
 
@@ -189,7 +194,7 @@ const PanSuggest = (function () {
         <ul class="sg-events">${list.slice(0, 14).map((e) => {
           const r = recipeById(e.recipe);
           return `<li><a class="sg-event card ${e.active ? 'is-near' : ''} ${e.meru ? 'is-meru' : ''}" href="#recipe-${r.id}">
-            <span class="sg-event__date">${esc(e.dateLabel && !e.family ? e.dateLabel : md(e.day))}<small>${e.left === 0 ? '今日！' : e.left < 0 ? '' : `あと${e.left}日`}</small></span>
+            <span class="sg-event__date">${md(e.day)}<small>${e.left === 0 ? '今日！' : e.left < 0 ? '' : `あと${e.left}日`}</small></span>
             <span class="sg-event__body"><strong>${esc(e.name)}</strong><span>${esc(r.name)}</span></span>
             ${e.meru ? U().meru('happy', 'sg-event__meru') : ''}</a></li>`;
         }).join('')}</ul>

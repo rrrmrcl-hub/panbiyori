@@ -296,6 +296,10 @@ const PanRecipes = (function () {
             <li>二次発酵は、成形した生地がひとまわり大きくなることを目安にしてください。</li>
             <li>室温や生地の温度によって発酵時間は変わります。時間だけでなく、生地のふくらみ具合を見て判断しましょう。</li>
             <li>焼く時間は、家庭用オーブンの機種や生地の大きさによって変わります。焼き色や火の通り具合を確認してください。</li>
+          </ul></section>
+          <section class="card rc-sec rc-guide rc-guide--safe"><h3>食べる前に</h3><ul>
+            <li>小麦・卵・乳などを使うレシピがあります。食物アレルギーのある方は、材料をよく確かめてください。チョコペンなど市販の材料も、原材料の表示を見ましょう。</li>
+            <li>焼きたてのパンや、ジャム・チーズなどの具はとても熱くなっています。やけどをしないよう、十分に冷ましてから食べましょう。ジャムは表面が冷めていても、中が熱いことがあります。</li>
           </ul></section>` : ''}` : ''}
 
         ${r.komugi ? `<section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p>${esc(r.komugi)}</p></div></section>` : ''}
