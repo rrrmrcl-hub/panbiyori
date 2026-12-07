@@ -201,6 +201,8 @@
 
       <div id="bk-remind"></div>
 
+      <div id="news-home"></div>
+
       <section class="card pick" aria-labelledby="pick-title">
         <h2 id="pick-title" class="section-title">${icon('star', 'icon--sm')}今日のおすすめ</h2>
         <div class="pick__visual ${pickPhoto ? 'pick__visual--photo' : ''}">
@@ -241,8 +243,6 @@
             </li>`).join('')}
         </ul>
       </nav>
-
-      <div id="news-home"></div>
 
       <section class="card cols" aria-labelledby="cols-title">
         <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>

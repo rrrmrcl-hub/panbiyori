@@ -862,7 +862,31 @@ span.friends__tagged { height: auto; }
 .nw-day { margin: 14px 0; }
 .nw-day__date { font-size: 1rem; margin: 0 0 6px 4px; }
 .zk-kind { font-size: .88rem; color: var(--text-sub); margin: 6px 0 0; }
-@media (max-width: 360px) { .nw-item { grid-template-columns: minmax(0, 1fr) auto; } .nw-item__kind { grid-column: 1 / -1; justify-self: start; } }
 .nw-home { margin-top: 24px; overflow: hidden; }
 .nw-home .section-title { padding: 12px 16px; background: #FBEFC9; color: var(--brown-dark); }
 .nw-home__body { padding: 10px 14px 18px; }
+
+/* ---------- 図鑑の読みもの ---------- */
+.zk-story { display: grid; gap: 14px; margin-top: 8px; }
+.zk-story__title { margin: 10px 0 0; }
+.zk-toc { padding: 14px 16px; }
+.zk-toc__head { font-weight: 700; margin: 0 0 6px; }
+.zk-toc ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.zk-toc__link { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--brown-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; min-height: 36px; }
+.zk-chap { scroll-margin-top: 170px; }
+.zk-chap p { line-height: 1.95; margin: 0 0 .9em; }
+.zk-chap p:last-child { margin-bottom: 0; }
+.zk-refs ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.zk-refs a { color: var(--brown-dark); overflow-wrap: anywhere; }
+
+/* 手順ごとの材料と分量 */
+.step__ings { list-style: none; margin: 8px 0 0; padding: 10px 12px; background: #FFF8E8; border-radius: 12px; display: grid; gap: 4px; grid-column: 2 / -1; }
+.step__ings li { display: flex; justify-content: space-between; gap: 10px; font-size: .95rem; border-bottom: 1px dotted rgba(160,120,80,.35); padding: 3px 0; }
+.step__ings li:last-child { border-bottom: 0; }
+.step__ings b { white-space: nowrap; color: var(--brown-dark); }
+
+.nw-item__who { display: grid; justify-items: center; gap: 2px; width: 54px; }
+.nw-item__who img { width: 40px; height: 40px; object-fit: contain; }
+.nw-item__found { color: var(--brown-dark) !important; font-weight: 700; }
+@media (max-width: 360px) { .nw-item { grid-template-columns: 54px minmax(0, 1fr); } .nw-item__date { grid-column: 2; justify-items: start; } }
+.nw-home { margin-top: 16px; }

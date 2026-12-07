@@ -264,12 +264,105 @@ const PanRecipes = (function () {
       return `<li class="ing">${ingIcon(name)}<span class="ing__name">${esc(name)}</span><span class="ing__amt">${fmtAmount(v, unit)}</span></li>`;
     }).join('');
 
-    const steps = (r.steps || []).map((s, i) => `
+    // 手順ごとに「この手順で使う材料と分量」を出す（上にスクロールしなくてよいように：依頼者の希望）
+    const ingList = [];
+    let grp = '';
+    (r.ingredients || []).forEach((it) => {
+      if (!Array.isArray(it)) { grp = it.group || ''; return; }
+      const [name, amt, unit] = it;
+      if (!name) return;
+      const base = String(name).replace(/（[^）]*）/g, '').trim();
+      const v = typeof amt === 'number' && r.scale !== false ? amt * ratio : amt;
+      ingList.push({ name, base, grp, amt: fmtAmount(v, unit) });
+    });
+    const dupBase = (b) => ingList.filter((x) => x.base === b).length > 1;
+    const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 同じ材料が2つ以上あるとき（生地用とつや出し用など）、手順の文に合うほうを選ぶ
+    const firstGrp = ingList.length ? ingList[0].grp : '';
+    const grpWords = (g) => String(g || '').split(/[・と（）\sの]/).map((w) => (w.length > 2 ? w.replace(/生地$/, '') : w)).filter((w) => w.length >= 2 && w !== '生地');
+    const quals = (x) => ((x.name.match(/（([^）]*)）/) || [])[1] || '').split(/[・、]/).map((q) => q.replace(/(く)?する$|もの$|くらい$/, '').slice(0, 3)).filter((q) => q.length >= 2);
+    const lastUsed = {};   // いちばん最近の手順で使った材料（同じ材料が2つあるとき、続けて同じほうを使う）
+    const pickOne = (cands, text, ctxGrps) => {
+      if (cands.length === 1) return cands[0];
+      const byGrp = cands.filter((x) => grpWords(x.grp).some((w) => text.includes(w)));
+      if (byGrp.length === 1) return byGrp[0];
+      const byQual = cands.filter((x) => quals(x).some((q) => text.includes(q)));
+      if (byQual.length === 1) return byQual[0];
+      if (/ぬ[りるっれ]|はけ/.test(text)) { const t = cands.find((x) => /つや出し/.test(x.name)); if (t) return t; }
+      if (/ふ[りるっ]|打ち粉/.test(text)) { const t = cands.find((x) => /ふる用/.test(x.name)); if (t) return t; }
+      if (/まぶ/.test(text)) { const t = cands.find((x) => /まぶす/.test(x.name)); if (t) return t; }
+      if (/ゆで|お湯[でにを]わか|お湯で|お湯に/.test(text)) { const t = cands.find((x) => /ゆで|湯/.test(x.name + x.grp)); if (t) return t; }
+      const byCtx = cands.filter((x) => ctxGrps.includes(x.grp));
+      if (byCtx.length === 1) return byCtx[0];
+      const last = lastUsed[cands[0].base];
+      if (last && cands.includes(last)) return last;
+      return cands.find((x) => !/つや出し|ふる用|まぶす|仕上げ|飾り/.test(x.name + x.grp)) || cands[0];
+    };
+    const allBases = [...new Set(ingList.map((x) => x.base))].filter(Boolean);
+    const formsOf = (base) => {
+      const f = [base];
+      const cut = base.replace(/の[^の]+$/, '');
+      if (cut !== base && !allBases.includes(cut)) f.push(cut);
+      const tail = base.replace(/^.*の/, '');
+      if (tail !== base && tail.length >= 2 && !allBases.includes(tail)) f.push(tail);
+      if (base === '溶き卵') f.push('卵');
+      if (/^(黒|白)(いり)?ごま/.test(base)) f.push('ごま');
+      if (/^ドライ/.test(base)) f.push(base.replace(/^ドライ/, ''));
+      if (/パウダー$/.test(base) && base.length > 5) f.push(base.replace(/パウダー$/, ''));
+      if (/.+用./.test(base)) f.push(base.replace(/^.+用/, ''));
+      return f;
+    };
+    const stepIngs = (text) => {
+      text = String(text || '');
+      let rest = text;
+      const hit = [];
+      const add = (x) => { if (x && !hit.includes(x)) hit.push(x); };
+      // 「パン生地の材料（バター以外）」「上の生地は、材料を…」のような書き方は、そのグループの材料をまとめて
+      const gm = text.match(/([^\s、。・「」]+?)の材料(?:（([^）]+)以外）)?/);
+      if (gm) {
+        const g = gm[1].split(/って|[をはにでと]/).pop();
+        const ex = gm[2] ? gm[2].split(/[・、と]/) : [];
+        ingList.filter((x) => x.grp && (x.grp.includes(g) || g.includes(x.grp)) && !ex.some((e) => x.base.includes(e))).forEach(add);
+        rest = rest.replace(new RegExp(escRe(gm[0]) + '(（[^）]*）)?'), '　');
+      }
+      [...new Set(ingList.map((x) => x.grp))].filter((g) => g && g.length >= 3 && g !== firstGrp).forEach((g) => {
+        const m = text.match(new RegExp(escRe(g) + '[はを、]{1,2}材料'));
+        if (m) { ingList.filter((x) => x.grp === g).forEach(add); rest = rest.replace(m[0], '　'); }
+      });
+      // 1回目：文に出てくる材料の名前を探す（長い名前から）
+      const found = [];
+      allBases.slice().sort((p, q) => q.length - p.length).forEach((base) => {
+        const f = formsOf(base).find((t) => {
+          const re = t === '水' ? /(?<!霧)水(?![けっ分が]|をふ)/ : t === '塩' ? /塩(?!を抜|抜|漬|が)/ : new RegExp(escRe(t) + '(?!が|）?をふ|をつけ)');
+          return re.test(rest);
+        });
+        if (!f) return;
+        // 「きび砂糖（または砂糖）」のように、ほかの名前で書かれている材料も候補にする
+        const cands = ingList.filter((x) => x.base === base || x.name.includes(`または${base}`));
+        found.push(cands);
+        rest = rest.split(f).join('　');
+      });
+      // 2回目：迷わず決まった材料のグループを手がかりに、迷うものを選ぶ
+      const ctxGrps = [...new Set(found.filter((c) => c.length === 1).map((c) => c[0].grp))].filter((g) => g && g !== firstGrp);
+      found.forEach((c) => add(pickOne(c, text, ctxGrps)));
+      // 「粉・砂糖…」のように「粉」とだけ書いた手順は、はじめのグループ（生地）の粉
+      if (/(^|[、。・をに])粉(類|[・をとに](?!ふ|つけ))/.test(text)) {
+        ingList.filter((x) => /粉$/.test(x.base) && x.grp === firstGrp && !/ふる用|まぶす|粉砂糖/.test(x.name)).forEach(add);
+      }
+      hit.sort((p, q) => ingList.indexOf(p) - ingList.indexOf(q));
+      hit.forEach((x) => { lastUsed[x.base] = x; });
+      return hit;
+    };
+    const steps = (r.steps || []).map((s, i) => {
+      const used = stepIngs(s.text);
+      return `
       <li class="step">
         <span class="step__no">${i + 1}</span>
         ${s.ill && ILLUST[s.ill] ? `<span class="step__ill">${ILLUST[s.ill]}</span>` : ''}
         <p class="step__text">${esc(s.text)}</p>
-      </li>`).join('');
+        ${used.length ? `<ul class="step__ings" aria-label="この手順で使う材料">${used.map((x) => `<li><span>${esc(x.name)}${x.grp && dupBase(x.base) ? `（${esc(x.grp)}）` : ''}</span><b>${x.amt}</b></li>`).join('')}</ul>` : ''}
+      </li>`;
+    }).join('');
 
     const listSec = (title, items, cls) => items && items.filter(Boolean).length
       ? `<section class="card rc-sec ${cls}"><h3>${title}</h3><ul>${items.filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : '';
@@ -526,7 +619,7 @@ const PanRecipes = (function () {
       ${topBar('世界のパン図鑑')}
       <section class="greet greet--page">
         ${charaImg(charaById('melonpan'), 'greet__chara')}
-        <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 小麦粉で作る料理やお菓子ものっているよ。毎週水曜に新しい仲間が増えます。</p></div>
+        <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 小麦粉で作る料理やお菓子ものっているよ。毎週水曜に、わたしが新しいのを見つけてくるね！</p></div>
       </section>
       <div class="chips rc-chips" role="group" aria-label="種類で探す">
         <button type="button" class="chip ${state.kind === 'all' ? 'is-on' : ''}" data-kind="all">すべての種類</button>
@@ -578,6 +671,7 @@ const PanRecipes = (function () {
         ${sec('おもな材料', b.ingredients)}
         ${sec('歴史と文化', b.history)}
         <section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p><strong>日本では珍しいポイント</strong><br>${esc(b.rare)}</p></div></section>
+        <div id="zk-story"></div>
         ${b.similar ? `<section class="card rc-sec zk-vs"><h3>似ている${(b.kind || 'bread') === 'bread' ? 'パン' : 'もの'}とのちがい</h3>
           <p class="zk-vs__pair"><span>${esc(b.name)}</span><b>VS</b><span>${esc(b.similar.name)}</span></p><p>${esc(b.similar.diff)}</p></section>` : ''}
         ${rec ? `<section class="rc-related"><h3 class="section-title section-title--plain">関連するレシピ</h3>
@@ -588,6 +682,39 @@ const PanRecipes = (function () {
         <a class="btn btn--sub" href="#world">図鑑の一覧へ</a>
       </article>`;
     bindFav('bread', b.id, { title: b.name });
+    mountStory(b);
+  }
+
+  /* ---------- 図鑑の読みもの（data/zukan-story.json：章と参考ページ） ---------- */
+  let stories = null;
+  async function loadStories() {
+    if (stories) return stories;
+    try { const r = await fetch('data/zukan-story.json', { cache: 'no-cache' }); stories = r.ok ? await r.json() : {}; }
+    catch (e) { stories = {}; }
+    return stories;
+  }
+  async function mountStory(b) {
+    const all = await loadStories();
+    const el = document.getElementById('zk-story');
+    const st = all[b.id];
+    if (!el || !st || !(st.sections || []).length) return;
+    const { charaById, charaImg } = U();
+    el.innerHTML = `
+      <section class="zk-story">
+        <h3 class="section-title section-title--plain zk-story__title">もっと読む：${esc(b.name)}のおはなし</h3>
+        <section class="greet">${charaImg(charaById('campagne'), 'greet__chara')}<div class="bubble"><p>パンの歴史や文化はカンパーニュさんにおまかせ！ 気になるところから読んでね。</p></div></section>
+        <nav class="card zk-toc" aria-label="目次"><p class="zk-toc__head">目次</p><ol>
+          ${st.sections.map((x, i) => `<li><button type="button" class="zk-toc__link" data-sec="${i}">${esc(x.h)}</button></li>`).join('')}
+        </ol></nav>
+        ${st.sections.map((x, i) => `<section class="card rc-sec zk-chap" id="zk-sec-${i}"><h3>${esc(x.h)}</h3>${(x.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}</section>`).join('')}
+        ${(st.refs || []).length ? `<section class="card rc-sec zk-refs"><h3>参考にしたページ</h3>
+          <p class="rc-mini">文章は、これらのページなどを読んで、アプリ用に書きなおしたものです。</p>
+          <ul>${st.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)} ↗</a></li>`).join('')}</ul></section>` : ''}
+      </section>`;
+    el.querySelectorAll('[data-sec]').forEach((btn) => btn.addEventListener('click', () => {
+      const t = document.getElementById('zk-sec-' + btn.dataset.sec);
+      if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }));
   }
 
   /* ---------- 画面：お気に入り ---------- */

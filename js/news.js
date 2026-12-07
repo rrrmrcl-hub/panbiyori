@@ -8,9 +8,9 @@
 (function () {
   const U = () => window.PanUI;
   const KINDS = {
-    zukan:  { name: '世界のパン図鑑', short: '図鑑', icon: '🌍' },
-    link:   { name: 'みつけたレシピ', short: 'レシピ', icon: '🔗' },
-    column: { name: 'パン読みもの', short: '読みもの', icon: '📖' }
+    zukan:  { name: '世界のパン図鑑', short: '図鑑', chara: 'melonpan', found: '世界のパンを見つけてきたよ' },
+    link:   { name: 'みつけたレシピ', short: 'レシピ', chara: 'komugi', found: 'レシピを見つけてきました' },
+    column: { name: 'パン読みもの', short: '読みもの', chara: 'komugi', found: '読みものを届けました' }
   };
   const DAY = 86400000;
   const state = { kind: 'all' };
@@ -38,12 +38,13 @@
   const md = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}月${d.getDate()}日`; };
 
   function item(x) {
-    const { esc } = U();
+    const { esc, charaById } = U();
     const k = KINDS[x.kind];
+    const c = charaById(k.chara);
     const attrs = x.external ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `<a class="nw-item" href="${esc(x.href)}"${attrs}>
-      <span class="nw-item__kind nw-item__kind--${x.kind}">${k.icon} ${esc(k.short)}</span>
-      <span class="nw-item__body"><strong>${esc(x.title)}</strong><small>${esc(x.sub || '')}${x.external ? '（ほかのサイトが開きます）' : ''}</small></span>
+      <span class="nw-item__who"><img src="${c.img}" alt="" loading="lazy"><span class="nw-item__kind nw-item__kind--${x.kind}">${esc(k.short)}</span></span>
+      <span class="nw-item__body"><small class="nw-item__found">${esc(c.name)}が${esc(k.found)}</small><strong>${esc(x.title)}</strong><small>${esc(x.sub || '')}${x.external ? '（ほかのサイトが開きます）' : ''}</small></span>
       <span class="nw-item__date">${isNew(x) ? '<b class="nw-new">NEW</b>' : ''}${md(x.date)}</span>
     </a>`;
   }
@@ -57,7 +58,7 @@
       <section class="card nw-home" aria-labelledby="nw-home-title">
         <h2 id="nw-home-title" class="section-title">${icon('star', 'icon--sm')}新着</h2>
         <div class="nw-home__body">
-          <p class="nw-lead">アプリが自動で集めて、足したものです。</p>
+          <p class="nw-lead">仲間たちが、あちこちから見つけてきてくれたよ。</p>
           <div class="nw-list">${list.map(item).join('')}</div>
           <a class="btn btn--sub" href="#news">新着をもっと見る</a>
         </div>
@@ -77,7 +78,7 @@
       ${topBar('新着')}
       <section class="greet greet--page">
         ${charaImg(charaById('komugi'), 'greet__chara')}
-        <div class="bubble"><p>アプリが自動で集めて足したものを、新しい順に並べています。図鑑は毎週水曜、みつけたレシピは毎週日曜、読みものは2日ごとに届きます。</p></div>
+        <div class="bubble"><p>みんなが見つけてきたものを、新しい順に並べています。メロンパンちゃんは毎週水曜に世界のパンを、わたしは毎週日曜にレシピを、2日ごとに読みものを届けますね。</p></div>
       </section>
       <div class="chips rc-chips" role="group" aria-label="種類で絞りこむ">
         <button type="button" class="chip ${state.kind === 'all' ? 'is-on' : ''}" data-kind="all">すべて</button>
