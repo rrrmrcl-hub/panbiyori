@@ -51,6 +51,9 @@ const PanRecipes = (function () {
 
   const catById = (id) => RECIPE_CATEGORIES.find((c) => c.id === id) || { name: 'そのほか', icon: 'recipe' };
   const recipeById = (id) => RECIPES.find((r) => r.id === id);
+  // 日替わり（同じ日は同じものを選ぶ。salt でページごとにずらす）
+  const dayIndex = (n, salt = 0) => { const d = new Date(); return (Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + salt) % n; };
+  const todayBox = (title, inner) => `<section class="today-box"><h2 class="today-box__title">${U().icon('star', 'icon--sm')}${title}<small>毎日かわるよ</small></h2>${inner}</section>`;
   const breadById = (id) => ZUKAN.find((b) => b.id === id);
 
   /* ---------- お気に入り（端末の簡易保存場所。読みものと同じ場所） ---------- */
@@ -217,6 +220,10 @@ const PanRecipes = (function () {
         ${[['all', 'こむぎ先生'], ['found', 'みつけたレシピ'], ['mine', 'わたしのレシピ']].map(([id, n]) =>
           `<button type="button" class="seg__btn ${state.tab === id ? 'is-on' : ''}" data-tab="${id}" role="tab" aria-selected="${state.tab === id}">${n}</button>`).join('')}
       </div>
+      ${state.tab === 'all' ? (() => { const pool = RECIPES.filter((x) => x.cat !== 'diet'); const t = pool[dayIndex(pool.length, 7)];
+        return todayBox('今日のピックアップ', `<a class="rc-card rc-card--wide card" href="#recipe-${t.id}"><span class="rc-card__visual">${thumb(t.photo, t.chara, t.name)}</span>
+          <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(t.cat).name)}</span><strong>${esc(t.name)}</strong>
+          <span class="rc-card__meta">${U().stars(t.level)}<span class="rc-time">⏱ ${esc(t.time.replace(/（.*）/, ''))}</span></span></span></a>`); })() : ''}
       ${body}`;
     app.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderList(); }));
     app.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; renderList(); }));
@@ -634,7 +641,6 @@ const PanRecipes = (function () {
 
 
   /* ---------- 画面：ダイエットパン（糖質・カロリーひかえめのレシピ） ---------- */
-  const dayIndex = (n, salt = 0) => { const d = new Date(); return (Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + salt) % n; };
   function dietCard(r, wide) {
     return `<a class="rc-card card ${wide ? 'rc-card--wide' : ''}" href="#recipe-${r.id}">
       <span class="rc-card__visual">${thumb(r.photo, r.chara, r.name)}</span>
@@ -660,16 +666,13 @@ const PanRecipes = (function () {
         <div class="bubble"><p>おからパウダーや大豆粉、米粉、サイリウムで作る、糖質やカロリーをひかえたパンとおやつだよ。おいしく、むりなく続けようね！</p></div>
       </section>
 
-      ${today ? `<section class="dt-today">
-        <h2 class="section-title">${U().icon('star', 'icon--sm')}今日のヘルシーレシピ</h2>
-        ${dietCard(today, true)}
-      </section>` : ''}
+      ${today ? todayBox('今日のヘルシーレシピ', dietCard(today, true)) : ''}
 
       <h2 class="section-title section-title--plain">レシピ（${all.length}こ）</h2>
       <div class="chips rc-chips" role="group" aria-label="種類で絞りこむ">
         ${[['all', 'すべて'], ['sweet', 'おやつ'], ['meal', '食事パン']].map(([id, n]) => `<button type="button" class="chip ${state.dietType === id ? 'is-on' : ''}" data-dt="${id}">${n}</button>`).join('')}
       </div>
-      <div class="rc-grid">${list.map(dietCard).join('')}</div>
+      <div class="rc-grid">${list.map((r) => dietCard(r)).join('')}</div>
       <p class="rc-note">カロリーや糖質は1個あたりの目安です。日本食品標準成分表（八訂）増補2023年をもとに計算しています。</p>
 
       <section class="card rc-sec dt-flours">
@@ -707,6 +710,8 @@ const PanRecipes = (function () {
         ${charaImg(charaById('melonpan'), 'greet__chara')}
         <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 小麦粉で作る料理やお菓子ものっているよ。毎週水曜に、わたしが新しいのを見つけてくるね！</p></div>
       </section>
+      ${(() => { const b = ZUKAN[dayIndex(ZUKAN.length, 11)]; return b ? todayBox('今日の世界のパン', `<a class="rc-card rc-card--wide card" href="#bread-${b.id}"><span class="rc-card__visual">${thumb(b.photo, 'melonpan', b.name)}</span>
+        <span class="rc-card__body"><span class="rc-card__cat"><span class="flag">${b.flag}</span> ${esc(b.country)}</span><strong>${esc(b.name)}</strong><span class="rc-card__meta">${esc((b.feature || '').slice(0, 34))}…</span></span></a>`) : ''; })()}
       <div class="chips rc-chips" role="group" aria-label="種類で探す">
         <button type="button" class="chip ${state.kind === 'all' ? 'is-on' : ''}" data-kind="all">すべての種類</button>
         ${Object.entries(ZUKAN_KINDS).map(([id, name]) => `<button type="button" class="chip ${state.kind === id ? 'is-on' : ''}" data-kind="${id}">${esc(name)}</button>`).join('')}
@@ -828,6 +833,7 @@ const PanRecipes = (function () {
         ${charaImg(charaById('croissant'), 'greet__chara')}
         <div class="bubble"><p>${all.length ? 'お気に入りに登録したものを、ここにまとめています。' : 'レシピや世界のパン、読みもののページで「お気に入りに登録」を押すと、ここに集まります。'}</p></div>
       </section>
+      ${all.length >= 2 ? todayBox('今日はこれをもう一度', `<ul class="fav-list">${item(all[dayIndex(all.length, 5)])}</ul>`) : ''}
       ${all.length ? `
         <div class="chips rc-chips" role="group" aria-label="種類で絞りこむ">
           <button type="button" class="chip ${state.favType === 'all' ? 'is-on' : ''}" data-ft="all">すべて（${all.length}）</button>

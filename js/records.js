@@ -123,6 +123,7 @@ const PanRecords = (function () {
       const tabs = [['grid', '写真で見る'], ['date', '日付順'], ['type', '種類別']];
       body = `
         <p class="rec-count">これまでに <strong>${list.length}</strong> 個のパンを記録しました</p>
+        <div id="rec-memory"></div>
         <div class="seg" role="tablist" aria-label="表示のしかた">
           ${tabs.map(([k, l]) => `<button type="button" role="tab" class="seg__btn ${viewMode === k ? 'is-on' : ''}" aria-selected="${viewMode === k}" data-view="${k}">${l}</button>`).join('')}
         </div>
@@ -136,6 +137,16 @@ const PanRecords = (function () {
       try { localStorage.setItem('panbiyori.recordView', viewMode); } catch (e) { /* そのまま */ }
       renderList();
     }));
+    // 日替わりの「思い出の1枚」（毎日ちがう記録をひとつ）
+    if (list.length >= 2) {
+      const d = new Date();
+      const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+      const pick = list[day % list.length];
+      const box = document.getElementById('rec-memory');
+      if (box) box.innerHTML = `<section class="today-box"><h2 class="today-box__title">思い出の1枚<small>毎日かわるよ</small></h2>
+        <a class="rec-row" href="#rec-${pick.id}">${await thumbOf(pick, 'rec-row__img')}
+          <span class="rec-row__body"><span class="rec-row__name">${U().esc(pick.name)}</span><span class="rec-row__meta">${fmtDay(pick.date)}に焼いたパン</span></span></a></section>`;
+    }
     await fillList(list);
   }
 
