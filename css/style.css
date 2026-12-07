@@ -707,3 +707,4 @@ span.friends__tagged { height: auto; }
 .mf-steps { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
 .mf-step { display: grid; grid-template-columns: 34px minmax(0, 1fr) 36px; gap: 6px; align-items: start; }
 .rec-form__sec > .btn--sub { margin-top: 0; }
+.rc-guide { background: #FFFAF0; } .rc-guide h3 { font-size: 16px; } .rc-guide ul { font-size: 14px; }

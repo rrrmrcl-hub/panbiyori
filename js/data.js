@@ -54,7 +54,7 @@ const DAILY_PICKS = [
     text: 'バターを生地で包み、何度も折りたたんで作るサクサクのパン。',
     point: '時間はかかりますが、層がきれいに出たときのうれしさは格別です。' },
   { recipe: 'melonpan', name: 'メロンパン',         chara: 'melonpan', photo: 'bread-melonpan',  level: 2,
-    text: 'パン生地の上にクッキー生地をのせて焼く、日本で生まれた人気のパン。',
+    text: 'パン生地の上にクッキー生地をのせて焼く、日本で生まれたといわれる、人気の菓子パン。',
     point: 'クッキー生地に格子の模様をつけると、ぐっとそれらしくなります。' },
   { recipe: 'sesamebagel', name: 'もちもちベーグル',   chara: 'bagel', photo: 'bread-bagel', level: 2,
     text: '焼く前にお湯でゆでるのが特徴。むっちりした食感が楽しめます。',
@@ -64,7 +64,7 @@ const DAILY_PICKS = [
     point: '表面のクープ（切れ目）がきれいに開くと、とても香ばしく焼けます。' },
   { recipe: 'campagne', name: 'カンパーニュ',       chara: 'campagne', photo: 'history',  level: 3,
     text: '「田舎風のパン」という意味の、素朴で大きな丸いパン。',
-    point: '日持ちがよく、薄く切ってサンドイッチにもおすすめです。' }
+    point: '大きく焼いた素朴なパン。薄く切ってサンドイッチにもおすすめです。' }
 ];
 
 /* 専門用語のかんたん説明（画面の中で「？」から表示） */
@@ -117,21 +117,21 @@ const MERU_SAYS = [
    言葉と意味は、各国のことわざ辞典・語学資料で確かめたもの */
 const BREAD_SAYINGS = [
   { country: 'ロシア',   orig: 'Хлеб всему голова', ja: 'パンはすべての頭', mean: 'パンは何よりも大切なもの。ロシアやウクライナでは、パンを残さず大切にするよう子どもに教えるときにも使われます。' },
-  { country: 'フランス', orig: 'Long comme un jour sans pain', ja: 'パンのない日のように長い', mean: 'とても長くて退屈なこと。17世紀ごろ、パンのない日は食べるものがない、つらく長い日だったことから生まれた表現です。' },
-  { country: 'フランス', orig: 'Avoir du pain sur la planche', ja: '板の上にパンがある', mean: 'やることが山ほどあること。もとは、パンが板の上にたくさん蓄えてあって、先々まで安心という意味でした。' },
+  { country: 'フランス', orig: 'Long comme un jour sans pain', ja: 'パンのない日のように長い', mean: 'パンが大切な食べものだった時代に生まれた表現と考えられています。パンのない日は、空腹でとても長く感じられたことを表しています。' },
+  { country: 'フランス', orig: 'Avoir du pain sur la planche', ja: '板の上にパンがある', mean: '昔は、パンが板の上にたくさんあって、食べものに困らないという意味だったといわれます。今では、やることがたくさんあるという意味で使われます。' },
   { country: 'フランス', orig: 'Se vendre comme des petits pains', ja: '小さなパンのように売れる', mean: '飛ぶように売れること。焼きたての小さなパンが次々に売れていく様子から。' },
-  { country: 'フランス', orig: 'Ça ne mange pas de pain', ja: 'それはパンを食べない', mean: 'やっても損はない、気軽にできること。パンが家計の大部分をしめていた時代の言葉です。' },
+  { country: 'フランス', orig: 'Ça ne mange pas de pain', ja: 'それはパンを食べない', mean: '昔から使われている表現です。何かをしてもお金や手間があまりかからず、損にならないことを表します。' },
   { country: 'スペイン', orig: 'Con pan y vino se anda el camino', ja: 'パンとワインがあれば、道は歩ける', mean: '基本の食べものがあれば、長い道のり（人生）もなんとかなる、という意味です。' },
   { country: 'スペイン', orig: 'Al pan, pan, y al vino, vino', ja: 'パンはパン、ワインはワインと言う', mean: '遠回しにせず、はっきり正直に言うこと。' },
   { country: 'スペイン', orig: 'Donde hay hambre, no hay pan duro', ja: 'おなかがすいていれば、かたいパンはない', mean: '本当に困っているときは、なんでもありがたく感じるということ。' },
   { country: 'スペイン', orig: 'Contigo, pan y cebolla', ja: 'あなたとなら、パンと玉ねぎだけでいい', mean: '大切な人といっしょなら、ぜいたくはいらないという意味です。' },
   { country: 'スペイン', orig: 'A falta de pan, buenas son tortas', ja: 'パンがなければ、トルタ（平たいパン）でじゅうぶん', mean: 'ほしいものがなくても、代わりのもので満足しようということ。' },
-  { country: 'スペイン', orig: 'Hacer buenas migas', ja: 'おいしいパンくず料理を作る', mean: '人と仲よくなること。パンくずの料理「ミガス」から生まれた言い回しです。' },
+  { country: 'スペイン', orig: 'Hacer buenas migas', ja: 'おいしいパンくず料理を作る', mean: '「ミガス」というパンを使った料理にちなむといわれます。いっしょに料理や食事を楽しむことから、人と仲よくなるという意味になったと考えられています。' },
   { country: 'イタリア', orig: 'Buono come il pane', ja: 'パンのようにいい', mean: 'とても心の優しい人のこと。毎日のパンのように、温かくて欠かせない人をほめる言葉です。' },
   { country: 'イギリス', orig: 'Half a loaf is better than no bread', ja: '半分のパンでも、ないよりはまし', mean: '少しでも手に入れば、何もないよりずっといいということ。' },
-  { country: 'アメリカ', orig: 'The best thing since sliced bread', ja: 'スライスしたパン以来の大発明', mean: 'すばらしいもの・画期的なもの。切ってあるパンが売り出されたとき、とても便利だと評判になったことから。' },
+  { country: 'アメリカ', orig: 'The best thing since sliced bread', ja: 'スライスしたパン以来の大発明', mean: '1928年にアメリカでスライスパンが登場し、便利なものとして広まりました。そのことから、新しくてとてもすばらしいものをほめる表現として使われるようになったといわれます。' },
   { country: '聖書',     orig: 'Man shall not live by bread alone', ja: '人はパンのみにて生くるにあらず', mean: '人は食べものだけでなく、心の糧も必要だということ（マタイによる福音書 4章4節）。' },
-  { country: 'イタリア', orig: 'Le chiacchiere non fanno farina', ja: 'おしゃべりでは粉はできない', mean: '口で言うだけでは何も生まれない、手を動かしてこそということ。イタリアの詩人ジュスティの作品にも出てくる言葉です。' },
+  { country: 'イタリア', orig: 'Le chiacchiere non fanno farina', ja: 'おしゃべりでは粉はできない', mean: '口で言うだけでは何も生まれない、手を動かしてこそということ。イタリアで使われることわざで、詩人ジュスティの作品にも似た表現が見られます。' },
   { country: 'フランス', orig: 'Bon comme le bon pain', ja: 'おいしいパンのようにいい', mean: 'とても優しくて穏やかな人のこと。フランスの辞典（アカデミー・フランセーズ）にも載っている言い方です。' },
   { country: 'イギリス', orig: 'Be not a baker if your head be of butter', ja: '頭がバターでできているなら、パン屋になるな', mean: '自分に向いた仕事を選ぼうということ（熱いかまどの前ではバターはとけてしまうから）。1651年のハーバートの格言集に、スペインの言葉として載っています。' },
   { country: '聖書',     orig: 'A little leaven leaveneth the whole lump', lang: 'en', ja: 'わずかなパン種が、生地全体をふくらませる', mean: '小さなものでも、全体に広がる大きな力があるということ（ガラテヤの信徒への手紙 5章9節）。' },

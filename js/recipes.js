@@ -246,7 +246,13 @@ const PanRecipes = (function () {
         <h2 class="rc-detail__title">${esc(r.name)}</h2>
         ${r.lead ? `<p class="rc-detail__lead">${esc(r.lead)}</p>` : ''}
         ${info.length ? `<dl class="rc-info card">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          ${r.ferment || r.bakeTemp || r.bakeTime ? '<p class="rc-mini">発酵…生地をふくらませること／焼成…オーブンで焼くこと</p>' : ''}` : ''}
+          ${r.ferment || r.bakeTemp || r.bakeTime ? `<p class="rc-mini">発酵…生地をふくらませること／焼成…オーブンで焼くこと</p>
+          <section class="card rc-sec rc-guide"><h3>時間は目安です</h3><ul>
+            <li>一次発酵は、生地が約2倍にふくらむことを確認しましょう。</li>
+            <li>二次発酵は、成形した生地がひとまわり大きくなることを目安にしてください。</li>
+            <li>室温や生地の温度によって発酵時間は変わります。時間だけでなく、生地のふくらみ具合を見て判断しましょう。</li>
+            <li>焼く時間は、家庭用オーブンの機種や生地の大きさによって変わります。焼き色や火の通り具合を確認してください。</li>
+          </ul></section>` : ''}` : ''}
 
         ${r.komugi ? `<section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p>${esc(r.komugi)}</p></div></section>` : ''}
 
