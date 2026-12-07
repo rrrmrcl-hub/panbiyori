@@ -1003,3 +1003,10 @@ span.friends__tagged { height: auto; }
 .today-box__title { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-family: var(--font-round); font-size: 17px; color: var(--brown-dark); }
 .today-box__title small { margin-left: auto; font-size: 11.5px; font-weight: 700; color: #E07B53; background: #fff; border-radius: 999px; padding: 2px 8px; }
 .today-box .fav-list { margin: 0; }
+
+/* メニューの見出し（S-5：足あと＋ジャンプするメルちゃん） */
+.menu-head2 { display: flex; align-items: center; gap: 8px; }
+.menu-head2__paws { display: inline-flex; gap: 6px; margin-left: 4px; }
+.menu-head2__paw { width: 14px; height: 14px; fill: #D9B98A; }
+.menu-head2__paws .menu-head2__paw:nth-child(2) { transform: translateY(-4px) rotate(10deg); }
+.menu-head2__meru { margin-left: auto; height: 46px; width: auto; margin-right: 34px; margin-bottom: -4px; }

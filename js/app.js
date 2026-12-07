@@ -229,7 +229,7 @@
       </div>
 
       <nav aria-label="メインメニュー">
-        <h2 class="section-title section-title--plain">メニュー</h2>
+        <h2 class="section-title section-title--plain menu-head2">メニュー<span class="menu-head2__paws"><svg class="menu-head2__paw" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="13" rx="5" ry="4"/><circle cx="4" cy="7" r="2.2"/><circle cx="8" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="16" cy="7" r="2.2"/></svg><svg class="menu-head2__paw" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="13" rx="5" ry="4"/><circle cx="4" cy="7" r="2.2"/><circle cx="8" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="16" cy="7" r="2.2"/></svg></span>${meru('jump', 'menu-head2__meru')}</h2>
         <ul class="menu menu--tiles">
           ${MENUS.concat([{ id: 'columns', title: 'パン読みもの', sub: 'こむぎ先生のお話', icon: 'note', color: '#F3EEE6', route: '#columns' }]).map((m) => `
             <li>
