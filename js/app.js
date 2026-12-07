@@ -275,12 +275,12 @@
     } else {
       head.className = 'apphead apphead--small';
       head.innerHTML = `
+        <a class="apphead__logo" href="#home"><img class="apphead__img" src="img/brand/header.png" alt="パン日和（ぱんびより）"></a>
         <div class="apphead__bar">
           <a class="apphead__back" href="#home" aria-label="ホームへ戻る">${icon('back')}<span>ホーム</span></a>
-          <a class="apphead__logo" href="#home"><img class="apphead__img" src="img/brand/header.png" alt="パン日和（ぱんびより）"></a>
+          <h1 class="apphead__title">${esc(headTitle)}</h1>
           <span></span>
-        </div>
-        <h1 class="apphead__title">${esc(headTitle)}</h1>`;
+        </div>`;
     }
   }
 
