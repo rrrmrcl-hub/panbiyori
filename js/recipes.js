@@ -278,6 +278,9 @@ const PanRecipes = (function () {
         ${listSec('失敗しやすいところ', r.fails, 'rc-sec--fail')}
         ${listSec('アレンジ', r.arrange, 'rc-sec--arrange')}
         ${r.memo ? `<section class="card rc-sec"><h3>メモ</h3><p class="rc-memo">${esc(r.memo)}</p></section>` : ''}
+        ${mine && r.srcUrl ? `<section class="card rc-sec rc-src"><h3>参考にしたレシピ</h3>
+          <a class="btn btn--sub" href="${esc(r.srcUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.srcName || '元のページ')}を開く ↗</a>
+          <p class="rc-mini">${esc(r.srcUrl)}</p></section>` : ''}
 
         ${related.length ? `<section class="rc-related"><h3 class="section-title section-title--plain">このパンの仲間（世界のパン図鑑）</h3>
           <div class="rc-grid">${related.map((b) => `<a class="rc-card card" href="#bread-${b.id}"><span class="rc-card__visual">${thumb(b.photo, 'melonpan', b.name)}</span>
@@ -320,7 +323,7 @@ const PanRecipes = (function () {
   let form = null;   // 入力中の内容
   const UNITS = ['g', 'ml', '個', '本', '枚', '大さじ', '小さじ', '適量'];
   const blankForm = () => ({ name: '', cat: 'shokupan', yieldN: 6, yieldUnit: '個', level: 2, time: '', ferment: '', bakeTemp: '', bakeTime: '',
-    ings: [{ name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }], steps: ['', ''], points: '', memo: '', photo: null, newPhoto: null });
+    ings: [{ name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }], steps: ['', ''], points: '', memo: '', srcUrl: '', srcName: '', photo: null, newPhoto: null });
 
   async function renderForm(id) {
     const { app, topBar } = U();
@@ -332,7 +335,7 @@ const PanRecipes = (function () {
         const r = await PanDB.getMyRecipe(id);
         if (!r) { app.innerHTML = `${topBar('わたしのレシピ')}<p class="bubble">このレシピは見つかりませんでした。</p>`; return; }
         f = { ...f, name: r.name, cat: r.cat, yieldN: r.yield.n, yieldUnit: r.yield.unit, level: r.level || 2, time: r.time || '',
-          ferment: r.ferment || '', bakeTemp: r.bakeTemp || '', bakeTime: r.bakeTime || '', points: (r.points || []).join('\n'), memo: r.memo || '', photo: r.photo || null,
+          ferment: r.ferment || '', bakeTemp: r.bakeTemp || '', bakeTime: r.bakeTime || '', points: (r.points || []).join('\n'), memo: r.memo || '', srcUrl: r.srcUrl || '', srcName: r.srcName || '', photo: r.photo || null,
           ings: (r.ingredients || []).filter(Array.isArray).map(([nm, a, u]) => ({ name: nm, amt: a == null ? '' : a, unit: a == null ? '適量' : (u || 'g') })),
           steps: (r.steps || []).map((s) => s.text) };
         if (!f.ings.length) f.ings = blankForm().ings;
@@ -347,7 +350,7 @@ const PanRecipes = (function () {
     const app = U().app, f = form.data;
     const v = (n) => (app.querySelector(`[name="${n}"]`) || {}).value;
     Object.assign(f, { name: v('name').trim(), cat: v('cat'), yieldN: Number(v('yieldN')) || 1, yieldUnit: v('yieldUnit'), time: v('time'),
-      ferment: v('ferment'), bakeTemp: v('bakeTemp'), bakeTime: v('bakeTime'), points: v('points'), memo: v('memo') });
+      ferment: v('ferment'), bakeTemp: v('bakeTemp'), bakeTime: v('bakeTime'), points: v('points'), memo: v('memo'), srcUrl: v('srcUrl').trim(), srcName: v('srcName').trim() });
     f.ings = [...app.querySelectorAll('.mf-ing')].map((row) => ({ name: row.querySelector('[data-f="name"]').value, amt: row.querySelector('[data-f="amt"]').value, unit: row.querySelector('[data-f="unit"]').value }));
     f.steps = [...app.querySelectorAll('[data-step]')].map((t) => t.value);
   }
@@ -406,6 +409,12 @@ const PanRecipes = (function () {
           <label class="field"><span class="field__label">ポイント <small>（1行に1つ）</small></span><textarea class="input" name="points" rows="3">${esc(f.points)}</textarea></label>
           <label class="field"><span class="field__label">メモ</span><textarea class="input" name="memo" rows="3" placeholder="例：〇〇さんに教わった">${esc(f.memo)}</textarea></label>
         </section>
+        <section class="card rec-form__sec">
+          <span class="field__label">参考にしたレシピ <small>（ウェブで見つけたレシピのとき）</small></span>
+          <label class="field"><span class="field__label">ページのアドレス（URL）</span><input class="input" type="url" inputmode="url" name="srcUrl" value="${esc(f.srcUrl)}" placeholder="https://… をここに貼り付け" autocomplete="off"></label>
+          <label class="field"><span class="field__label">サイトの名前</span><input class="input" name="srcName" value="${esc(f.srcName)}" placeholder="例：デリッシュキッチン" autocomplete="off"></label>
+          <p class="rc-mini">ページのアドレスは、ブラウザの共有ボタンから「コピー」を選ぶと貼り付けられます。ここに書いた内容は、このスマホの中にだけ保存されます。</p>
+        </section>
         <button type="submit" class="btn btn--main rec-save">保存する</button>
         <button type="button" class="btn btn--sub" id="mf-cancel">やめる</button>
       </form>`;
@@ -448,7 +457,7 @@ const PanRecipes = (function () {
         time: f.time.trim(), ferment: f.ferment.trim(), bakeTemp: f.bakeTemp.trim(), bakeTime: f.bakeTime.trim(),
         ingredients: f.ings.filter((x) => x.name.trim()).map((x) => [x.name.trim(), x.unit === '適量' || x.amt === '' ? null : Number(x.amt), x.unit === '適量' ? undefined : x.unit]),
         steps: f.steps.map((t) => t.trim()).filter(Boolean).map((t) => ({ text: t })),
-        points: f.points.split('\n').map((t) => t.trim()).filter(Boolean), memo: f.memo.trim(), photo
+        points: f.points.split('\n').map((t) => t.trim()).filter(Boolean), memo: f.memo.trim(), srcUrl: /^https?:\/\//i.test(f.srcUrl) ? f.srcUrl : '', srcName: f.srcName, photo
       };
       try {
         const saved = await PanDB.saveMyRecipe(rec);

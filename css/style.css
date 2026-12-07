@@ -827,3 +827,4 @@ span.friends__tagged { height: auto; }
 .lv--3 { background: #FADBD3; color: #A2472F; }
 .rc-info .lv, .sg-main__level .lv, .pick__level .lv { font-size: 14px; padding: 1px 12px; }
 .rc-time { font-size: 12px; color: var(--text-sub); }
+.rc-src .btn { margin-top: 0; } .rc-src .rc-mini { word-break: break-all; margin-top: 0; }

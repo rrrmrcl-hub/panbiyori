@@ -43,7 +43,7 @@
 - js/recipes-data.js：こむぎ先生のレシピ20個（10分類×2）。このアプリ用に作った家庭用の配合（他サイト・本の転載ではない）。材料は [名前, 分量, 単位]
 - js/zukan-data.js：世界のパン20種（国旗は絵文字、地域で絞りこみ）。似ているパンとのちがい・関連レシピ付き
 - js/recipes.js：#recipes（分類で絞りこみ／わたしのレシピ）、#recipe-<id>（分量を個数で計算、工程はSVGイラスト）、#myrecipe-<id>・#myrecipenew・#myrecipeedit-<id>、#world、#bread-<id>、#favorites
-- わたしのレシピは IndexedDB の myrecipes（DB_VERSION 2）。第6段階のバックアップに含めること
+- わたしのレシピは IndexedDB の myrecipes（DB_VERSION 2）。第6段階のバックアップに含めること。参考にしたウェブのレシピのURL（srcUrl）とサイト名（srcName）を書ける。ほかのサイトのレシピ本文はアプリのデータに入れない（公開サイトのため。依頼者了承）
 - レシピの写真は「イメージ写真（このレシピで焼いたものではない）」と明記。写真が見つからないもの（山型食パン・バターロール・米粉2つ）はキャラのイラスト表示
 - お気に入りは localStorage の panbiyori.favorites（type: recipe / bread / column、第5段階で suggest）
 - 「このパンを作ったら記録する」で記録の入力画面に名前・材料・温度などを入れて開く（PanRecords.startFromRecipe）
