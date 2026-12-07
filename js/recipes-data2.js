@@ -122,7 +122,7 @@
       komugi: 'ありがとうの気持ちをこめて、焼いてみませんか。'
     },
     {
-      id: 'baconepi', cat: 'hard', name: 'ベーコンエピ', photo: null, chara: 'france', season: '父の日',
+      id: 'baconepi', cat: 'hard', name: 'ベーコンエピ', photo: 'n-epi', chara: 'france', season: '父の日',
       level: 3, time: '約3時間30分', yield: { n: 2, unit: '本', step: 1 },
       ferment: '一次 90分（室温・途中で1回たたむ）／二次 30分', bakeTemp: '230℃（予熱は250℃）', bakeTime: '15〜18分',
       lead: '麦の穂の形のハードパン。ベーコンと黒こしょうがきいて、おつまみにも。',
