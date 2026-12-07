@@ -714,3 +714,56 @@ span.friends__tagged { height: auto; }
 .mf-step { display: grid; grid-template-columns: 34px minmax(0, 1fr) 36px; gap: 6px; align-items: start; }
 .rec-form__sec > .btn--sub { margin-top: 0; }
 .rc-guide { background: #FFFAF0; } .rc-guide h3 { font-size: 16px; } .rc-guide ul { font-size: 14px; }
+
+/* =========================================================
+   第5段階：今日のパン提案
+   ========================================================= */
+.sg-main { overflow: hidden; margin-top: 14px; }
+.sg-main__visual { position: relative; aspect-ratio: 4 / 3; background: #FBF1E1; }
+.sg-main__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sg-main__ill { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(circle at 50% 55%, #FFF8EC 0 50%, #F6E6CC 100%); }
+.sg-main__ill img { height: 80%; width: auto; object-fit: contain; }
+.sg-main__meru { position: absolute; left: 8px; bottom: -4px; width: 82px; }
+.sg-main--meru { box-shadow: 0 0 0 3px #FCE1C2, var(--shadow); }
+.sg-main__body { padding: 14px 16px 18px; display: grid; gap: 8px; }
+.sg-main__body .btn { margin-top: 6px; }
+.sg-main__label { font-size: 13px; font-weight: 700; color: #E07B53; }
+.sg-main__name { font-size: 23px; color: var(--brown-dark); line-height: 1.35; }
+.sg-main__level { font-size: 14px; color: var(--text-sub); }
+.sg-main__idea { font-size: 16px; line-height: 1.8; }
+.sg-main__point, .sg-main__ing { font-size: 15px; line-height: 1.7; background: #F4F8EF; border-radius: 12px; padding: 8px 12px; }
+.sg-main__ing { background: #FFF8EC; }
+.sg-main__point strong, .sg-main__ing strong { display: block; font-size: 13px; color: #5C7A4A; }
+.sg-main__ing strong { color: var(--brown); }
+.sg-main__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sg-main__btns .btn { font-size: 15px; padding: 10px 8px; }
+.sg-tabs { margin: 0 0 12px; }
+.sg-tabs .chip { min-height: 40px; }
+.sg-pantry { margin: 8px 0 12px; }
+.sg-pantry .chip { min-height: 40px; font-size: 14px; }
+.sg-count { font-weight: 700; color: var(--brown); margin: 4px 4px 0; }
+.sg-events { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.sg-event { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: inherit; text-decoration: none; overflow: hidden; }
+.sg-event.is-near { box-shadow: 0 0 0 2px #F5C6C0, var(--shadow); }
+.sg-event.is-meru { background: #FFF3E6; }
+.sg-event__date { flex: none; width: 92px; font-size: 14px; font-weight: 700; color: var(--brown); line-height: 1.4; }
+.sg-event__date small { display: block; font-size: 12px; color: #E07B53; }
+.sg-event__body { display: grid; gap: 2px; min-width: 0; }
+.sg-event__body strong { font-size: 16px; color: var(--brown-dark); }
+.sg-event__body span { font-size: 13px; color: var(--text-sub); }
+.sg-event__meru { position: absolute; right: 4px; bottom: -6px; width: 56px; }
+.sg-bday { margin-top: 14px; padding: 16px; display: grid; gap: 10px; }
+.sg-bday h3 { font-size: 17px; color: var(--brown); }
+.sg-bday__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.sg-bday__list li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 6px 4px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.sg-bday__form { display: grid; grid-template-columns: minmax(0, 1fr) 76px 76px; gap: 6px; }
+.sg-bday__form .input { padding-left: 8px; padding-right: 4px; min-width: 0; }
+.sg-bday .btn { margin-top: 0; }
+.sg-arr { display: grid; gap: 10px; }
+.sg-arr__item { display: flex; overflow: hidden; color: inherit; text-decoration: none; }
+.sg-arr__visual { position: relative; width: 110px; flex: none; background: #FBF1E1; }
+.sg-arr__visual .rc-card__img, .sg-arr__visual .rc-card__ill { position: absolute; inset: 0; }
+.sg-arr__body { display: grid; gap: 2px; padding: 10px 12px; }
+.sg-arr__body small { font-size: 12px; color: #5C7A4A; font-weight: 700; }
+.sg-arr__body strong { font-size: 16px; color: var(--brown-dark); }
+.sg-arr__body span { font-size: 13px; line-height: 1.6; color: var(--text-sub); }

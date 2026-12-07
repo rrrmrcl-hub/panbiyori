@@ -43,7 +43,7 @@
   let photoCredits = {};
   fetch('data/photo-credits.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
-    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites'].includes(pg)) route(true); })
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest'].includes(pg)) route(true); })
     .catch(() => {});
 
   // 名札付きのキャラ（イラストの名札があればそれを、なければアプリで名札を描く）
@@ -421,7 +421,6 @@
 
   /* ---------- 画面：まだ作っていない機能（準備中） ---------- */
   const COMING = {
-    suggest:   { chara: 'komugi',    stage: 5, meru: ['basket', 'hop'], text: '季節のパンや、はじめて挑戦するパンなど、こむぎ先生が新しいパンを提案します。' },
     calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' }
   };
 
@@ -462,9 +461,10 @@
     else if (page === 'world') PanRecipes.renderZukan();
     else if (page === 'bread') PanRecipes.renderBread(param);
     else if (page === 'favorites') PanRecipes.renderFavorites();
+    else if (page === 'suggest') PanSuggest.render();
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }

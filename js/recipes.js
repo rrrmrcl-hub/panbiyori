@@ -123,6 +123,8 @@ const PanRecipes = (function () {
     dimple: svg(`<rect x="22" y="44" width="116" height="36" rx="10" fill="#EBC28A" stroke="${DS}"/><circle cx="46" cy="56" r="4" fill="${DS}" stroke="none"/><circle cx="72" cy="66" r="4" fill="${DS}" stroke="none"/><circle cx="98" cy="54" r="4" fill="${DS}" stroke="none"/><circle cx="120" cy="66" r="4" fill="${DS}" stroke="none"/><path d="M58 52l6-6M110 60l6-6" stroke="#7DAA5E" stroke-width="3"/>${hand(84, 28, 180)}`),
     stollen: svg(`<path d="M20 74c0-22 30-30 60-30s60 8 60 30z" fill="${D}" stroke="${DS}"/><path d="M40 74c0-14 24-20 50-20s48 6 48 20" stroke="${DS}"/><circle cx="54" cy="64" r="3" fill="#7A4B6A" stroke="none"/><circle cx="96" cy="60" r="3" fill="#7A4B6A" stroke="none"/><circle cx="120" cy="66" r="3" fill="#C24E3A" stroke="none"/>`),
     sugar: svg(`<path d="M24 80c0-22 26-30 56-30s56 8 56 30z" fill="#FFFDF8" stroke="${DS}"/><path d="M66 16h40l-6 12H72z" fill="${W}"/><path d="M86 28v-4"/><circle cx="74" cy="38" r="1.6" fill="${DS}" stroke="none"/><circle cx="86" cy="42" r="1.6" fill="${DS}" stroke="none"/><circle cx="96" cy="36" r="1.6" fill="${DS}" stroke="none"/>`),
+    face: svg(`<circle cx="80" cy="54" r="32" fill="#E7B877" stroke="${DS}"/><circle cx="68" cy="50" r="3.5" fill="${B}" stroke="none"/><circle cx="92" cy="50" r="3.5" fill="${B}" stroke="none"/><path d="M72 64c5 5 11 5 16 0"/><circle cx="62" cy="60" r="4" fill="${P}" stroke="none"/><circle cx="98" cy="60" r="4" fill="${P}" stroke="none"/><path d="M128 20l-20 24" stroke-width="6" stroke="#6B4220"/><path d="M108 44l-4 6" stroke-width="3"/>`),
+    cut: svg(`<circle cx="70" cy="60" r="28" fill="${D}" stroke="${DS}"/><path d="M70 32v14M44 50l12 5M96 50l-12 5M52 82l9-10M88 82l-9-10" stroke="${B}"/><circle cx="128" cy="30" r="7"/><circle cx="140" cy="44" r="7"/><path d="M122 36l-24 20M134 48l-36 8" stroke-width="3"/>`),
     tie: svg(`<circle cx="80" cy="56" r="30" fill="#F2B84B" stroke="${DS}"/><path d="M80 26v60M50 56h60M59 35l42 42M101 35L59 77" stroke="#FFF8EC" stroke-width="2"/><circle cx="80" cy="56" r="4" fill="#7DAA5E" stroke="none"/>`)
   };
 
@@ -535,6 +537,7 @@ const PanRecipes = (function () {
       let href = '#favorites', visual = '', sub = FAV_TYPES[f.type], title = f.title;
       if (f.type === 'recipe') { const r = recipeById(f.id); if (r) { href = `#recipe-${r.id}`; visual = thumb(r.photo, r.chara, r.name); title = r.name; sub += `・${catById(r.cat).name}`; } }
       if (f.type === 'bread') { const b = breadById(f.id); if (b) { href = `#bread-${b.id}`; visual = thumb(b.photo, 'melonpan', b.name); title = b.name; sub += `・${b.flag} ${b.country}`; } }
+      if (f.type === 'suggest' && window.PanSuggest) { const c = PanSuggest.lookup(f.id); if (c) { href = `#recipe-${c.recipe}`; visual = thumb(c.photo, c.chara, c.name); title = c.name; if (c.baseName) sub += `・${c.baseName}のアレンジ`; } }
       if (f.type === 'column') { href = `#column-${f.id}`; visual = `<span class="rc-card__ill"><img src="img/icons/note.png" alt=""></span>`; if (f.sourceName) sub += `・${f.sourceName}`; }
       return `<li class="fav-item card">
         <a class="fav-item__link" href="${href}"><span class="fav-item__visual">${visual}</span>
