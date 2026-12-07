@@ -218,7 +218,8 @@ const PanSuggest = (function () {
         return { r, hit };
       }).filter((x) => x.hit.length).sort((a, b) => b.hit.length - a.hit.length || a.r.level - b.r.level) : [];
       return `
-        <p class="rc-mini">家にあるものを押してください（いくつでも）。強力粉・砂糖・塩・ドライイーストは、ある前提で探します。</p>
+        <section class="greet greet--page sg-bagel">${U().charaImg(U().charaById('bagel'), 'greet__chara')}
+          <div class="bubble"><p>家にあるものを押してね（いくつでも）。強力粉・砂糖・塩・ドライイーストは、ある前提で探すよ！</p></div></section>
         <div class="chips sg-pantry">${PANTRY.map((p) => `<button type="button" class="chip ${sel.includes(p.id) ? 'is-on' : ''}" data-pan="${p.id}" aria-pressed="${sel.includes(p.id)}">${esc(p.name)}</button>`).join('')}</div>
         ${!sel.length ? '' : res.length ? `<p class="sg-count">${res.length}個のパンが作れそうです</p><div class="rc-grid">${res.map(({ r, hit }) =>
           smallCard(cardFromRecipe(r, 'pantry', { label: hit.map((h) => h.name).join('・') + 'を使う' }))).join('')}</div>`
