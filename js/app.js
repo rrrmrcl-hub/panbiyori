@@ -72,6 +72,22 @@
     return DAILY_PICKS[day % DAILY_PICKS.length];
   }
 
+  // 世界のパンのことば：1年の何日目かで日替わり
+  let sayingOffset = 0;
+  function sayingIndex() {
+    const now = new Date();
+    const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    return (day + sayingOffset) % BREAD_SAYINGS.length;
+  }
+  function sayingHTML(i) {
+    const q = BREAD_SAYINGS[i];
+    return `
+      <p class="saying__label">世界のパンのことば<span class="saying__country">${esc(q.country)}</span></p>
+      <p class="saying__ja">「${esc(q.ja)}」</p>
+      <p class="saying__orig" lang="${q.country === 'ロシア' ? 'ru' : q.country === 'フランス' ? 'fr' : q.country === 'スペイン' ? 'es' : q.country === 'イタリア' ? 'it' : 'en'}">${esc(q.orig)}</p>
+      <p class="saying__mean">${esc(q.mean)}</p>`;
+  }
+
   // 今日の日付（例：12月6日（日））
   function todayLabel() {
     const d = new Date();
@@ -164,10 +180,10 @@
     app.innerHTML = `
       <section class="greet" aria-label="こむぎ先生のあいさつ">
         ${charaTagged(komugi, 'greet__chara')}
-        <div class="bubble">
-          <p class="bubble__date">${todayLabel()}</p>
-          <p class="bubble__hello">${g.hello}</p>
-          <p>${g.msg}</p>
+        <div class="bubble saying" id="saying" aria-live="polite">
+          <p class="bubble__date">${todayLabel()}　${g.hello}</p>
+          ${sayingHTML(sayingIndex())}
+          <button type="button" class="saying__next" id="saying-next">ほかのことば ›</button>
         </div>
       </section>
 
@@ -240,6 +256,12 @@
       </footer>
     `;
     setupMeruLane();
+    document.getElementById('saying-next').addEventListener('click', () => {
+      sayingOffset++;
+      const box = document.getElementById('saying');
+      box.querySelectorAll('.saying__label, .saying__ja, .saying__orig, .saying__mean').forEach((el) => el.remove());
+      box.querySelector('.bubble__date').insertAdjacentHTML('afterend', sayingHTML(sayingIndex()));
+    });
   }
 
   /* ---------- 固定ヘッダー ----------

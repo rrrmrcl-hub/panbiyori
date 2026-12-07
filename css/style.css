@@ -567,3 +567,15 @@ textarea.input { line-height: 1.6; resize: vertical; }
 span.friends__tagged { height: auto; }
 .friend__img.chara--tag, span.friend__img { width: 110px; height: auto; }
 .greet__chara.chara--tag { width: 128px; }
+
+/* ---------- 世界のパンのことば（こむぎ先生の吹き出し） ---------- */
+.greet { gap: 18px; align-items: center; margin-top: 24px; }
+.greet .bubble { margin-bottom: 0; }
+.greet .bubble::before { bottom: auto; top: 50%; margin-top: -9px; }
+.saying { display: grid; gap: 4px; }
+.saying__label { font-size: 13px; font-weight: 700; color: #5C7A4A; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.saying__country { font-size: 12px; background: #EEF4E7; border-radius: 999px; padding: 0 8px; }
+.saying__ja { font-size: 18px; font-weight: 700; color: var(--brown); line-height: 1.5; }
+.saying__orig { font-size: 13px; color: var(--text-sub); font-style: italic; line-height: 1.4; }
+.saying__mean { font-size: 14px; line-height: 1.6; }
+.saying__next { justify-self: end; min-height: 40px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--brown); cursor: pointer; padding: 0 2px; }

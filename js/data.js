@@ -112,3 +112,23 @@ const MERU_SAYS = [
   'パンのいいにおいがするワン！', 'いっしょに遊ぼうよ！', 'つまみ食いは…ちょっとだけ！',
   'こむぎ先生には内緒だよ', 'しっぽがとまらないワン！', 'メロンパン、どこかな？'
 ];
+
+/* 世界のパンのことば（ホームのこむぎ先生の吹き出しに日替わりで表示）
+   言葉と意味は、各国のことわざ辞典・語学資料で確かめたもの */
+const BREAD_SAYINGS = [
+  { country: 'ロシア',   orig: 'Хлеб всему голова', ja: 'パンはすべての頭', mean: 'パンは何よりも大切なもの。ロシアやウクライナでは、パンを残さず大切にするよう子どもに教えるときにも使われます。' },
+  { country: 'フランス', orig: 'Long comme un jour sans pain', ja: 'パンのない日のように長い', mean: 'とても長くて退屈なこと。17世紀ごろ、パンのない日は食べるものがない、つらく長い日だったことから生まれた表現です。' },
+  { country: 'フランス', orig: 'Avoir du pain sur la planche', ja: '板の上にパンがある', mean: 'やることが山ほどあること。もとは、パンが板の上にたくさん蓄えてあって、先々まで安心という意味でした。' },
+  { country: 'フランス', orig: 'Se vendre comme des petits pains', ja: '小さなパンのように売れる', mean: '飛ぶように売れること。焼きたての小さなパンが次々に売れていく様子から。' },
+  { country: 'フランス', orig: 'Ça ne mange pas de pain', ja: 'それはパンを食べない', mean: 'やっても損はない、気軽にできること。パンが家計の大部分をしめていた時代の言葉です。' },
+  { country: 'スペイン', orig: 'Con pan y vino se anda el camino', ja: 'パンとワインがあれば、道は歩ける', mean: '基本の食べものがあれば、長い道のり（人生）もなんとかなる、という意味です。' },
+  { country: 'スペイン', orig: 'Al pan, pan, y al vino, vino', ja: 'パンはパン、ワインはワインと言う', mean: '遠回しにせず、はっきり正直に言うこと。' },
+  { country: 'スペイン', orig: 'Donde hay hambre, no hay pan duro', ja: 'おなかがすいていれば、かたいパンはない', mean: '本当に困っているときは、なんでもありがたく感じるということ。' },
+  { country: 'スペイン', orig: 'Contigo, pan y cebolla', ja: 'あなたとなら、パンと玉ねぎだけでいい', mean: '大切な人といっしょなら、ぜいたくはいらないという意味です。' },
+  { country: 'スペイン', orig: 'A falta de pan, buenas son tortas', ja: 'パンがなければ、トルタ（平たいパン）でじゅうぶん', mean: 'ほしいものがなくても、代わりのもので満足しようということ。' },
+  { country: 'スペイン', orig: 'Hacer buenas migas', ja: 'おいしいパンくず料理を作る', mean: '人と仲よくなること。パンくずの料理「ミガス」から生まれた言い回しです。' },
+  { country: 'イタリア', orig: 'Buono come il pane', ja: 'パンのようにいい', mean: 'とても心の優しい人のこと。毎日のパンのように、温かくて欠かせない人をほめる言葉です。' },
+  { country: 'イギリス', orig: 'Half a loaf is better than no bread', ja: '半分のパンでも、ないよりはまし', mean: '少しでも手に入れば、何もないよりずっといいということ。' },
+  { country: 'アメリカ', orig: 'The best thing since sliced bread', ja: 'スライスしたパン以来の大発明', mean: 'すばらしいもの・画期的なもの。切ってあるパンが売り出されたとき、とても便利だと評判になったことから。' },
+  { country: '聖書',     orig: 'Man shall not live by bread alone', ja: '人はパンのみにて生くるにあらず', mean: '人は食べものだけでなく、心の糧も必要だということ（マタイによる福音書 4章4節）。' }
+];
