@@ -588,5 +588,65 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ginza-Kimuraya-Satsumaimo---2023-11-26_001.jpg",
     "source": "ウィキメディア・コモンズ"
+  },
+  "z-naan": {
+    "file": "img/photos/z-naan.jpg",
+    "alt": "バターナン",
+    "title": "Butter Naan 2.jpg",
+    "author": "Ganesh Mohan T",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Butter_Naan_2.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-jiaozi": {
+    "file": "img/photos/z-jiaozi.jpg",
+    "alt": "スープに入った水餃子",
+    "title": "Kachotei.JPG",
+    "author": "Nissy-KITAQ",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kachotei.JPG",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-baozi": {
+    "file": "img/photos/z-baozi.jpg",
+    "alt": "せいろの包子",
+    "title": "Baozi as a fast food(2026, Shandong).jpg",
+    "author": "Cartonfox",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Baozi_as_a_fast_food(2026,_Shandong).jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-manju": {
+    "file": "img/photos/z-manju.jpg",
+    "alt": "酒まんじゅう",
+    "title": "Saka-manju of Yamazaki Baking.jpg",
+    "author": "毒島みるく",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Saka-manju_of_Yamazaki_Baking.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-pirozhki": {
+    "file": "img/photos/z-pirozhki.jpg",
+    "alt": "具の入ったピロシキ",
+    "title": "Piroshki.JPG",
+    "author": "Evilmonkey0013 at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Piroshki.JPG",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-waffle": {
+    "file": "img/photos/z-waffle.jpg",
+    "alt": "リエージュワッフル",
+    "title": "Gaufre de Liège.001 - Brussel.jpg",
+    "author": "Fernando Losada Rodríguez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gaufre_de_Li%C3%A8ge.001_-_Brussel.jpg",
+    "source": "ウィキメディア・コモンズ"
   }
 }
