@@ -70,6 +70,151 @@
       "key": "bread-baguette",
       "title": "File:Baguettes - stonesoup.jpg",
       "alt": "バゲット"
+    },
+    {
+      "key": "r-anpan",
+      "title": "File:Anpan 001.jpg",
+      "alt": "あんパンと、その断面"
+    },
+    {
+      "key": "r-wiener",
+      "title": "File:Sausage roll 2023-07-16.jpg",
+      "alt": "ウインナーを巻いたパン"
+    },
+    {
+      "key": "r-pizzapan",
+      "title": "File:2023-02-18 Pizzabrötchen in Tauberbischofsheim.jpg",
+      "alt": "お皿に並んだピザパン"
+    },
+    {
+      "key": "r-cinbagel",
+      "title": "File:Cinnamon-Raisin-Bagel-Alt.jpg",
+      "alt": "レーズン入りのベーグル"
+    },
+    {
+      "key": "r-painchoco",
+      "title": "File:Pain au chocolat Luc Viatour.jpg",
+      "alt": "パン・オ・ショコラ"
+    },
+    {
+      "key": "r-focaccia",
+      "title": "File:Focaccia with Crumb.jpg",
+      "alt": "ローズマリーのフォカッチャと断面"
+    },
+    {
+      "key": "r-pita",
+      "title": "File:Pita Flatbread.jpg",
+      "alt": "ふくらんだピタパン"
+    },
+    {
+      "key": "r-stollen",
+      "title": "File:Stollen hk.jpg",
+      "alt": "粉砂糖をまとったシュトレン"
+    },
+    {
+      "key": "r-kabocha",
+      "title": "File:Liat Portal for Foodie Disorder - Pumpkin buns.jpg",
+      "alt": "かぼちゃの形のパン"
+    },
+    {
+      "key": "r-petitpain",
+      "title": "File:Gréoux-les-Bains Restaurant les Alpes petits pains.JPG",
+      "alt": "皮のかたい小さなパン"
+    },
+    {
+      "key": "w-pretzel",
+      "title": "File:Pretzel (14243965679).jpg",
+      "alt": "ブレッツェル"
+    },
+    {
+      "key": "w-lavash",
+      "title": "File:Lavash arménien.jpg",
+      "alt": "うすいラヴァシュ"
+    },
+    {
+      "key": "w-panettone",
+      "title": "File:Panettone - Nicolettone 2017 - IMG 7085 (31752542285).jpg",
+      "alt": "パネットーネ"
+    },
+    {
+      "key": "w-paodequeijo",
+      "title": "File:Cheesebread.jpg",
+      "alt": "かごに入ったポン・デ・ケージョ"
+    },
+    {
+      "key": "w-khachapuri",
+      "title": "File:Khachapuri Adjaruli with egg and butter 2016.jpg",
+      "alt": "卵黄をのせた舟形のハチャプリ"
+    },
+    {
+      "key": "w-injera",
+      "title": "File:Injera 1.jpg",
+      "alt": "巻いたインジェラ"
+    },
+    {
+      "key": "w-chapati",
+      "title": "File:Chapati 1.jpg",
+      "alt": "お皿のチャパティ"
+    },
+    {
+      "key": "w-ruisleipa",
+      "title": "File:Ruisleipä-limppu reikäleipä reissumies hapankorppu-1.JPG",
+      "alt": "フィンランドのライ麦パンいろいろ"
+    },
+    {
+      "key": "w-soda",
+      "title": "File:Irish soda bread (25292114472).jpg",
+      "alt": "十字の切りこみのソーダブレッド"
+    },
+    {
+      "key": "w-crumpet",
+      "title": "File:Buttered crumpet2.jpg",
+      "alt": "バターをのせたクランペット"
+    },
+    {
+      "key": "w-fougasse",
+      "title": "File:Fougasse 1.jpg",
+      "alt": "葉っぱ模様のフーガス"
+    },
+    {
+      "key": "w-concha",
+      "title": "File:Concha (pan dulce mexicano) 03.JPG",
+      "alt": "貝がら模様のコンチャ"
+    },
+    {
+      "key": "w-mantou",
+      "title": "File:ClassicwhiteMantou.jpg",
+      "alt": "白いマントウ"
+    },
+    {
+      "key": "w-obwarzanek",
+      "title": "File:Obwarzanek mak.jpg",
+      "alt": "けしの実のオブヴァジャネク"
+    },
+    {
+      "key": "w-lussekatt",
+      "title": "File:2005 baking of saffron buns 04.jpg",
+      "alt": "S字形のルッセカット"
+    },
+    {
+      "key": "w-barbari",
+      "title": "File:Barbari bread.jpg",
+      "alt": "溝のついたバルバリ"
+    },
+    {
+      "key": "w-simit",
+      "title": "File:Simit-2x.JPG",
+      "alt": "ごまのシミット"
+    },
+    {
+      "key": "w-banhmi",
+      "title": "File:Traditional Viet Pork Sausage Bánh Mì, Bánh Mì Bánh Mì Westfield Carousel, 2026 (01).jpg",
+      "alt": "具をはさんだバインミー"
+    },
+    {
+      "key": "w-aish",
+      "title": "File:Bread22.JPG",
+      "alt": "エイシ・バラディ"
     }
   ]
 }
