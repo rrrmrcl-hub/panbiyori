@@ -1,19 +1,161 @@
 {
-  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-08 探しなおし）",
+  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-08 探しなおし2）",
   "searches": [
-    { "key": "x-epi",       "q": "épi bread" },
-    { "key": "x-epi2",      "q": "pain épi baguette" },
-    { "key": "x-yamagata",  "q": "English bread loaf" },
-    { "key": "x-yamagata2", "q": "Japanese white bread loaf unsliced" },
-    { "key": "x-roll",      "q": "Japanese bakery butter roll" },
-    { "key": "x-roll2",     "q": "soft dinner rolls spiral" },
-    { "key": "x-komeko",    "q": "rice flour bread Japan" },
-    { "key": "x-sakura",    "q": "cherry blossom anpan" },
-    { "key": "x-corn",      "q": "corn bread bun mayonnaise" },
-    { "key": "x-imo",       "q": "sweet potato bun Japanese bakery" },
-    { "key": "x-sesame",    "q": "black sesame bun" },
-    { "key": "x-chigiri",   "q": "milk bread pull apart square pan" },
-    { "key": "x-usagi",     "q": "rabbit shaped bread bun" },
-    { "key": "x-dog",       "q": "dog shaped bread bun" }
+    {
+      "key": "y-yamagata",
+      "q": "incategory:Shokupan"
+    },
+    {
+      "key": "y-yamagata2",
+      "q": "shokupan"
+    },
+    {
+      "key": "y-yamagata3",
+      "q": "食パン"
+    },
+    {
+      "key": "y-yamagata4",
+      "q": "tin loaf bread"
+    },
+    {
+      "key": "y-roll",
+      "q": "バターロール"
+    },
+    {
+      "key": "y-roll2",
+      "q": "incategory:Bread_rolls butter"
+    },
+    {
+      "key": "y-roll3",
+      "q": "dinner rolls basket"
+    },
+    {
+      "key": "y-chigiri",
+      "q": "pull-apart bread"
+    },
+    {
+      "key": "y-chigiri2",
+      "q": "ちぎりパン"
+    },
+    {
+      "key": "y-chigiri3",
+      "q": "monkey bread rolls pan"
+    },
+    {
+      "key": "y-goma",
+      "q": "black sesame bread"
+    },
+    {
+      "key": "y-goma2",
+      "q": "ごまパン"
+    },
+    {
+      "key": "y-goma3",
+      "q": "sesame bun round"
+    },
+    {
+      "key": "y-kuro",
+      "q": "kuromame bread"
+    },
+    {
+      "key": "y-kuro2",
+      "q": "black bean bread"
+    },
+    {
+      "key": "y-kuro3",
+      "q": "黒豆パン"
+    },
+    {
+      "key": "y-anpan",
+      "q": "incategory:Anpan"
+    },
+    {
+      "key": "y-anpan2",
+      "q": "あんパン"
+    },
+    {
+      "key": "y-anpan3",
+      "q": "sakura anpan"
+    },
+    {
+      "key": "y-corn",
+      "q": "corn mayonnaise bread"
+    },
+    {
+      "key": "y-corn2",
+      "q": "コーンパン"
+    },
+    {
+      "key": "y-corn3",
+      "q": "corn bread roll Japanese bakery"
+    },
+    {
+      "key": "y-jam",
+      "q": "jam bun flower shaped"
+    },
+    {
+      "key": "y-jam2",
+      "q": "ジャムパン"
+    },
+    {
+      "key": "y-jam3",
+      "q": "flower shaped bread"
+    },
+    {
+      "key": "y-star",
+      "q": "star shaped bread"
+    },
+    {
+      "key": "y-star2",
+      "q": "cheese bread roll"
+    },
+    {
+      "key": "y-star3",
+      "q": "チーズパン"
+    },
+    {
+      "key": "y-usagi",
+      "q": "rabbit shaped bread"
+    },
+    {
+      "key": "y-usagi2",
+      "q": "animal shaped bread"
+    },
+    {
+      "key": "y-usagi3",
+      "q": "milk bread bun"
+    },
+    {
+      "key": "y-imo",
+      "q": "sweet potato bread"
+    },
+    {
+      "key": "y-imo2",
+      "q": "さつまいもパン"
+    },
+    {
+      "key": "y-imo3",
+      "q": "sweet potato bun"
+    },
+    {
+      "key": "y-face",
+      "q": "character bread face"
+    },
+    {
+      "key": "y-face2",
+      "q": "bear shaped bread"
+    },
+    {
+      "key": "y-face3",
+      "q": "dog shaped bread"
+    },
+    {
+      "key": "y-wreath",
+      "q": "pull-apart bread wreath"
+    },
+    {
+      "key": "y-candle",
+      "q": "birthday bread"
+    }
   ]
 }
