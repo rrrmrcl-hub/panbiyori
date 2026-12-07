@@ -890,3 +890,79 @@ span.friends__tagged { height: auto; }
 .nw-item__found { color: var(--brown-dark) !important; font-weight: 700; }
 @media (max-width: 360px) { .nw-item { grid-template-columns: 54px minmax(0, 1fr); } .nw-item__date { grid-column: 2; justify-items: start; } }
 .nw-home { margin-top: 16px; }
+
+/* ============ ホーム（2026-12-08 刷新：組み合わせ案2＋掲示板は案1） ============ */
+.hello { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.hello__chara { width: 62px; height: auto; }
+.hello__date { font-size: 14px; color: var(--text-sub); }
+.hello__text { font-size: 19px; font-weight: 700; color: var(--brown-dark); }
+
+/* 仲間たちのけいじばん（コルクボード） */
+.bd-wrap { position: relative; margin-top: 26px; }
+.bd-label { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); z-index: 6; margin: 0;
+  background: #fff; border: 2px solid #A8743F; border-radius: 999px; padding: 3px 18px; white-space: nowrap;
+  font-family: var(--font-round); font-size: 16px; font-weight: 700; color: var(--brown-dark); }
+.bd-board { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px 10px;
+  padding: 30px 12px 46px; border: 9px solid #A8743F; border-radius: 14px;
+  background-color: #C99B62;
+  background-image: radial-gradient(rgba(90,55,20,.22) 1px, transparent 1.5px), radial-gradient(rgba(255,240,210,.18) 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 4px;
+  box-shadow: inset 0 0 22px rgba(70,40,10,.45), 0 4px 10px rgba(80,50,20,.2); }
+.bd-item { position: relative; display: block; color: var(--text); text-decoration: none;
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0deg)); transition: transform .15s ease; }
+.bd-item:active { transform: translate(var(--dx, 0), var(--dy, 0)) rotate(0deg) scale(1.03); z-index: 3; }
+.bd-item:nth-child(even) { z-index: 1; }
+.bd--big { grid-column: span 4; }
+.bd--mid { grid-column: span 3; }
+.bd--small { grid-column: span 2; }
+.bd-polaroid { background: #fff; padding: 7px 7px 9px; box-shadow: 0 5px 10px rgba(60,35,10,.35); }
+.bd-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bd--big .bd-photo { aspect-ratio: 5 / 4; }
+.bd-cap { display: block; text-align: center; margin-top: 5px; font-family: var(--font-round); font-weight: 700; font-size: 15px; color: var(--brown-dark); }
+.bd-note { background: var(--bg, #FFFDF4); padding: 12px 10px 10px; box-shadow: 0 5px 9px rgba(60,35,10,.3); display: grid; gap: 3px; align-content: start; }
+.bd-who { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--brown); line-height: 1.3; margin-bottom: 3px; }
+.bd-who img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.bd-head { font-size: 12px; color: var(--text-sub); }
+.bd-title { font-family: var(--font-round); font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--brown-dark); overflow-wrap: anywhere; }
+.bd-sub { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
+.bd-pin { position: absolute; top: -8px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.55), transparent 42%), var(--c); box-shadow: 0 2px 2px rgba(0,0,0,.35); }
+.bd-tape { position: absolute; top: -11px; width: 62px; height: 20px; margin-left: -31px; z-index: 2;
+  background: rgba(250,232,170,.85); transform: rotate(var(--r)); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.bd-meru { position: absolute; right: 4px; bottom: -4px; width: 74px; z-index: 4; pointer-events: none; }
+.bd-more { display: block; text-align: right; margin-top: 10px; font-weight: 700; color: var(--brown); font-size: 15px; }
+
+/* パンを焼いたら記録する */
+.rec-cta { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 16px; border-radius: 20px; overflow: hidden;
+  background: #E07B53; color: #fff; text-decoration: none; box-shadow: 0 4px 0 #B85F3D; }
+.rec-cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #B85F3D; }
+.rec-cta__icon { width: 54px; height: 54px; object-fit: contain; background: #fff; border-radius: 16px; padding: 4px; flex: none; }
+.rec-cta strong { display: block; font-family: var(--font-round); font-size: 19px; }
+.rec-cta small { font-size: 13px; opacity: .95; }
+.rec-cta__meru { position: absolute; right: -6px; bottom: -10px; width: 70px; }
+
+/* 今日のおすすめ（横長） */
+.pick2 { margin-top: 18px; overflow: hidden; }
+.pick2__link { display: grid; grid-template-columns: 124px minmax(0, 1fr); color: inherit; text-decoration: none; }
+.pick2__visual { position: relative; background: #F6E0C3; min-height: 140px; display: flex; align-items: center; justify-content: center; }
+.pick2__visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.pick2__visual .pick2__chara { position: static; width: 90%; height: auto; object-fit: contain; }
+.pick2__body { padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.pick2__label { font-size: 13px; font-weight: 700; color: #E07B53; }
+.pick2__name { font-size: 19px; color: var(--brown-dark); line-height: 1.35; }
+.pick2__text { font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pick2__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--brown); }
+.pick2 .photo-credit { padding: 6px 12px 8px; }
+
+/* メニュー：横長のタイル */
+.menu--tiles .menu__card { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 84px; gap: 6px; padding: 10px 8px; }
+.menu--tiles .menu__icon { width: 44px; height: 44px; margin: 0; flex: none; }
+.menu--tiles .menu__title { display: block; font-size: 16px; }
+.menu--tiles .menu__sub { display: block; font-size: 12px; }
+@media (max-width: 350px) { .menu--tiles .menu__icon { width: 40px; height: 40px; } .menu--tiles .menu__title { font-size: 15px; } }
+.bd-item { align-self: start; }
+.bd-note .bd-title { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 360px) {
+  .bd--big { grid-column: span 6; }
+  .bd--small { grid-column: span 3; }
+}

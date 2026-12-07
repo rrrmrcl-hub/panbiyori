@@ -27,10 +27,10 @@
   async function collect() {
     const out = [];
     const more = (window.ZUKAN_MORE && window.ZUKAN_MORE.items) || [];
-    more.forEach((b) => out.push({ kind: 'zukan', date: b.addedAt, title: b.name, sub: `${b.flag} ${b.country}`, href: `#bread-${b.id}` }));
+    more.forEach((b) => out.push({ kind: 'zukan', date: b.addedAt, title: b.name, sub: `${b.flag} ${b.country}`, flag: b.flag, href: `#bread-${b.id}`, photo: b.photo, key: 'z' + b.id }));
     const links = await loadLinks();
-    (links.items || []).forEach((l) => out.push({ kind: 'link', date: l.addedAt, title: l.title, sub: l.site, href: l.url, external: true }));
-    (U().columns() || []).forEach((c) => out.push({ kind: 'column', date: (c.firstSeen || c.date || '').slice(0, 10), title: c.title, sub: c.sourceName, href: `#column-${c.id}` }));
+    (links.items || []).forEach((l) => out.push({ kind: 'link', date: l.addedAt, title: l.title, sub: l.site, href: l.url, external: true, key: 'l' + l.id }));
+    (U().columns() || []).forEach((c) => out.push({ kind: 'column', date: (c.firstSeen || c.date || '').slice(0, 10), title: c.title, sub: c.sourceName, href: `#column-${c.id}`, key: 'c' + c.id }));
     return out.filter((x) => x.date).sort((a, b) => b.date.localeCompare(a.date));
   }
 
@@ -49,19 +49,63 @@
     </a>`;
   }
 
+  /* ---------- ホームの「仲間たちのけいじばん」（コルクボードに、大きさ・傾きをばらばらに貼る） ---------- */
+  // 同じものは毎回同じ傾き・大きさになるよう、名前から数を作る
+  const seed = (str) => { let h = 7; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const PINS = ['#E07B53', '#5C9BD5', '#8DBF6A', '#B48ACF', '#E8B64C'];
+  const NOTE_BG = { link: '#FFF4A8', column: '#FCE6EA', bagel: '#DDEFD9' };
+  function fastener(h) {
+    return h % 3 === 0
+      ? `<span class="bd-tape" style="--r:${(h % 15) - 7}deg;left:${25 + (h % 30)}%"></span>`
+      : `<span class="bd-pin" style="--c:${PINS[h % PINS.length]};left:${30 + (h % 40)}%"></span>`;
+  }
+  function boardItem(x, i) {
+    const { esc, charaById } = U();
+    const h = seed(x.key || x.title);
+    const rot = ((h % 13) - 6) * 0.9;               // -5.4〜5.4度
+    const dy = ((h >> 3) % 22) - 8;                // 上下にずらす（少し重なる）
+    const dx = ((h >> 6) % 13) - 6;                // 左右にずらす
+    const ext = x.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const p = x.photo && U().photo(x.photo);
+    if (x.kind === 'zukan' && p) {
+      const big = i === 0;
+      const size = big ? 'bd--big' : ['bd--mid', 'bd--small', 'bd--mid'][h % 3];
+      return `<a class="bd-item bd-polaroid ${size}" href="${esc(x.href)}" style="--rot:${rot}deg;--dy:${dy}px;--dx:${dx}px">${fastener(h)}
+        ${big ? `<span class="bd-who"><img src="${charaById('melonpan').img}" alt="">メロンパンちゃんが<br>見つけてきたよ！</span>` : ''}
+        <img class="bd-photo" src="${p.file}" alt="${esc(p.alt)}の写真" loading="lazy">
+        <span class="bd-cap">${esc(x.title)} ${x.flag || ''}${isNew(x) ? ' <b class="nw-new">NEW</b>' : ''}</span></a>`;
+    }
+    const who = x.kind === 'zukan' ? 'melonpan' : 'komugi';
+    const head = x.kind === 'link' ? 'レシピを見つけました' : x.kind === 'column' ? '読みものが届きました' : '世界のパンを見つけたよ';
+    return `<a class="bd-item bd-note ${x.title.length > 14 ? 'bd--mid' : 'bd--small'}" href="${esc(x.href)}"${ext} style="--rot:${rot}deg;--dy:${dy}px;--dx:${dx}px;--bg:${NOTE_BG[x.kind] || '#FFFDF4'}">${fastener(h)}
+      <span class="bd-who"><img src="${charaById(who).img}" alt="">${esc(charaById(who).name)}</span>
+      <span class="bd-head">${head}${isNew(x) ? ' <b class="nw-new">NEW</b>' : ''}</span>
+      <span class="bd-title">${esc(x.title)}${x.external ? ' ↗' : ''}</span>
+      <span class="bd-sub">${esc(x.sub || '')}</span></a>`;
+  }
   async function mountHome(el) {
     if (!el) return;
-    const { icon } = U();
-    const list = (await collect()).slice(0, 3);
-    if (!list.length || !document.body.contains(el)) return;
+    const { esc, charaById, meru } = U();
+    const all = await collect();
+    if (!document.body.contains(el)) return;
+    // 図鑑は3つ、レシピと読みものは1つずつ（いろいろなものが貼ってあるように）
+    const pickK = (k, n) => all.filter((x) => x.kind === k).slice(0, n);
+    const zk = pickK('zukan', 3); const lk = pickK('link', 1); const cl = pickK('column', 1);
+    const list = [zk[0], lk[0], zk[1], cl[0], zk[2]].filter(Boolean);
+    const bagel = charaById('bagel');
+    const items = list.map(boardItem);
+    // ベーグルくんのメモ（家にある材料で作れるパンをさがす係）を、まん中あたりに
+    items.splice(Math.min(2, items.length), 0, `<a class="bd-item bd-note bd--small" href="#suggest" style="--rot:-4deg;--dy:-4px;--dx:3px;--bg:${NOTE_BG.bagel}">${fastener(5)}
+      <span class="bd-who"><img src="${bagel.img}" alt="">${esc(bagel.name)}</span>
+      <span class="bd-title">冷蔵庫に何がある？</span><span class="bd-sub">家にある材料で作れるパンをさがそう</span></a>`);
     el.innerHTML = `
-      <section class="card nw-home" aria-labelledby="nw-home-title">
-        <h2 id="nw-home-title" class="section-title">${icon('star', 'icon--sm')}新着</h2>
-        <div class="nw-home__body">
-          <p class="nw-lead">仲間たちが、あちこちから見つけてきてくれたよ。</p>
-          <div class="nw-list">${list.map(item).join('')}</div>
-          <a class="btn btn--sub" href="#news">新着をもっと見る</a>
+      <section class="bd-wrap" aria-labelledby="bd-title">
+        <h2 id="bd-title" class="bd-label">仲間たちの けいじばん</h2>
+        <div class="bd-board">
+          ${items.join('')}
+          ${meru('peek', 'bd-meru', 'peek')}
         </div>
+        <a class="bd-more" href="#news">見つけてきたもの、ぜんぶ見る ›</a>
       </section>`;
   }
 

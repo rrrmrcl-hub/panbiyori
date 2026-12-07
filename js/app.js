@@ -189,37 +189,36 @@
     const pickPhoto = pick.photo && photoCredits[pick.photo];
     const komugi = charaById('komugi');
 
+    const pickHref = pick.recipe ? '#recipe-' + pick.recipe : '#recipes';
     app.innerHTML = `
-      <section class="greet" aria-label="こむぎ先生のあいさつ">
-        ${charaTagged(komugi, 'greet__chara')}
-        <div class="bubble saying" id="saying" aria-live="polite">
-          <p class="bubble__date">${todayLabel()}　${g.hello}</p>
-          ${sayingHTML(sayingIndex())}
-          <button type="button" class="saying__next" id="saying-next">ほかのことば ›</button>
-        </div>
+      <section class="hello" aria-label="あいさつ">
+        ${charaImg(komugi, 'hello__chara')}
+        <div><p class="hello__date">${todayLabel()}</p><p class="hello__text">${g.hello}</p></div>
       </section>
 
       <div id="bk-remind"></div>
 
       <div id="news-home"></div>
 
-      <section class="card pick" aria-labelledby="pick-title">
-        <h2 id="pick-title" class="section-title">${icon('star', 'icon--sm')}今日のおすすめ</h2>
-        <div class="pick__visual ${pickPhoto ? 'pick__visual--photo' : ''}">
-          ${pickPhoto
-            ? `<img class="pick__photo" src="${pickPhoto.file}" alt="${esc(pickPhoto.alt)}の写真">
-               <span class="badge badge--top">写真</span>`
-            : `${charaImg(pc, 'pick__chara')}<span class="badge badge--illust">イラスト</span>`}
-          ${meru('peek', 'pick__meru', 'peek')}
-        </div>
+      <a class="rec-cta" href="#recnew">
+        <img class="rec-cta__icon" src="img/icons/camera.png" alt="">
+        <span><strong>パンを焼いたら記録する</strong><small>写真を1枚とるだけでOK</small></span>
+        ${meru('bread', 'rec-cta__meru')}
+      </a>
+
+      <section class="card pick2" aria-labelledby="pick-title">
+        <a class="pick2__link" href="${pickHref}">
+          <span class="pick2__visual">${pickPhoto
+            ? `<img src="${pickPhoto.file}" alt="${esc(pickPhoto.alt)}の写真"><span class="rc-badge">写真</span>`
+            : `${charaImg(pc, 'pick2__chara')}<span class="rc-badge">イラスト</span>`}</span>
+          <span class="pick2__body">
+            <span class="pick2__label" id="pick-title">今日のおすすめ</span>
+            <strong class="pick2__name">${esc(pick.name)}</strong>
+            <span class="pick2__text">${esc(pick.text)}</span>
+            <span class="pick2__meta">${stars(pick.level)}<span>レシピを見る ›</span></span>
+          </span>
+        </a>
         ${pickPhoto ? `<p class="photo-credit">写真：<a href="${esc(pickPhoto.page)}" target="_blank" rel="noopener noreferrer">${esc(pickPhoto.author)}</a>（${esc(pickPhoto.license)}）／${esc(pickPhoto.source)}</p>` : ''}
-        <div class="pick__body">
-          <h3 class="pick__name">${esc(pick.name)}</h3>
-          <p class="pick__level">難易度 ${stars(pick.level)}</p>
-          <p>${esc(pick.text)}</p>
-          <p class="pick__point"><strong>おすすめポイント</strong>${esc(pick.point)}</p>
-          <a class="btn btn--main" href="${pick.recipe ? '#recipe-' + pick.recipe : '#recipes'}">${icon('book', 'icon--sm')}レシピを見る</a>
-        </div>
       </section>
 
       <div class="meru-lane" aria-label="メルちゃん">
@@ -229,20 +228,26 @@
         </button>
       </div>
 
-
       <nav aria-label="メインメニュー">
         <h2 class="section-title section-title--plain">メニュー</h2>
-        <ul class="menu">
-          ${MENUS.map((m) => `
+        <ul class="menu menu--tiles">
+          ${MENUS.concat([{ id: 'columns', title: 'パン読みもの', sub: 'こむぎ先生のお話', icon: 'note', color: '#F3EEE6', route: '#columns' }]).map((m) => `
             <li>
               <a class="menu__card" href="${m.route}" style="--tint:${m.color}">
                 <img class="menu__icon" src="img/icons/${m.icon}.png" alt="" decoding="async">
-                <span class="menu__title">${m.title}</span>
-                <span class="menu__sub">${m.sub}</span>
+                <span><span class="menu__title">${m.title}</span><span class="menu__sub">${m.sub}</span></span>
               </a>
             </li>`).join('')}
         </ul>
       </nav>
+
+      <section class="greet" aria-label="世界のパンのことば">
+        ${charaTagged(komugi, 'greet__chara')}
+        <div class="bubble saying" id="saying" aria-live="polite">
+          ${sayingHTML(sayingIndex())}
+          <button type="button" class="saying__next" id="saying-next">ほかのことば ›</button>
+        </div>
+      </section>
 
       <section class="card cols" aria-labelledby="cols-title">
         <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
@@ -279,7 +284,7 @@
       sayingOffset++;
       const box = document.getElementById('saying');
       box.querySelectorAll('.saying__label, .saying__ja, .saying__orig, .saying__mean').forEach((el) => el.remove());
-      box.querySelector('.bubble__date').insertAdjacentHTML('afterend', sayingHTML(sayingIndex()));
+      box.insertAdjacentHTML('afterbegin', sayingHTML(sayingIndex()));
     });
   }
 
