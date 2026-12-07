@@ -130,5 +130,10 @@ const BREAD_SAYINGS = [
   { country: 'イタリア', orig: 'Buono come il pane', ja: 'パンのようにいい', mean: 'とても心の優しい人のこと。毎日のパンのように、温かくて欠かせない人をほめる言葉です。' },
   { country: 'イギリス', orig: 'Half a loaf is better than no bread', ja: '半分のパンでも、ないよりはまし', mean: '少しでも手に入れば、何もないよりずっといいということ。' },
   { country: 'アメリカ', orig: 'The best thing since sliced bread', ja: 'スライスしたパン以来の大発明', mean: 'すばらしいもの・画期的なもの。切ってあるパンが売り出されたとき、とても便利だと評判になったことから。' },
-  { country: '聖書',     orig: 'Man shall not live by bread alone', ja: '人はパンのみにて生くるにあらず', mean: '人は食べものだけでなく、心の糧も必要だということ（マタイによる福音書 4章4節）。' }
+  { country: '聖書',     orig: 'Man shall not live by bread alone', ja: '人はパンのみにて生くるにあらず', mean: '人は食べものだけでなく、心の糧も必要だということ（マタイによる福音書 4章4節）。' },
+  { country: 'イタリア', orig: 'Le chiacchiere non fanno farina', ja: 'おしゃべりでは粉はできない', mean: '口で言うだけでは何も生まれない、手を動かしてこそということ。イタリアの詩人ジュスティの作品にも出てくる言葉です。' },
+  { country: 'フランス', orig: 'Bon comme le bon pain', ja: 'おいしいパンのようにいい', mean: 'とても優しくて穏やかな人のこと。フランスの辞典（アカデミー・フランセーズ）にも載っている言い方です。' },
+  { country: 'イギリス', orig: 'Be not a baker if your head be of butter', ja: '頭がバターでできているなら、パン屋になるな', mean: '自分に向いた仕事を選ぼうということ（熱いかまどの前ではバターはとけてしまうから）。1651年のハーバートの格言集に、スペインの言葉として載っています。' },
+  { country: '聖書',     orig: 'A little leaven leaveneth the whole lump', lang: 'en', ja: 'わずかなパン種が、生地全体をふくらませる', mean: '小さなものでも、全体に広がる大きな力があるということ（ガラテヤの信徒への手紙 5章9節）。' },
+  { country: '聖書',     orig: 'The kingdom of heaven is like unto leaven…', lang: 'en', ja: '天の国はパン種のようなもの', mean: '女の人が粉にパン種を混ぜると、やがて生地全体がふくらむ。小さな始まりが、大きく育っていくたとえです（マタイによる福音書 13章33節）。' }
 ];

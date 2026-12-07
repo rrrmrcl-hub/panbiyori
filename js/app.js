@@ -84,7 +84,7 @@
     return `
       <p class="saying__label">世界のパンのことば<span class="saying__country">${esc(q.country)}</span></p>
       <p class="saying__ja">「${esc(q.ja)}」</p>
-      <p class="saying__orig" lang="${q.country === 'ロシア' ? 'ru' : q.country === 'フランス' ? 'fr' : q.country === 'スペイン' ? 'es' : q.country === 'イタリア' ? 'it' : 'en'}">${esc(q.orig)}</p>
+      <p class="saying__orig" lang="${q.lang ? q.lang : q.country === 'ロシア' ? 'ru' : q.country === 'フランス' ? 'fr' : q.country === 'スペイン' ? 'es' : q.country === 'イタリア' ? 'it' : 'en'}">${esc(q.orig)}</p>
       <p class="saying__mean">${esc(q.mean)}</p>`;
   }
 
