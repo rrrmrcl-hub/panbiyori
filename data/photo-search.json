@@ -1,20 +1,19 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
   "searches": [
-    { "key": "r-yamagata",  "q": "山型食パン" },
-    { "key": "r-yamagata2", "q": "white bread loaf tin top split" },
-    { "key": "r-petitpain", "q": "petits pains" },
-    { "key": "r-petitpain2","q": "crusty white bread rolls" },
-    { "key": "r-butterroll","q": "バターロール" },
-    { "key": "r-butterroll2","q": "Japanese butter roll bread" },
-    { "key": "r-chigiri",   "q": "ちぎりパン" },
-    { "key": "r-chigiri2",  "q": "milk bread rolls baked pan" },
-    { "key": "r-sesame",    "q": "sesame bread rolls" },
-    { "key": "r-sesame2",   "q": "black sesame bread" },
-    { "key": "w-banhmi",    "q": "bánh mì" },
-    { "key": "w-banhmi2",   "q": "Vietnamese baguette" },
-    { "key": "w-aish",      "q": "Egyptian bread aish" },
-    { "key": "w-aish2",     "q": "eish baladi bread" },
-    { "key": "w-mantou",    "q": "mantou" }
+    { "key": "n-sakura",   "q": "sakura anpan" },
+    { "key": "n-epi",      "q": "pain d'épi" },
+    { "key": "n-cinnamon", "q": "cinnamon rolls" },
+    { "key": "n-corn",     "q": "corn mayonnaise bread Japanese" },
+    { "key": "n-chikuwa",  "q": "chikuwa bread" },
+    { "key": "n-wreath",   "q": "bread wreath" },
+    { "key": "n-imo",      "q": "sweet potato bread" },
+    { "key": "n-roll",     "q": "dinner rolls baked" },
+    { "key": "n-jam",      "q": "jam bun bread" },
+    { "key": "n-face",     "q": "animal shaped bread buns" },
+    { "key": "n-star",     "q": "star shaped bread" },
+    { "key": "n-choco",    "q": "chocolate bread bun" },
+    { "key": "n-cocoa",    "q": "cocoa bread rolls" },
+    { "key": "n-kuromame", "q": "black soybean bread" }
   ]
 }
