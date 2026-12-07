@@ -44,7 +44,18 @@
   let photoCredits = {};
   fetch('data/photo-credits.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
-    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup'].includes(pg)) route(true); })
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news'].includes(pg)) route(true); })
+    .catch(() => {});
+
+  // 図鑑に毎週足すもの（data/zukan-more.json）を ZUKAN に加える
+  fetch('data/zukan-more.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : { items: [] }))
+    .then((d) => {
+      (d.items || []).forEach((it) => { if (!ZUKAN.some((b) => b.id === it.id)) ZUKAN.push(it); });
+      window.ZUKAN_MORE = d;
+      const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0];
+      if (['world', 'bread', 'favorites', 'recipe', 'news'].includes(pg) || !pg || pg === 'home') route(true);
+    })
     .catch(() => {});
 
   // 名札付きのキャラ（イラストの名札があればそれを、なければアプリで名札を描く）
@@ -231,6 +242,8 @@
         </ul>
       </nav>
 
+      <div id="news-home"></div>
+
       <section class="card cols" aria-labelledby="cols-title">
         <h2 id="cols-title" class="section-title">${icon('book', 'icon--sm')}こむぎ先生のパン読みもの</h2>
         <div class="cols__body">
@@ -261,6 +274,7 @@
     `;
     setupMeruLane();
     PanCalendar.mountReminder(document.getElementById('bk-remind'));
+    PanNews.mountHome(document.getElementById('news-home'));
     document.getElementById('saying-next').addEventListener('click', () => {
       sayingOffset++;
       const box = document.getElementById('saying');
@@ -468,15 +482,16 @@
     else if (page === 'suggest') PanSuggest.render();
     else if (page === 'calendar') PanCalendar.render();
     else if (page === 'backup') PanCalendar.renderBackup();
+    else if (page === 'news') PanNews.render();
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup', 'news'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
 
   // 記録の画面（js/records.js）からも使えるように、表示の道具を渡す
-  window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById, charaImg, stars, photo: (k) => photoCredits[k] };
+  window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById, charaImg, stars, photo: (k) => photoCredits[k], columns: () => shownColumns(), fmtDate };
 
   window.addEventListener('hashchange', () => route());
   route();

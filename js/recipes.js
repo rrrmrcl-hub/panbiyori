@@ -15,7 +15,7 @@ const PanRecipes = (function () {
   function cleanup() { urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
 
   // 画面の状態（一覧の絞りこみ、分量の個数）
-  const state = { cat: 'all', tab: 'all', area: 'all', favType: 'all', counts: {}, linkCat: 'all' };
+  const state = { cat: 'all', tab: 'all', area: 'all', kind: 'all', favType: 'all', counts: {}, linkCat: 'all' };
 
   /* ---------- みつけたレシピ（ウェブのレシピへのリンク集。料理名・サイト名・URLだけ） ---------- */
   let links = null;
@@ -519,13 +519,19 @@ const PanRecipes = (function () {
   function renderZukan() {
     const { app, topBar, charaById, charaImg } = U();
     cleanup();
-    const list = ZUKAN.filter((b) => state.area === 'all' || b.area === state.area);
+    const list = ZUKAN.filter((b) => (state.area === 'all' || b.area === state.area) && (state.kind === 'all' || (b.kind || 'bread') === state.kind))
+      .slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+    const isNew = (b) => b.addedAt && (Date.now() - Date.parse(b.addedAt)) < 8 * 86400000;
     app.innerHTML = `
       ${topBar('世界のパン図鑑')}
       <section class="greet greet--page">
         ${charaImg(charaById('melonpan'), 'greet__chara')}
-        <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 気になるパンをのぞいてみてね。</p></div>
+        <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 小麦粉で作る料理やお菓子ものっているよ。毎週水曜に新しい仲間が増えます。</p></div>
       </section>
+      <div class="chips rc-chips" role="group" aria-label="種類で探す">
+        <button type="button" class="chip ${state.kind === 'all' ? 'is-on' : ''}" data-kind="all">すべての種類</button>
+        ${Object.entries(ZUKAN_KINDS).map(([id, name]) => `<button type="button" class="chip ${state.kind === id ? 'is-on' : ''}" data-kind="${id}">${esc(name)}</button>`).join('')}
+      </div>
       <div class="chips rc-chips" role="group" aria-label="地域で探す">
         <button type="button" class="chip ${state.area === 'all' ? 'is-on' : ''}" data-area="all">すべて</button>
         ${ZUKAN_AREAS.map((a) => `<button type="button" class="chip ${state.area === a.id ? 'is-on' : ''}" data-area="${a.id}">${esc(a.name)}</button>`).join('')}
@@ -534,11 +540,13 @@ const PanRecipes = (function () {
         ${list.map((b) => `
           <a class="rc-card card" href="#bread-${b.id}">
             <span class="rc-card__visual">${thumb(b.photo, 'melonpan', b.name)}</span>
-            <span class="rc-card__body"><span class="rc-card__cat"><span class="flag">${b.flag}</span> ${esc(b.country)}</span><strong>${esc(b.name)}</strong></span>
+            <span class="rc-card__body"><span class="rc-card__cat"><span class="flag">${b.flag}</span> ${esc(b.country)}${isNew(b) ? ' <b class="nw-new">NEW</b>' : ''}</span><strong>${esc(b.name)}</strong></span>
           </a>`).join('')}
       </div>
+      ${list.length ? '' : '<p class="rc-note">この組み合わせでは、まだ見つかりません。</p>'}
       <p class="rc-note">写真はウィキメディア・コモンズで、自由に使ってよい条件の実物写真です。撮影者とライセンスは各ページに書いています。</p>`;
     app.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => { state.area = b.dataset.area; renderZukan(); }));
+    app.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { state.kind = b.dataset.kind; renderZukan(); }));
   }
 
   /* ---------- 画面：世界のパン図鑑 詳細 ---------- */
@@ -564,17 +572,18 @@ const PanRecipes = (function () {
         <h2 class="rc-detail__title">${esc(b.name)}</h2>
         <p class="zk-orig">${esc(b.orig)}</p>
         <div class="chips zk-tex">${(b.texture || []).map((t) => `<span class="chip is-on">${esc(t)}</span>`).join('')}</div>
-        ${sec('どんなパン？', b.feature)}
+        <p class="zk-kind">${esc(ZUKAN_KINDS[b.kind || 'bread'])}${b.how && b.how.length ? `・作り方：${b.how.map(esc).join('／')}` : ''}${b.addedAt ? `・${esc(b.addedAt.slice(5, 7).replace(/^0/, ''))}月${esc(b.addedAt.slice(8, 10).replace(/^0/, ''))}日に図鑑に追加` : ''}</p>
+        ${sec((b.kind || 'bread') === 'bread' ? 'どんなパン？' : 'どんなもの？', b.feature)}
         ${sec('味と食感', b.taste)}
         ${sec('おもな材料', b.ingredients)}
         ${sec('歴史と文化', b.history)}
         <section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p><strong>日本では珍しいポイント</strong><br>${esc(b.rare)}</p></div></section>
-        ${b.similar ? `<section class="card rc-sec zk-vs"><h3>似ているパンとのちがい</h3>
+        ${b.similar ? `<section class="card rc-sec zk-vs"><h3>似ている${(b.kind || 'bread') === 'bread' ? 'パン' : 'もの'}とのちがい</h3>
           <p class="zk-vs__pair"><span>${esc(b.name)}</span><b>VS</b><span>${esc(b.similar.name)}</span></p><p>${esc(b.similar.diff)}</p></section>` : ''}
         ${rec ? `<section class="rc-related"><h3 class="section-title section-title--plain">関連するレシピ</h3>
           <a class="rc-card rc-card--wide card" href="#recipe-${rec.id}"><span class="rc-card__visual">${thumb(rec.photo, rec.chara, rec.name)}</span>
             <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(rec.cat).name)}</span><strong>${esc(rec.name)}</strong><span class="rc-card__meta">${U().stars(rec.level)}<span>作り方の参考になるレシピです</span></span></span></a></section>`
-          : `<p class="rc-mini">このパンの作り方は、まだアプリに入っていません。</p>`}
+          : `<p class="rc-mini">${(b.kind || 'bread') === 'bread' ? 'このパン' : 'これ'}の作り方は、まだアプリに入っていません。</p>`}
         ${favButton(isFav('bread', b.id))}
         <a class="btn btn--sub" href="#world">図鑑の一覧へ</a>
       </article>`;

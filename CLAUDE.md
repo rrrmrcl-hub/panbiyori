@@ -78,3 +78,9 @@
 - data/recipe-links.json：料理名・サイト名・URL・分類・追加日だけ（本文・分量・写真は保存しない）。レシピ画面の「みつけたレシピ」タブに表示（すぐ出す・確認なし：依頼者の決定）
 - 週に1回、Claudeの定期タスクが信頼できるサイトから5個くらい足す（重複はURLと料理名で確認）
 - リンクは rel="noopener noreferrer"（掲載元にアプリのURLを送らない）。「わたしのレシピに書く」で名前とURLを入れた入力画面を開く
+
+## 図鑑を広げる・新着一覧（2026-12-08、依頼者の決定）
+- 図鑑はパンに加えて、小麦粉の生地で作る料理（焼く・蒸す・ゆでる・揚げる：餃子・包子など）とお菓子（まんじゅう・ワッフルなど）も入れる。種類は kind（bread＝パン／kona＝粉もの料理／okashi＝お菓子、ZUKAN_KINDS）、作り方は how
+- 毎週の追加分は data/zukan-more.json（addedAt 付き）。app.js が読みこんで ZUKAN に足す。js/zukan-data.js の元の21種はそのまま
+- 毎週水曜に定期タスクが3つ足す（すぐ公開・確認なし）。写真は photo-search.json → photos.yml → 候補を見て選ぶ → photos.json（キーは z-<id>）→ 写真の取り込み。由来は「〜といわれています」で書き、品質ルールに従う。重複は id と名前で確認
+- 新着一覧：js/news.js（#news、ホームの #news-home に最新3件）。図鑑（zukan-more.json の addedAt）・みつけたレシピ（addedAt）・読みもの（firstSeen）をまとめて新しい順。8日以内は NEW

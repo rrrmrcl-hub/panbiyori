@@ -13,6 +13,9 @@ const ZUKAN_AREAS = [
   { id: 'america', name: 'アメリカ大陸' }
 ];
 
+// 図鑑の種類（kind がないものはパン）。毎週の追加分は data/zukan-more.json
+const ZUKAN_KINDS = { bread: 'パン', kona: '粉もの料理', okashi: 'お菓子' };
+
 const ZUKAN = [
   {
     id: 'simit', name: 'シミット', orig: 'Simit', country: 'トルコ', flag: '🇹🇷', area: 'mideast', photo: 'w-simit',
