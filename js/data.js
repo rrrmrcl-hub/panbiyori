@@ -47,22 +47,22 @@ const MENUS = [
    photo：data/photo-credits.json の写真（ウィキメディア・コモンズ、撮影者とライセンスを表示）。
    写真が読み込めないときは、キャラクターのイラストを「イラスト」と表示して使う。 */
 const DAILY_PICKS = [
-  { name: 'ふんわり食パン',     chara: 'shokupan', photo: 'bread-shokupan',  level: 2,
+  { recipe: 'kakushoku', name: 'ふんわり食パン',     chara: 'shokupan', photo: 'bread-shokupan',  level: 2,
     text: '毎日の朝ごはんにぴったり。こねて、発酵させて、焼く――パン作りの基本がつまっています。',
     point: '型に入れて焼くので、形がととのいやすく初めてでも安心です。' },
-  { name: 'クロワッサン',       chara: 'croissant', photo: 'bread-croissant', level: 3,
+  { recipe: 'croissant', name: 'クロワッサン',       chara: 'croissant', photo: 'bread-croissant', level: 3,
     text: 'バターを生地で包み、何度も折りたたんで作るサクサクのパン。',
     point: '時間はかかりますが、層がきれいに出たときのうれしさは格別です。' },
-  { name: 'メロンパン',         chara: 'melonpan', photo: 'bread-melonpan',  level: 2,
+  { recipe: 'melonpan', name: 'メロンパン',         chara: 'melonpan', photo: 'bread-melonpan',  level: 2,
     text: 'パン生地の上にクッキー生地をのせて焼く、日本で生まれた人気のパン。',
     point: 'クッキー生地に格子の模様をつけると、ぐっとそれらしくなります。' },
-  { name: 'もちもちベーグル',   chara: 'bagel', photo: 'bread-bagel', level: 2,
+  { recipe: 'sesamebagel', name: 'もちもちベーグル',   chara: 'bagel', photo: 'bread-bagel', level: 2,
     text: '焼く前にお湯でゆでるのが特徴。むっちりした食感が楽しめます。',
     point: 'バターや卵を使わないので、材料がシンプルです。' },
-  { name: 'バゲット',           chara: 'france', photo: 'bread-baguette', level: 3,
+  { recipe: 'baguette', name: 'バゲット',           chara: 'france', photo: 'bread-baguette', level: 3,
     text: '粉・水・塩・イーストだけで作る、フランスの細長いパン。',
     point: '表面のクープ（切れ目）がきれいに開くと、とても香ばしく焼けます。' },
-  { name: 'カンパーニュ',       chara: 'campagne', photo: 'history',  level: 3,
+  { recipe: 'campagne', name: 'カンパーニュ',       chara: 'campagne', photo: 'history',  level: 3,
     text: '「田舎風のパン」という意味の、素朴で大きな丸いパン。',
     point: '日持ちがよく、薄く切ってサンドイッチにもおすすめです。' }
 ];

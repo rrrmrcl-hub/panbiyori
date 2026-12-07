@@ -10,7 +10,7 @@
 const PanDB = (function () {
   'use strict';
   const DB_NAME = 'panbiyori';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;   // 2：自分のレシピ（myrecipes）を追加
   let dbPromise = null;
 
   function open() {
@@ -25,8 +25,9 @@ const PanDB = (function () {
           s.createIndex('date', 'date');
         }
         if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('myrecipes')) db.createObjectStore('myrecipes', { keyPath: 'id' });
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => { const db = req.result; db.onversionchange = () => db.close(); resolve(db); };
       req.onerror = () => reject(req.error || new Error('保存場所を開けませんでした'));
     });
     return dbPromise;
@@ -106,6 +107,28 @@ const PanDB = (function () {
       await tx(['records', 'photos'], 'readwrite', (t) => {
         t.objectStore('records').delete(id);
         (rec && rec.photos || []).concat(rec && rec.collages || []).forEach((p) => t.objectStore('photos').delete(p));
+      });
+    },
+
+    // 自分のレシピ（写真はphotosに保存し、idだけを持つ）
+    async saveMyRecipe(r) {
+      const now = new Date().toISOString();
+      const data = { ...r, id: r.id || newId('m'), createdAt: r.createdAt || now, updatedAt: now };
+      await tx(['myrecipes'], 'readwrite', (t) => t.objectStore('myrecipes').put(data));
+      return data;
+    },
+    async getMyRecipe(id) {
+      return tx(['myrecipes'], 'readonly', (t) => req2p(t.objectStore('myrecipes').get(id)));
+    },
+    async listMyRecipes() {
+      const list = await tx(['myrecipes'], 'readonly', (t) => req2p(t.objectStore('myrecipes').getAll()));
+      return (list || []).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    },
+    async deleteMyRecipe(id) {
+      const r = await this.getMyRecipe(id);
+      await tx(['myrecipes', 'photos'], 'readwrite', (t) => {
+        t.objectStore('myrecipes').delete(id);
+        if (r && r.photo) t.objectStore('photos').delete(r.photo);
       });
     },
 

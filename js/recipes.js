@@ -1,0 +1,568 @@
+/* =========================================================
+   パン日和：レシピ・世界のパン図鑑・お気に入り（第4段階）
+   ・レシピ一覧（分類で探す）／レシピ詳細（分量を個数に合わせて変える）
+   ・わたしのレシピ（自分で書き足すレシピ。IndexedDB の myrecipes に保存）
+   ・世界のパン図鑑（地域で探す）／図鑑の詳細
+   ・お気に入り（レシピ・世界のパン・読みもの）
+   データは js/recipes-data.js と js/zukan-data.js
+   ========================================================= */
+const PanRecipes = (function () {
+  'use strict';
+  const U = () => window.PanUI;
+  const esc = (s) => U().esc(s == null ? '' : s);
+  let urls = [];
+  const blobUrl = (b) => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+  function cleanup() { urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
+
+  // 画面の状態（一覧の絞りこみ、分量の個数）
+  const state = { cat: 'all', tab: 'all', area: 'all', favType: 'all', counts: {} };
+
+  const catById = (id) => RECIPE_CATEGORIES.find((c) => c.id === id) || { name: 'そのほか', icon: 'recipe' };
+  const recipeById = (id) => RECIPES.find((r) => r.id === id);
+  const breadById = (id) => ZUKAN.find((b) => b.id === id);
+
+  /* ---------- お気に入り（端末の簡易保存場所。読みものと同じ場所） ---------- */
+  const FAV_KEY = 'panbiyori.favorites';
+  function loadFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
+  function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  const isFav = (type, id) => loadFavs().some((f) => f.type === type && f.id === id);
+  function toggleFav(type, id, info) {
+    let list = loadFavs();
+    const on = isFav(type, id);
+    if (on) list = list.filter((f) => !(f.type === type && f.id === id));
+    else list.unshift({ type, id, title: info.title, savedAt: new Date().toISOString() });
+    if (!saveFavs(list)) { U().alertBox('この端末では、お気に入りを保存できませんでした。'); return on; }
+    U().alertBox(on ? 'お気に入りから外しました。' : 'お気に入りに登録しました！', on ? '' : 'happy');
+    return !on;
+  }
+  function favButton(on) {
+    return `<button type="button" class="btn btn--sub btn--fav ${on ? 'is-on' : ''}" id="fav-btn" aria-pressed="${on}">
+      ${U().icon('heart', 'icon--sm')}<span>${on ? 'お気に入りに登録済み' : 'お気に入りに登録'}</span></button>`;
+  }
+  function bindFav(type, id, info) {
+    const b = document.getElementById('fav-btn');
+    if (!b) return;
+    b.addEventListener('click', () => {
+      const on = toggleFav(type, id, info);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on);
+      b.querySelector('span').textContent = on ? 'お気に入りに登録済み' : 'お気に入りに登録';
+    });
+  }
+
+  /* ---------- 写真（ウィキメディア・コモンズ）とイラストの表示 ---------- */
+  function credit(p) {
+    return `写真：<a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">${esc(p.author || '撮影者不明')}</a>（${esc(p.license)}）／${esc(p.source || 'Wikimedia Commons')}`;
+  }
+  // 一覧のカード用
+  function thumb(photoKey, chara, alt) {
+    const p = photoKey && U().photo(photoKey);
+    if (p) return `<img class="rc-card__img" src="${p.file}" alt="${esc(alt)}の写真" loading="lazy" decoding="async"><span class="rc-badge">写真</span>`;
+    const c = U().charaById(chara || 'komugi');
+    return `<span class="rc-card__ill"><img src="${c.img}" alt="" loading="lazy"></span><span class="rc-badge">イラスト</span>`;
+  }
+
+  /* ---------- 材料のアイコン（絵文字のイラスト） ---------- */
+  const ING_ICONS = [
+    [/バター（|^バター|溶かしバター/, '🧈'], [/粉砂糖/, '🍯'], [/粉|ライ麦|全粒/, 'flour'], [/イースト/, '🫧'], [/塩/, '🧂'], [/砂糖|グラニュー|はちみつ/, '🍯'], [/牛乳|バターミルク/, '🥛'],
+    [/バター/, '🧈'], [/卵/, '🥚'], [/水/, '💧'], [/オイル|油/, '🫒'], [/チョコ/, '🍫'], [/レーズン|フルーツ/, '🍇'],
+    [/シナモン/, 'cinnamon'], [/ごま/, '🌰'], [/チーズ/, '🧀'], [/ウインナー|ハム|ソーセージ/, '🌭'], [/ピーマン/, '🫑'],
+    [/コーン/, '🌽'], [/ケチャップ|トマト/, '🍅'], [/あん/, '🫘'], [/かぼちゃ/, '🎃'], [/くるみ|アーモンド|ナッツ/, '🥜'],
+    [/ローズマリー|ハーブ/, '🌿'], [/たこ糸/, '🧵']
+  ];
+  function ingIcon(name) {
+    const hit = ING_ICONS.find(([re]) => re.test(name));
+    const v = hit ? hit[1] : '🥄';
+    return /^[a-z]+$/.test(v) ? `<img class="ing__icon ing__icon--img" src="img/icons/${v}.png" alt="">` : `<span class="ing__icon" aria-hidden="true">${v}</span>`;
+  }
+
+  // 分量の表示（個数に合わせて計算）
+  function fmtAmount(v, unit) {
+    if (v == null || v === '') return '適量';
+    if (typeof v === 'string') return esc(v);
+    unit = unit || 'g';
+    if (unit === 'g' || unit === 'ml') {
+      const r = v < 10 ? Math.round(v * 2) / 2 : Math.round(v);
+      return `${r}${unit}`;
+    }
+    // 個・本・枚など：0.5きざみ（1/2）で表示
+    const h = Math.round(v * 2) / 2;
+    const whole = Math.floor(h), half = h - whole > 0;
+    if (whole === 0) return `1/2${unit}`;
+    return `${whole}${half ? 'と1/2' : ''}${unit}`;
+  }
+
+  /* ---------- 工程のイラスト（シンプルな線の絵） ---------- */
+  const D = '#F6DDB0', DS = '#C9955A', B = '#8B5A2B', G = '#DCE8D2', W = '#FFF8EC', P = '#F5C6C0', H = '#FCE1C2';
+  const svg = (inner) => `<svg viewBox="0 0 160 100" class="ill" aria-hidden="true" fill="none" stroke="${B}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const bowl = (x, y, w) => `<path d="M${x} ${y}h${w}a${w / 2} ${w / 2.6} 0 0 1 -${w} 0z" fill="${G}"/>`;
+  const dough = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${D}" stroke="${DS}"/>`;
+  const hand = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-9" width="26" height="18" rx="9" fill="${H}" stroke="${DS}"/><path d="M-6 -9v-5M0 -9v-6M6 -9v-5" stroke="${DS}"/></g>`;
+  const arrow = (x1, y, x2) => `<path d="M${x1} ${y}H${x2}M${x2 - 6} ${y - 5}l6 5-6 5" stroke="${DS}"/>`;
+  const label = (x, y, t) => `<text x="${x}" y="${y}" fill="${B}" stroke="none" font-size="11" font-weight="700" text-anchor="middle">${t}</text>`;
+  const ILLUST = {
+    mix: svg(`${bowl(30, 52, 100)}<path d="M62 52c6-10 30-10 36 0" fill="${W}" stroke="${DS}"/><path d="M112 14l-22 40" stroke-width="4"/><circle cx="58" cy="30" r="2" fill="${DS}"/><circle cx="72" cy="24" r="2" fill="${DS}"/><circle cx="96" cy="30" r="2" fill="${DS}"/>`),
+    knead: svg(`<rect x="14" y="66" width="132" height="14" rx="5" fill="#EBC99A"/>${dough(80, 58, 38, 12)}${hand(66, 44, -12)}${hand(94, 44, 12)}<path d="M40 30c-6 4-6 10 0 14M120 30c6 4 6 10 0 14" stroke="${DS}"/>`),
+    ferment: svg(`${bowl(8, 56, 60)}${dough(38, 54, 16, 7)}${label(38, 92, '発酵前')}${arrow(72, 56, 88)}${bowl(92, 56, 60)}${dough(122, 48, 26, 15)}${label(122, 92, '発酵後（約2倍）')}`),
+    divide: svg(`<rect x="12" y="62" width="58" height="18" rx="5" fill="${W}"/><rect x="20" y="54" width="42" height="8" rx="3" fill="${G}"/>${dough(41, 46, 16, 9)}<text x="41" y="76" fill="${B}" stroke="none" font-size="10" text-anchor="middle">g</text>${dough(98, 62, 12, 10)}${dough(124, 62, 12, 10)}${dough(111, 40, 12, 10)}`),
+    round: svg(`${dough(80, 62, 20, 15)}${hand(80, 34)}<path d="M50 58c-8-14 2-28 14-30M110 58c8-14-2-28-14-30" stroke="${DS}"/><path d="M60 24l4 4-5 3M100 24l-4 4 5 3" stroke="${DS}"/>`),
+    roll: svg(`${dough(52, 66, 40, 10)}<rect x="18" y="40" width="70" height="10" rx="5" fill="#EBC99A"/><path d="M12 45h6M88 45h6"/><circle cx="124" cy="60" r="18" fill="${D}" stroke="${DS}"/><path d="M124 60m-4 0a4 4 0 1 0 8 0a9 9 0 1 0 -17 0a13 13 0 1 0 26 0" stroke="${DS}"/>`),
+    pan: svg(`<path d="M34 46h92l-8 40H42z" fill="#D9D3CB"/><path d="M42 46c0-18 24-18 25 0M67 46c0-18 25-18 26 0M93 46c0-18 24-18 25 0" fill="${D}" stroke="${DS}"/>`),
+    proof: svg(`${dough(50, 66, 18, 11)}${arrow(76, 62, 94)}<ellipse cx="124" cy="60" rx="26" ry="17" fill="${D}" stroke="${DS}"/><ellipse cx="124" cy="62" rx="18" ry="11" stroke="${DS}" stroke-dasharray="3 4"/>${label(124, 94, 'ひとまわり大きく')}`),
+    bake: svg(`<rect x="20" y="14" width="120" height="74" rx="10" fill="${W}"/><rect x="32" y="30" width="96" height="46" rx="6" fill="#FBE3C0"/><path d="M46 64c0-14 14-18 34-18s34 4 34 18z" fill="#D9984B" stroke="${B}"/><path d="M50 40c2-4-2-6 0-10M80 38c2-4-2-6 0-10M110 40c2-4-2-6 0-10" stroke="#E07B53"/><circle cx="126" cy="22" r="3" fill="${B}"/>`),
+    cool: svg(`<path d="M20 74h120M30 74v10M130 74v10" /><path d="M24 74h112" stroke-dasharray="2 6"/><path d="M44 72c0-18 16-24 36-24s36 6 36 24z" fill="#D9984B"/><path d="M62 30c-4-6 4-8 0-14M80 28c-4-6 4-8 0-14M98 30c-4-6 4-8 0-14" stroke="#B9C9DD"/>`),
+    wrap: svg(`<ellipse cx="58" cy="64" rx="34" ry="14" fill="${D}" stroke="${DS}"/><circle cx="58" cy="56" r="12" fill="#7A4B3A" stroke="#5A3528"/>${arrow(98, 58, 114)}<path d="M120 70c0-20 34-20 34 0z" fill="${D}" stroke="${DS}"/><path d="M128 52c6 4 12 4 18 0" stroke="${DS}"/>`),
+    flat: svg(`<ellipse cx="80" cy="68" rx="52" ry="14" fill="${D}" stroke="${DS}"/><rect x="40" y="38" width="80" height="11" rx="5.5" fill="#EBC99A"/><path d="M32 43.5h8M120 43.5h8"/><path d="M60 26l-8-6M100 26l8-6" stroke="${DS}"/>`),
+    topping: svg(`<ellipse cx="80" cy="62" rx="50" ry="20" fill="${D}" stroke="${DS}"/><ellipse cx="80" cy="60" rx="38" ry="13" fill="#E86F52" stroke="none"/><circle cx="66" cy="58" r="4" fill="#8DBF6A" stroke="none"/><circle cx="90" cy="62" r="4" fill="#F4D35E" stroke="none"/><circle cx="80" cy="54" r="4" fill="#F3B6B0" stroke="none"/><path d="M58 64l8-3M84 52l10 4M70 66l9 1" stroke="#FFF3C9" stroke-width="3"/>`),
+    basket: svg(`<path d="M30 46h100c0 26-22 40-50 40S30 72 30 46z" fill="#E9C98B"/><path d="M40 56c26 8 54 8 80 0M48 68c20 6 44 6 64 0" stroke="${DS}"/>${dough(80, 42, 40, 10)}`),
+    score: svg(`<path d="M24 76c0-26 26-36 56-36s56 10 56 36z" fill="#E7B877" stroke="${DS}"/><path d="M52 58l14-12M76 58l14-12M100 58l14-12" stroke="${B}" stroke-width="3"/><path d="M124 18l-24 22" stroke-width="3"/><rect x="122" y="10" width="20" height="8" rx="3" transform="rotate(-42 132 14)" fill="#EBC99A"/>`),
+    ring: svg(`<circle cx="80" cy="54" r="26" stroke="${DS}" stroke-width="14"/><circle cx="80" cy="54" r="26" stroke="${D}" stroke-width="10"/><path d="M98 34l10-8" stroke="${DS}"/>`),
+    boil: svg(`<path d="M26 40h108v40a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#D9D3CB"/><path d="M32 52c8-4 14 4 22 0s14 4 22 0 14 4 22 0 14 4 22 0" stroke="#7FA7C9"/><ellipse cx="80" cy="50" rx="22" ry="7" fill="${D}" stroke="${DS}"/><ellipse cx="80" cy="50" rx="7" ry="2.5" fill="#D9D3CB" stroke="${DS}"/><path d="M60 28c-3-5 3-7 0-12M80 26c-3-5 3-7 0-12M100 28c-3-5 3-7 0-12" stroke="#B9C9DD"/>`),
+    chill: svg(`<rect x="46" y="8" width="68" height="86" rx="8" fill="${W}"/><path d="M46 38h68M54 22v8M54 48v10"/><path d="M80 60v22M70 66l20 10M70 76l20-10" stroke="#7FA7C9"/>`),
+    fold: svg(`<rect x="16" y="46" width="44" height="34" rx="3" fill="${D}" stroke="${DS}"/><rect x="26" y="54" width="24" height="18" fill="#FBE7A1" stroke="#E3C25A"/>${arrow(66, 62, 82)}<rect x="94" y="64" width="50" height="10" rx="2" fill="${D}" stroke="${DS}"/><rect x="94" y="54" width="50" height="10" rx="2" fill="${D}" stroke="${DS}"/><rect x="94" y="44" width="50" height="10" rx="2" fill="${D}" stroke="${DS}"/>${label(119, 92, '三つ折り')}`),
+    dimple: svg(`<rect x="22" y="44" width="116" height="36" rx="10" fill="#EBC28A" stroke="${DS}"/><circle cx="46" cy="56" r="4" fill="${DS}" stroke="none"/><circle cx="72" cy="66" r="4" fill="${DS}" stroke="none"/><circle cx="98" cy="54" r="4" fill="${DS}" stroke="none"/><circle cx="120" cy="66" r="4" fill="${DS}" stroke="none"/><path d="M58 52l6-6M110 60l6-6" stroke="#7DAA5E" stroke-width="3"/>${hand(84, 28, 180)}`),
+    stollen: svg(`<path d="M20 74c0-22 30-30 60-30s60 8 60 30z" fill="${D}" stroke="${DS}"/><path d="M40 74c0-14 24-20 50-20s48 6 48 20" stroke="${DS}"/><circle cx="54" cy="64" r="3" fill="#7A4B6A" stroke="none"/><circle cx="96" cy="60" r="3" fill="#7A4B6A" stroke="none"/><circle cx="120" cy="66" r="3" fill="#C24E3A" stroke="none"/>`),
+    sugar: svg(`<path d="M24 80c0-22 26-30 56-30s56 8 56 30z" fill="#FFFDF8" stroke="${DS}"/><path d="M66 16h40l-6 12H72z" fill="${W}"/><path d="M86 28v-4"/><circle cx="74" cy="38" r="1.6" fill="${DS}" stroke="none"/><circle cx="86" cy="42" r="1.6" fill="${DS}" stroke="none"/><circle cx="96" cy="36" r="1.6" fill="${DS}" stroke="none"/>`),
+    tie: svg(`<circle cx="80" cy="56" r="30" fill="#F2B84B" stroke="${DS}"/><path d="M80 26v60M50 56h60M59 35l42 42M101 35L59 77" stroke="#FFF8EC" stroke-width="2"/><circle cx="80" cy="56" r="4" fill="#7DAA5E" stroke="none"/>`)
+  };
+
+  /* ---------- 画面：レシピ一覧 ---------- */
+  async function renderList() {
+    const { app, topBar, charaById, charaImg } = U();
+    cleanup();
+    topBar('パンのレシピ');
+    const mine = state.tab === 'mine';
+    let body;
+    if (mine) {
+      let list = [];
+      try { list = await PanDB.listMyRecipes(); } catch (e) { /* 保存場所が使えないときは空 */ }
+      const cards = await Promise.all(list.map(async (r) => {
+        let img = '';
+        if (r.photo) { const p = await PanDB.getPhoto(r.photo); if (p) img = `<img class="rc-card__img" src="${blobUrl(p.thumb)}" alt="">`; }
+        if (!img) img = `<span class="rc-card__ill"><img src="img/icons/recipe.png" alt=""></span>`;
+        return `<a class="rc-card card" href="#myrecipe-${r.id}"><span class="rc-card__visual">${img}</span>
+          <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(r.cat).name)}</span><strong>${esc(r.name)}</strong>
+          ${r.level ? U().stars(r.level) : ''}</span></a>`;
+      }));
+      body = `
+        <a class="btn btn--main" href="#myrecipenew">＋ わたしのレシピを書く</a>
+        ${cards.length ? `<div class="rc-grid">${cards.join('')}</div>` : `
+          <div class="rc-empty card">${U().meru('bread', 'rc-empty__meru', 'hop')}
+            <p>おうちのレシピや、本で見つけて自分なりに書きかえたレシピを、ここに残せます。</p></div>`}`;
+    } else {
+      const list = RECIPES.filter((r) => state.cat === 'all' || r.cat === state.cat);
+      body = `
+        <div class="chips rc-chips" role="group" aria-label="分類で探す">
+          <button type="button" class="chip ${state.cat === 'all' ? 'is-on' : ''}" data-cat="all">すべて</button>
+          ${RECIPE_CATEGORIES.map((c) => `<button type="button" class="chip ${state.cat === c.id ? 'is-on' : ''}" data-cat="${c.id}">${esc(c.name)}</button>`).join('')}
+        </div>
+        <div class="rc-grid">
+          ${list.map((r) => `
+            <a class="rc-card card" href="#recipe-${r.id}">
+              <span class="rc-card__visual">${thumb(r.photo, r.chara, r.name)}</span>
+              <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(r.cat).name)}</span>
+                <strong>${esc(r.name)}</strong>
+                <span class="rc-card__meta">${U().stars(r.level)}<span>${esc(r.time.replace(/（.*）/, ''))}</span></span></span>
+            </a>`).join('')}
+        </div>
+        <p class="rc-note">写真はパンのイメージです（このアプリのレシピで焼いたものではありません）。写真がないものはイラストで表示しています。</p>`;
+    }
+    app.innerHTML = `
+      ${topBar('パンのレシピ')}
+      <section class="greet greet--page">
+        ${charaImg(charaById('shokupan'), 'greet__chara')}
+        <div class="bubble"><p>${mine ? 'あなたのレシピ帳です。書いたレシピも、分量を個数に合わせて計算できますよ。' : '作ってみたいパンをえらんでね。分量は、作りたい個数に合わせて変えられます。'}</p></div>
+      </section>
+      <div class="seg seg--2" role="tablist">
+        <button type="button" class="seg__btn ${mine ? '' : 'is-on'}" data-tab="all" role="tab" aria-selected="${!mine}">こむぎ先生のレシピ</button>
+        <button type="button" class="seg__btn ${mine ? 'is-on' : ''}" data-tab="mine" role="tab" aria-selected="${mine}">わたしのレシピ</button>
+      </div>
+      ${body}`;
+    app.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderList(); }));
+    app.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; renderList(); }));
+  }
+
+  /* ---------- 画面：レシピ詳細（こむぎ先生のレシピ・わたしのレシピ共通） ---------- */
+  async function renderDetail(id, mine) {
+    const { app, topBar, charaById, charaImg, icon } = U();
+    cleanup();
+    topBar(mine ? 'わたしのレシピ' : 'パンのレシピ');
+    let r = mine ? null : recipeById(id);
+    if (mine) { try { r = await PanDB.getMyRecipe(id); } catch (e) { r = null; } }
+    if (!r) {
+      app.innerHTML = `${topBar('パンのレシピ')}<section class="coming card"><p class="bubble">このレシピは見つかりませんでした。</p>
+        <a class="btn btn--main" href="#recipes">レシピの一覧へ</a></section>`;
+      return;
+    }
+    const key = (mine ? 'm:' : '') + r.id;
+    const y = r.yield || { n: 1, unit: '個', step: 1 };
+    const n = state.counts[key] || y.n;
+    const ratio = n / y.n;
+
+    // いちばん上の写真
+    let hero;
+    if (mine) {
+      const p = r.photo && await PanDB.getPhoto(r.photo);
+      hero = p ? `<figure class="rc-hero card"><img class="rc-hero__img" src="${blobUrl(p.blob)}" alt="${esc(r.name)}の写真"><span class="badge badge--top">あなたの写真</span></figure>` : '';
+    } else {
+      const p = r.photo && U().photo(r.photo);
+      hero = p
+        ? `<figure class="rc-hero card"><img class="rc-hero__img" src="${p.file}" alt="${esc(p.alt)}の写真"><span class="badge badge--top">写真</span>
+             <figcaption>イメージ写真です（このレシピで焼いたものではありません）。${credit(p)}</figcaption></figure>`
+        : `<figure class="rc-hero rc-hero--ill card">${charaImg(charaById(r.chara || 'komugi'), 'rc-hero__chara')}<span class="badge badge--top badge--illust">イラスト</span>
+             <figcaption>このパンの写真は、いま準備中です。</figcaption></figure>`;
+    }
+
+    const ingRows = (r.ingredients || []).map((it) => {
+      if (!Array.isArray(it)) return `<li class="ing__group">${esc(it.group)}</li>`;
+      const [name, amt, unit] = it;
+      const v = typeof amt === 'number' && r.scale !== false ? amt * ratio : amt;
+      return `<li class="ing">${ingIcon(name)}<span class="ing__name">${esc(name)}</span><span class="ing__amt">${fmtAmount(v, unit)}</span></li>`;
+    }).join('');
+
+    const steps = (r.steps || []).map((s, i) => `
+      <li class="step">
+        <span class="step__no">${i + 1}</span>
+        ${s.ill && ILLUST[s.ill] ? `<span class="step__ill">${ILLUST[s.ill]}</span>` : ''}
+        <p class="step__text">${esc(s.text)}</p>
+      </li>`).join('');
+
+    const listSec = (title, items, cls) => items && items.filter(Boolean).length
+      ? `<section class="card rc-sec ${cls}"><h3>${title}</h3><ul>${items.filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : '';
+
+    const related = mine ? [] : ZUKAN.filter((b) => b.recipe === r.id);
+    const info = [
+      ['難易度', r.level ? U().stars(r.level) : ''], ['所要時間', esc(r.time)], ['発酵時間', esc(r.ferment)],
+      ['焼成温度', esc(r.bakeTemp)], ['焼成時間', esc(r.bakeTime)]
+    ].filter(([, v]) => v);
+    const step = y.step || 1;
+    const maxN = Math.max(y.n * 3, y.n + 3);
+
+    app.innerHTML = `
+      ${topBar(mine ? 'わたしのレシピ' : 'パンのレシピ')}
+      <article class="rc-detail">
+        ${hero}
+        <p class="rc-detail__cat">${esc(catById(r.cat).name)}${r.season ? `・${esc(r.season)}` : ''}</p>
+        <h2 class="rc-detail__title">${esc(r.name)}</h2>
+        ${r.lead ? `<p class="rc-detail__lead">${esc(r.lead)}</p>` : ''}
+        ${info.length ? `<dl class="rc-info card">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          ${r.ferment || r.bakeTemp || r.bakeTime ? '<p class="rc-mini">発酵…生地をふくらませること／焼成…オーブンで焼くこと</p>' : ''}` : ''}
+
+        ${r.komugi ? `<section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p>${esc(r.komugi)}</p></div></section>` : ''}
+
+        <section class="card rc-sec rc-ing">
+          <h3>${icon('star', 'icon--sm')}材料</h3>
+          <div class="scaler" role="group" aria-label="作る数">
+            <button type="button" class="scaler__btn" data-n="${n - step}" ${n - step < step ? 'disabled' : ''} aria-label="へらす">−</button>
+            <span class="scaler__val"><strong>${n}</strong>${esc(y.unit)}分</span>
+            <button type="button" class="scaler__btn" data-n="${n + step}" ${n + step > maxN ? 'disabled' : ''} aria-label="ふやす">＋</button>
+          </div>
+          ${n !== y.n ? `<p class="scaler__note">もとのレシピ（${y.n}${esc(y.unit)}分）の${Math.round(ratio * 100) / 100}倍で計算しています。 <button type="button" class="linkbtn" data-n="${y.n}">もとに戻す</button></p>` : ''}
+          ${y.note ? `<p class="scaler__note">${esc(y.note)}${n !== y.n && /型/.test(y.note) ? '。型の数や大きさも合わせてくださいね' : ''}</p>` : ''}
+          <ul class="ing-list">${ingRows || '<li class="ing">材料はまだ書かれていません。</li>'}</ul>
+          ${n !== y.n ? '<p class="scaler__note">発酵や焼く時間は、大きさが変わると少し変わります。様子を見ながら加減してね。</p>' : ''}
+        </section>
+
+        ${steps ? `<section class="card rc-sec"><h3>${icon('book', 'icon--sm')}作り方</h3>
+          ${mine ? '' : '<p class="rc-mini">工程の絵はイラストです。</p>'}<ol class="steps">${steps}</ol></section>` : ''}
+
+        ${listSec('こむぎ先生のポイント', r.points, 'rc-sec--point')}
+        ${listSec('失敗しやすいところ', r.fails, 'rc-sec--fail')}
+        ${listSec('アレンジ', r.arrange, 'rc-sec--arrange')}
+        ${r.memo ? `<section class="card rc-sec"><h3>メモ</h3><p class="rc-memo">${esc(r.memo)}</p></section>` : ''}
+
+        ${related.length ? `<section class="rc-related"><h3 class="section-title section-title--plain">このパンの仲間（世界のパン図鑑）</h3>
+          <div class="rc-grid">${related.map((b) => `<a class="rc-card card" href="#bread-${b.id}"><span class="rc-card__visual">${thumb(b.photo, 'melonpan', b.name)}</span>
+            <span class="rc-card__body"><span class="rc-card__cat">${b.flag} ${esc(b.country)}</span><strong>${esc(b.name)}</strong></span></a>`).join('')}</div></section>` : ''}
+
+        <button type="button" class="btn btn--main" id="rc-record">${icon('camera', 'icon--sm')}このパンを作ったら記録する</button>
+        ${mine ? '' : favButton(isFav('recipe', r.id))}
+        ${mine ? `<a class="btn btn--sub" href="#myrecipeedit-${r.id}">レシピを直す</a>
+          <button type="button" class="btn btn--danger-sub" id="rc-delete">このレシピを消す</button>` : ''}
+        <a class="btn btn--sub" href="#recipes">レシピの一覧へ</a>
+      </article>`;
+
+    app.querySelectorAll('[data-n]').forEach((b) => b.addEventListener('click', () => {
+      state.counts[key] = Number(b.dataset.n);
+      const y0 = window.scrollY;
+      renderDetail(id, mine).then(() => window.scrollTo(0, y0));
+    }));
+    if (!mine) bindFav('recipe', r.id, { title: r.name });
+    document.getElementById('rc-record').addEventListener('click', () => {
+      const ingText = (r.ingredients || []).filter(Array.isArray).map(([nm, a, u]) =>
+        `${nm} ${fmtAmount(typeof a === 'number' ? a * ratio : a, u)}`).join('、');
+      const num = (s) => { const m = String(s || '').match(/\d+/); return m ? m[0] : ''; };
+      const tagMap = { 'ハード系パン': 'ハード系' };
+      const cn = catById(r.cat).name;
+      PanRecords.startFromRecipe({
+        name: r.name, recipe: mine ? `わたしのレシピ：${r.name}` : `パン日和のレシピ：${r.name}（${n}${y.unit}分）`,
+        ingredients: ingText, ferment: r.ferment || '', temp: num(r.bakeTemp), bakeTime: num(r.bakeTime),
+        tags: [tagMap[cn] || cn].filter((t) => t !== '発酵パン' && t !== 'そのほか')
+      });
+    });
+    if (mine) document.getElementById('rc-delete').addEventListener('click', async () => {
+      if (!(await PanRecords.confirmBox(`「${r.name}」のレシピを消しますか？ 元に戻せません。`, '消す', true))) return;
+      await PanDB.deleteMyRecipe(r.id);
+      U().alertBox('レシピを消しました。');
+      location.hash = '#recipes';
+    });
+  }
+
+  /* ---------- 画面：わたしのレシピを書く・直す ---------- */
+  let form = null;   // 入力中の内容
+  const UNITS = ['g', 'ml', '個', '本', '枚', '大さじ', '小さじ', '適量'];
+  const blankForm = () => ({ name: '', cat: 'shokupan', yieldN: 6, yieldUnit: '個', level: 2, time: '', ferment: '', bakeTemp: '', bakeTime: '',
+    ings: [{ name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }, { name: '', amt: '', unit: 'g' }], steps: ['', ''], points: '', memo: '', photo: null, newPhoto: null });
+
+  async function renderForm(id) {
+    const { app, topBar } = U();
+    cleanup();
+    topBar(id ? 'レシピを直す' : 'わたしのレシピを書く');
+    if (!form || form.forId !== (id || null)) {
+      let f = blankForm();
+      if (id) {
+        const r = await PanDB.getMyRecipe(id);
+        if (!r) { app.innerHTML = `${topBar('わたしのレシピ')}<p class="bubble">このレシピは見つかりませんでした。</p>`; return; }
+        f = { ...f, name: r.name, cat: r.cat, yieldN: r.yield.n, yieldUnit: r.yield.unit, level: r.level || 2, time: r.time || '',
+          ferment: r.ferment || '', bakeTemp: r.bakeTemp || '', bakeTime: r.bakeTime || '', points: (r.points || []).join('\n'), memo: r.memo || '', photo: r.photo || null,
+          ings: (r.ingredients || []).filter(Array.isArray).map(([nm, a, u]) => ({ name: nm, amt: a == null ? '' : a, unit: a == null ? '適量' : (u || 'g') })),
+          steps: (r.steps || []).map((s) => s.text) };
+        if (!f.ings.length) f.ings = blankForm().ings;
+        if (!f.steps.length) f.steps = [''];
+      }
+      form = { forId: id || null, data: f, created: null };
+    }
+    await drawForm();
+  }
+
+  function readForm() {
+    const app = U().app, f = form.data;
+    const v = (n) => (app.querySelector(`[name="${n}"]`) || {}).value;
+    Object.assign(f, { name: v('name').trim(), cat: v('cat'), yieldN: Number(v('yieldN')) || 1, yieldUnit: v('yieldUnit'), time: v('time'),
+      ferment: v('ferment'), bakeTemp: v('bakeTemp'), bakeTime: v('bakeTime'), points: v('points'), memo: v('memo') });
+    f.ings = [...app.querySelectorAll('.mf-ing')].map((row) => ({ name: row.querySelector('[data-f="name"]').value, amt: row.querySelector('[data-f="amt"]').value, unit: row.querySelector('[data-f="unit"]').value }));
+    f.steps = [...app.querySelectorAll('[data-step]')].map((t) => t.value);
+  }
+
+  async function drawForm() {
+    const { app, topBar } = U();
+    const f = form.data;
+    let photoHtml = '';
+    const pid = f.newPhoto || f.photo;
+    if (pid) { const p = await PanDB.getPhoto(pid); if (p) photoHtml = `<img class="mf-photo__img" src="${blobUrl(p.thumb)}" alt="">`; }
+    app.innerHTML = `
+      ${topBar(form.forId ? 'レシピを直す' : 'わたしのレシピを書く')}
+      <form class="mf" novalidate>
+        <section class="card rec-form__sec">
+          <div class="mf-photo">${photoHtml || '<span class="mf-photo__none"><img src="img/icons/camera.png" alt="">完成写真（なくても大丈夫）</span>'}</div>
+          <div class="ph-add">
+            <label class="btn btn--sub ph-add__btn"><img src="img/icons/camera.png" alt="">カメラで撮る<input type="file" accept="image/*" capture="environment" class="visually-hidden" data-pick></label>
+            <label class="btn btn--sub ph-add__btn"><img src="img/icons/photos.png" alt="">アルバムから選ぶ<input type="file" accept="image/*" class="visually-hidden" data-pick></label>
+          </div>
+        </section>
+        <section class="card rec-form__sec">
+          <label class="field"><span class="field__label">パンの名前 <em>必須</em></span><input class="input" name="name" value="${esc(f.name)}" placeholder="例：おばあちゃんの食パン"></label>
+          <label class="field"><span class="field__label">分類</span>
+            <select class="input" name="cat">${RECIPE_CATEGORIES.map((c) => `<option value="${c.id}" ${f.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+          <div class="field"><span class="field__label">できあがりの数 <small>（分量の計算に使います）</small></span>
+            <div class="mf-yield"><input class="input" type="number" inputmode="numeric" min="1" name="yieldN" value="${esc(f.yieldN)}">
+            <select class="input" name="yieldUnit">${['個', '本', '枚', '斤', '台'].map((u) => `<option ${f.yieldUnit === u ? 'selected' : ''}>${u}</option>`).join('')}</select><span>分</span></div></div>
+          <div class="field"><span class="field__label">難易度</span>
+            <div class="chips">${[[1, 'やさしい'], [2, 'ふつう'], [3, 'じっくり']].map(([lv, t]) => `<button type="button" class="chip ${f.level === lv ? 'is-on' : ''}" data-level="${lv}">${'★'.repeat(lv)} ${t}</button>`).join('')}</div></div>
+        </section>
+        <section class="card rec-form__sec">
+          <span class="field__label">材料と分量</span>
+          <div class="mf-ings">${f.ings.map((it, i) => `
+            <div class="mf-ing">
+              <input class="input" data-f="name" value="${esc(it.name)}" placeholder="材料名" aria-label="${i + 1}つ目の材料">
+              <input class="input" data-f="amt" type="number" inputmode="decimal" step="any" value="${esc(it.amt)}" placeholder="分量" aria-label="分量">
+              <select class="input" data-f="unit" aria-label="単位">${UNITS.map((u) => `<option ${it.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select>
+              <button type="button" class="mf-del" data-del-ing="${i}" aria-label="${i + 1}つ目の材料を消す">×</button>
+            </div>`).join('')}</div>
+          <button type="button" class="btn btn--sub" id="mf-add-ing">＋ 材料を追加</button>
+        </section>
+        <section class="card rec-form__sec">
+          <span class="field__label">作り方</span>
+          <ol class="mf-steps">${f.steps.map((s, i) => `
+            <li class="mf-step"><span class="step__no">${i + 1}</span><textarea class="input" rows="2" data-step="${i}" placeholder="例：材料を混ぜて10分こねる" aria-label="手順${i + 1}">${esc(s)}</textarea>
+              <button type="button" class="mf-del" data-del-step="${i}" aria-label="手順${i + 1}を消す">×</button></li>`).join('')}</ol>
+          <button type="button" class="btn btn--sub" id="mf-add-step">＋ 手順を追加</button>
+        </section>
+        <section class="card rec-form__sec">
+          <label class="field"><span class="field__label">所要時間</span><input class="input" name="time" value="${esc(f.time)}" placeholder="例：約3時間"></label>
+          <label class="field"><span class="field__label">発酵時間 <small>（生地をふくらませる時間）</small></span><input class="input" name="ferment" value="${esc(f.ferment)}" placeholder="例：一次 60分・二次 40分"></label>
+          <div class="field-row">
+            <label class="field"><span class="field__label">焼成温度</span><input class="input" name="bakeTemp" value="${esc(f.bakeTemp)}" placeholder="例：180℃"></label>
+            <label class="field"><span class="field__label">焼成時間</span><input class="input" name="bakeTime" value="${esc(f.bakeTime)}" placeholder="例：15分"></label>
+          </div>
+          <label class="field"><span class="field__label">ポイント <small>（1行に1つ）</small></span><textarea class="input" name="points" rows="3">${esc(f.points)}</textarea></label>
+          <label class="field"><span class="field__label">メモ</span><textarea class="input" name="memo" rows="3" placeholder="例：〇〇さんに教わった">${esc(f.memo)}</textarea></label>
+        </section>
+        <button type="submit" class="btn btn--main rec-save">保存する</button>
+        <button type="button" class="btn btn--sub" id="mf-cancel">やめる</button>
+      </form>`;
+
+    const q = (s) => app.querySelector(s);
+    app.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => { readForm(); f.level = Number(b.dataset.level); drawForm(); }));
+    q('#mf-add-ing').addEventListener('click', () => { readForm(); f.ings.push({ name: '', amt: '', unit: 'g' }); drawForm(); });
+    q('#mf-add-step').addEventListener('click', () => { readForm(); f.steps.push(''); drawForm(); });
+    app.querySelectorAll('[data-del-ing]').forEach((b) => b.addEventListener('click', () => { readForm(); f.ings.splice(Number(b.dataset.delIng), 1); if (!f.ings.length) f.ings.push({ name: '', amt: '', unit: 'g' }); drawForm(); }));
+    app.querySelectorAll('[data-del-step]').forEach((b) => b.addEventListener('click', () => { readForm(); f.steps.splice(Number(b.dataset.delStep), 1); if (!f.steps.length) f.steps.push(''); drawForm(); }));
+    app.querySelectorAll('[data-pick]').forEach((inp) => inp.addEventListener('change', async () => {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      readForm();
+      try {
+        if (f.newPhoto) await PanDB.deletePhotos([f.newPhoto]);
+        f.newPhoto = await PanDB.addPhoto(file);
+      } catch (e) { U().alertBox('写真を保存できませんでした。'); }
+      drawForm();
+    }));
+    q('#mf-cancel').addEventListener('click', async () => {
+      readForm();
+      if (f.name || f.ings.some((x) => x.name) || f.steps.some(Boolean)) {
+        if (!(await PanRecords.confirmBox('入力した内容を保存せずに戻りますか？', '戻る'))) return;
+      }
+      if (f.newPhoto) await PanDB.deletePhotos([f.newPhoto]).catch(() => {});
+      const back = form.forId ? `#myrecipe-${form.forId}` : '#recipes';
+      form = null;
+      location.hash = back;
+    });
+    q('.mf').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      readForm();
+      if (!f.name) { U().alertBox('パンの名前を入れてくださいね。'); q('[name="name"]').focus(); return; }
+      const old = form.forId ? await PanDB.getMyRecipe(form.forId) : null;
+      const photo = f.newPhoto || f.photo;
+      const rec = {
+        ...(old || {}), id: form.forId || undefined, name: f.name, cat: f.cat, level: f.level,
+        yield: { n: Math.max(1, Math.round(f.yieldN)), unit: f.yieldUnit, step: 1 },
+        time: f.time.trim(), ferment: f.ferment.trim(), bakeTemp: f.bakeTemp.trim(), bakeTime: f.bakeTime.trim(),
+        ingredients: f.ings.filter((x) => x.name.trim()).map((x) => [x.name.trim(), x.unit === '適量' || x.amt === '' ? null : Number(x.amt), x.unit === '適量' ? undefined : x.unit]),
+        steps: f.steps.map((t) => t.trim()).filter(Boolean).map((t) => ({ text: t })),
+        points: f.points.split('\n').map((t) => t.trim()).filter(Boolean), memo: f.memo.trim(), photo
+      };
+      try {
+        const saved = await PanDB.saveMyRecipe(rec);
+        if (old && old.photo && old.photo !== photo) await PanDB.deletePhotos([old.photo]).catch(() => {});
+        form = null;
+        U().alertBox('レシピを保存しました！', 'happy');
+        location.hash = `#myrecipe-${saved.id}`;
+      } catch (err) { U().alertBox('保存できませんでした。もう一度ためしてください。'); }
+    });
+  }
+
+  /* ---------- 画面：世界のパン図鑑 一覧 ---------- */
+  function renderZukan() {
+    const { app, topBar, charaById, charaImg } = U();
+    cleanup();
+    const list = ZUKAN.filter((b) => state.area === 'all' || b.area === state.area);
+    app.innerHTML = `
+      ${topBar('世界のパン図鑑')}
+      <section class="greet greet--page">
+        ${charaImg(charaById('melonpan'), 'greet__chara')}
+        <div class="bubble"><p>世界には、日本ではあまり見かけないパンがたくさん！ 気になるパンをのぞいてみてね。</p></div>
+      </section>
+      <div class="chips rc-chips" role="group" aria-label="地域で探す">
+        <button type="button" class="chip ${state.area === 'all' ? 'is-on' : ''}" data-area="all">すべて</button>
+        ${ZUKAN_AREAS.map((a) => `<button type="button" class="chip ${state.area === a.id ? 'is-on' : ''}" data-area="${a.id}">${esc(a.name)}</button>`).join('')}
+      </div>
+      <div class="rc-grid">
+        ${list.map((b) => `
+          <a class="rc-card card" href="#bread-${b.id}">
+            <span class="rc-card__visual">${thumb(b.photo, 'melonpan', b.name)}</span>
+            <span class="rc-card__body"><span class="rc-card__cat"><span class="flag">${b.flag}</span> ${esc(b.country)}</span><strong>${esc(b.name)}</strong></span>
+          </a>`).join('')}
+      </div>
+      <p class="rc-note">写真はウィキメディア・コモンズで、自由に使ってよい条件の実物写真です。撮影者とライセンスは各ページに書いています。</p>`;
+    app.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => { state.area = b.dataset.area; renderZukan(); }));
+  }
+
+  /* ---------- 画面：世界のパン図鑑 詳細 ---------- */
+  function renderBread(id) {
+    const { app, topBar, charaById, charaImg, icon } = U();
+    cleanup();
+    const b = breadById(id);
+    if (!b) {
+      app.innerHTML = `${topBar('世界のパン図鑑')}<section class="coming card"><p class="bubble">このパンは見つかりませんでした。</p><a class="btn btn--main" href="#world">図鑑の一覧へ</a></section>`;
+      return;
+    }
+    const p = U().photo(b.photo);
+    const area = ZUKAN_AREAS.find((a) => a.id === b.area);
+    const rec = b.recipe && recipeById(b.recipe);
+    const sec = (title, text, cls = '') => `<section class="card rc-sec ${cls}"><h3>${title}</h3><p>${esc(text)}</p></section>`;
+    app.innerHTML = `
+      ${topBar('世界のパン図鑑')}
+      <article class="rc-detail">
+        ${p ? `<figure class="rc-hero card"><img class="rc-hero__img" src="${p.file}" alt="${esc(p.alt)}の写真"><span class="badge badge--top">写真</span><figcaption>${credit(p)}</figcaption></figure>`
+            : `<figure class="rc-hero rc-hero--ill card">${charaImg(charaById('melonpan'), 'rc-hero__chara')}<span class="badge badge--top">イラスト</span><figcaption>写真を準備中です。</figcaption></figure>`}
+        <div class="zk-country"><span class="zk-flag" role="img" aria-label="${esc(b.country)}の国旗">${b.flag}</span>
+          <span><strong>${esc(b.country)}</strong><small>${icon('globe', 'icon--sm')}${esc(area ? area.name : '')}</small></span></div>
+        <h2 class="rc-detail__title">${esc(b.name)}</h2>
+        <p class="zk-orig">${esc(b.orig)}</p>
+        <div class="chips zk-tex">${(b.texture || []).map((t) => `<span class="chip is-on">${esc(t)}</span>`).join('')}</div>
+        ${sec('どんなパン？', b.feature)}
+        ${sec('味と食感', b.taste)}
+        ${sec('おもな材料', b.ingredients)}
+        ${sec('歴史と文化', b.history)}
+        <section class="greet">${charaImg(charaById('komugi'), 'greet__chara')}<div class="bubble"><p><strong>日本では珍しいポイント</strong><br>${esc(b.rare)}</p></div></section>
+        ${b.similar ? `<section class="card rc-sec zk-vs"><h3>似ているパンとのちがい</h3>
+          <p class="zk-vs__pair"><span>${esc(b.name)}</span><b>VS</b><span>${esc(b.similar.name)}</span></p><p>${esc(b.similar.diff)}</p></section>` : ''}
+        ${rec ? `<section class="rc-related"><h3 class="section-title section-title--plain">関連するレシピ</h3>
+          <a class="rc-card rc-card--wide card" href="#recipe-${rec.id}"><span class="rc-card__visual">${thumb(rec.photo, rec.chara, rec.name)}</span>
+            <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(rec.cat).name)}</span><strong>${esc(rec.name)}</strong><span class="rc-card__meta">${U().stars(rec.level)}<span>作り方の参考になるレシピです</span></span></span></a></section>`
+          : `<p class="rc-mini">このパンの作り方は、まだアプリに入っていません。</p>`}
+        ${favButton(isFav('bread', b.id))}
+        <a class="btn btn--sub" href="#world">図鑑の一覧へ</a>
+      </article>`;
+    bindFav('bread', b.id, { title: b.name });
+  }
+
+  /* ---------- 画面：お気に入り ---------- */
+  const FAV_TYPES = { recipe: 'レシピ', bread: '世界のパン', column: '読みもの', suggest: 'パンの提案' };
+  function renderFavorites() {
+    const { app, topBar, charaById, charaImg } = U();
+    cleanup();
+    const all = loadFavs().filter((f) => FAV_TYPES[f.type]);
+    const list = all.filter((f) => state.favType === 'all' || f.type === state.favType);
+    const item = (f) => {
+      let href = '#favorites', visual = '', sub = FAV_TYPES[f.type], title = f.title;
+      if (f.type === 'recipe') { const r = recipeById(f.id); if (r) { href = `#recipe-${r.id}`; visual = thumb(r.photo, r.chara, r.name); title = r.name; sub += `・${catById(r.cat).name}`; } }
+      if (f.type === 'bread') { const b = breadById(f.id); if (b) { href = `#bread-${b.id}`; visual = thumb(b.photo, 'melonpan', b.name); title = b.name; sub += `・${b.flag} ${b.country}`; } }
+      if (f.type === 'column') { href = `#column-${f.id}`; visual = `<span class="rc-card__ill"><img src="img/icons/note.png" alt=""></span>`; if (f.sourceName) sub += `・${f.sourceName}`; }
+      return `<li class="fav-item card">
+        <a class="fav-item__link" href="${href}"><span class="fav-item__visual">${visual}</span>
+          <span class="fav-item__body"><small>${esc(sub)}</small><strong>${esc(title)}</strong></span></a>
+        <button type="button" class="fav-item__off" data-off="${esc(f.type)}|${esc(f.id)}" aria-label="「${esc(title)}」をお気に入りから外す">${U().icon('heart', 'icon--sm')}<span>外す</span></button>
+      </li>`;
+    };
+    app.innerHTML = `
+      ${topBar('お気に入り')}
+      <section class="greet greet--page">
+        ${charaImg(charaById('croissant'), 'greet__chara')}
+        <div class="bubble"><p>${all.length ? 'お気に入りに登録したものを、ここにまとめています。' : 'レシピや世界のパン、読みもののページで「お気に入りに登録」を押すと、ここに集まります。'}</p></div>
+      </section>
+      ${all.length ? `
+        <div class="chips rc-chips" role="group" aria-label="種類で絞りこむ">
+          <button type="button" class="chip ${state.favType === 'all' ? 'is-on' : ''}" data-ft="all">すべて（${all.length}）</button>
+          ${Object.entries(FAV_TYPES).filter(([t]) => all.some((f) => f.type === t)).map(([t, n]) => `<button type="button" class="chip ${state.favType === t ? 'is-on' : ''}" data-ft="${t}">${n}（${all.filter((f) => f.type === t).length}）</button>`).join('')}
+        </div>
+        <ul class="fav-list">${list.map(item).join('')}</ul>`
+        : `<div class="rc-empty card">${U().meru('tail', 'rc-empty__meru', 'wag')}<p>まだ何もありません。メルちゃんといっしょに、好きなパンを探しにいこう！</p>
+            <a class="btn btn--main" href="#recipes">レシピを見る</a><a class="btn btn--sub" href="#world">世界のパン図鑑を見る</a></div>`}`;
+    app.querySelectorAll('[data-ft]').forEach((b) => b.addEventListener('click', () => { state.favType = b.dataset.ft; renderFavorites(); }));
+    app.querySelectorAll('[data-off]').forEach((b) => b.addEventListener('click', async () => {
+      const [type, id] = b.dataset.off.split('|');
+      const f = loadFavs().find((x) => x.type === type && x.id === id);
+      if (!(await PanRecords.confirmBox(`「${f ? f.title : ''}」をお気に入りから外しますか？`, '外す'))) return;
+      saveFavs(loadFavs().filter((x) => !(x.type === type && x.id === id)));
+      if (!loadFavs().some((x) => x.type === state.favType)) state.favType = 'all';
+      renderFavorites();
+    }));
+  }
+
+  return {
+    renderList, renderDetail, renderForm, renderZukan, renderBread, renderFavorites,
+    leave() { cleanup(); }
+  };
+})();

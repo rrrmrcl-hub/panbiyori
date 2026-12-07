@@ -43,7 +43,7 @@
   let photoCredits = {};
   fetch('data/photo-credits.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
-    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column')) route(true); })
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites'].includes(pg)) route(true); })
     .catch(() => {});
 
   // 名札付きのキャラ（イラストの名札があればそれを、なければアプリで名札を描く）
@@ -202,7 +202,7 @@
           <p class="pick__level">難易度 ${stars(pick.level)}</p>
           <p>${esc(pick.text)}</p>
           <p class="pick__point"><strong>おすすめポイント</strong>${esc(pick.point)}</p>
-          <a class="btn btn--main" href="#recipes">${icon('book', 'icon--sm')}レシピを見る</a>
+          <a class="btn btn--main" href="${pick.recipe ? '#recipe-' + pick.recipe : '#recipes'}">${icon('book', 'icon--sm')}レシピを見る</a>
         </div>
       </section>
 
@@ -421,11 +421,8 @@
 
   /* ---------- 画面：まだ作っていない機能（準備中） ---------- */
   const COMING = {
-    recipes:   { chara: 'shokupan',  stage: 4, meru: ['bread', 'hop'], text: '食パン・菓子パン・ベーグルなどのレシピを、写真とイラストで見られるようにします。分量を個数に合わせて変えることもできます。' },
-    world:     { chara: 'melonpan',  stage: 4, meru: ['peek', 'peek'], text: '世界のめずらしいパンを、写真・国旗・地図といっしょに紹介します。国別・種類別に探せます。' },
     suggest:   { chara: 'komugi',    stage: 5, meru: ['basket', 'hop'], text: '季節のパンや、はじめて挑戦するパンなど、こむぎ先生が新しいパンを提案します。' },
-    calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' },
-    favorites: { chara: 'croissant', stage: 4, meru: ['tail', 'wag'], text: 'お気に入りに登録したレシピや世界のパンを、ここにまとめて表示します。' }
+    calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' }
   };
 
   function renderComing(id) {
@@ -457,15 +454,23 @@
     else if (page === 'rec') PanRecords.renderDetail(param);
     else if (page === 'collage') PanCollage.render(param);
     else if (page === 'column') renderColumn(param);
+    else if (page === 'recipes') PanRecipes.renderList();
+    else if (page === 'recipe') PanRecipes.renderDetail(param);
+    else if (page === 'myrecipe') PanRecipes.renderDetail(param, true);
+    else if (page === 'myrecipenew') PanRecipes.renderForm();
+    else if (page === 'myrecipeedit') PanRecipes.renderForm(param);
+    else if (page === 'world') PanRecipes.renderZukan();
+    else if (page === 'bread') PanRecipes.renderBread(param);
+    else if (page === 'favorites') PanRecipes.renderFavorites();
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
 
   // 記録の画面（js/records.js）からも使えるように、表示の道具を渡す
-  window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById };
+  window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById, charaImg, stars, photo: (k) => photoCredits[k] };
 
   window.addEventListener('hashchange', () => route());
   route();

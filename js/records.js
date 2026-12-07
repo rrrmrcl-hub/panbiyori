@@ -550,8 +550,14 @@ const PanRecords = (function () {
     }
   }
 
+  // レシピの画面から「このレシピで作ったパンを記録する」
+  function startFromRecipe(prefill) {
+    draft = { forId: null, data: { ...JSON.parse(JSON.stringify(EMPTY)), date: todayStr(), ...prefill }, added: [], removed: [] };
+    location.hash = '#recnew';
+  }
+
   return {
-    renderList, renderForm, renderDetail,
+    renderList, renderForm, renderDetail, startFromRecipe, confirmBox,
     leave() { cleanupUrls(); }
   };
 })();
