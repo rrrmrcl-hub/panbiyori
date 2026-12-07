@@ -399,6 +399,7 @@ const PanRecords = (function () {
       return;
     }
     const slides = await Promise.all((r.photos || []).map((pid) => photoImg(pid, 'slide__img', false)));
+    const collageThumbs = await Promise.all((r.collages || []).map((pid) => photoImg(pid, 'cl-item__img')));
     const info = [
       ['使ったレシピ', r.recipe], ['材料・分量', r.ingredients], ['発酵時間', r.ferment],
       ['焼成温度', r.temp ? r.temp + '℃' : ''], ['焼成時間', r.bakeTime ? r.bakeTime + '分' : ''], ['次回の改善点', r.improve]
@@ -419,6 +420,20 @@ const PanRecords = (function () {
         ${r.comment ? `<p class="bubble rec-detail__comment">${esc(r.comment)}</p>` : ''}
 
         ${info.length ? `<dl class="card rec-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+
+        ${(r.photos || []).length ? `
+        <section class="card cl-list" aria-labelledby="cl-h">
+          <h3 id="cl-h" class="insta__h"><img src="img/icons/photos.png" alt="">コラージュ</h3>
+          ${collageThumbs.length ? `<div class="cl-list__grid">${collageThumbs.map((t, i) => `
+            <div class="cl-item">
+              ${t}
+              <div class="cl-item__btns">
+                <button type="button" class="ph__btn" data-cl-share="${i}">送る・保存</button>
+                <button type="button" class="ph__btn ph__btn--del" data-cl-del="${i}" aria-label="${i + 1}つ目のコラージュを消す">消す</button>
+              </div>
+            </div>`).join('')}</div>` : '<p class="rec-hint">写真を組み合わせて、かわいいパン日記の画像を作れます。</p>'}
+          <a class="btn btn--sub" href="#collage-${r.id}">＋ コラージュを作る</a>
+        </section>` : ''}
 
         ${instaBlock(r)}
 
@@ -441,6 +456,16 @@ const PanRecords = (function () {
         location.hash = '#records';
       } catch (e) { U().alertBox('消せませんでした。もう一度お試しください。'); }
     });
+    app.querySelectorAll('.cl-item__img').forEach((img, i) => img.addEventListener('click', () => openLightbox(r.collages, i)));
+    app.querySelectorAll('[data-cl-share]').forEach((b) => b.addEventListener('click', () => shareFiles([r.collages[Number(b.dataset.clShare)]], document.getElementById('insta-msg'))));
+    app.querySelectorAll('[data-cl-del]').forEach((b) => b.addEventListener('click', async () => {
+      if (!(await confirmBox('このコラージュを消しますか？ 元の写真は残ります。', '消す', true))) return;
+      const pid = r.collages[Number(b.dataset.clDel)];
+      r.collages = r.collages.filter((x) => x !== pid);
+      await PanDB.saveRecord(r);
+      await PanDB.deletePhotos([pid]);
+      renderDetail(r.id);
+    }));
     bindInsta(r);
   }
 
@@ -472,6 +497,9 @@ const PanRecords = (function () {
           <textarea class="input insta__text" id="insta-text" rows="8">${esc(makeCaption(r))}</textarea></label>
         <ol class="insta__steps">
           <li><button type="button" class="btn btn--main" id="insta-copy">① 投稿文をコピー</button></li>
+          ${(r.collages || []).length ? `<li class="insta__pick" role="radiogroup" aria-label="送る画像">
+            <label><input type="radio" name="insta-what" value="photos" checked> 撮った写真</label>
+            <label><input type="radio" name="insta-what" value="collage"> 最新のコラージュ</label></li>` : ''}
           <li><button type="button" class="btn btn--insta" id="insta-share" ${(r.photos || []).length ? '' : 'disabled'}>② 写真をInstagramへ送る</button>
             ${(r.photos || []).length ? '' : '<span class="rec-hint">写真がある記録で使えます。</span>'}</li>
           <li class="insta__step3">③ 開いた共有画面で「Instagram」を選び、説明文の欄を長押しして「ペースト」すれば完成です。</li>
@@ -493,27 +521,33 @@ const PanRecords = (function () {
         msg.textContent = 'コピーできませんでした。投稿文を長押しして「すべてを選択」→「コピー」を選んでください。';
       }
     });
-    const share = document.getElementById('insta-share');
-    share.addEventListener('click', async () => {
-      try {
-        const files = [];
-        for (const [i, pid] of (r.photos || []).entries()) {
-          const p = await PanDB.getPhoto(pid);
-          if (!p) continue;
-          const ext = (p.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
-          files.push(new File([p.blob], `panbiyori-${i + 1}.${ext}`, { type: p.type }));
-        }
-        if (navigator.canShare && navigator.canShare({ files })) {
-          await navigator.share({ files });
-          msg.textContent = '共有画面から投稿できたら完成です。おつかれさまでした！';
-        } else {
-          msg.textContent = 'この端末では写真を直接送れません。写真を大きく表示して長押しし「写真に保存」してから、Instagramアプリで投稿してください。';
-        }
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;       // 共有画面を閉じただけ
-        msg.textContent = '写真を送れませんでした。写真を長押しして保存してから、Instagramアプリで投稿してください。';
-      }
+    document.getElementById('insta-share').addEventListener('click', () => {
+      const what = document.querySelector('input[name="insta-what"]:checked');
+      const ids = what && what.value === 'collage' ? [r.collages[r.collages.length - 1]] : (r.photos || []);
+      shareFiles(ids, msg);
     });
+  }
+
+  // iPhoneの共有画面を開いて画像を渡す（Instagram・写真に保存・LINEなどを選べる）
+  async function shareFiles(ids, msg) {
+    try {
+      const files = [];
+      for (const [i, pid] of ids.entries()) {
+        const p = await PanDB.getPhoto(pid);
+        if (!p) continue;
+        const ext = (p.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+        files.push(new File([p.blob], `panbiyori-${i + 1}.${ext}`, { type: p.type }));
+      }
+      if (navigator.canShare && navigator.canShare({ files })) {
+        await navigator.share({ files });
+        if (msg) msg.textContent = '共有画面から投稿・保存できたら完成です。おつかれさまでした！';
+      } else if (msg) {
+        msg.textContent = 'この端末では画像を直接送れません。画像を大きく表示して長押しし「写真に保存」してから、Instagramアプリで投稿してください。';
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;       // 共有画面を閉じただけ
+      if (msg) msg.textContent = '画像を送れませんでした。画像を長押しして保存してから、Instagramアプリで投稿してください。';
+    }
   }
 
   return {

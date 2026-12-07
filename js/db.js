@@ -105,7 +105,7 @@ const PanDB = (function () {
       const rec = await this.getRecord(id);
       await tx(['records', 'photos'], 'readwrite', (t) => {
         t.objectStore('records').delete(id);
-        (rec && rec.photos || []).forEach((p) => t.objectStore('photos').delete(p));
+        (rec && rec.photos || []).concat(rec && rec.collages || []).forEach((p) => t.objectStore('photos').delete(p));
       });
     },
 

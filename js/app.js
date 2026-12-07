@@ -429,10 +429,11 @@
     else if (page === 'recnew') PanRecords.renderForm();
     else if (page === 'recedit') PanRecords.renderForm(param);
     else if (page === 'rec') PanRecords.renderDetail(param);
+    else if (page === 'collage') PanCollage.render(param);
     else if (page === 'column') renderColumn(param);
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
