@@ -72,9 +72,11 @@ h1, h2, h3, p { margin: 0; }
 .apphead__img { width: 100%; height: auto; aspect-ratio: 2172 / 724; }
 .apphead--small { padding-bottom: 12px; }
 .apphead__bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; }
-.apphead--small .apphead__img { width: auto; height: 54px; margin: 0 auto; }
+.apphead--small .apphead__img { width: 100%; height: auto; margin: 0 auto; }   /* ホームと同じ大きさ（依頼者の希望） */
 .apphead__logo { display: block; }
-.apphead--small .apphead__bar { margin-top: 2px; }
+.apphead--small .apphead__bar { margin-top: -6px; padding-bottom: 4px; }
+.apphead--small .apphead__back, .apphead--small .apphead__title { min-height: 40px; display: flex; align-items: center; justify-content: center; }
+.apphead--small .apphead__back { justify-content: flex-start; }
 .apphead__back {
   display: flex; align-items: center; gap: 2px;
   min-height: 48px; padding: 0 6px;
