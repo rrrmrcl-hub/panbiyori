@@ -18,6 +18,7 @@
 
   // メニュー用のアイコン（線で描いたシンプルな絵）
   const ICONS = {
+    download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/>',
     book: '<path d="M4 6c3-1.5 6-1.5 8 .5 2-2 5-2 8-.5v12c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5z"/><path d="M12 6.5v12"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.5-3.6-8.5s1-5.9 3.6-8.5z"/>',
     bulb: '<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z"/>',
@@ -43,7 +44,7 @@
   let photoCredits = {};
   fetch('data/photo-credits.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : {}))
-    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest'].includes(pg)) route(true); })
+    .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column') || ['recipes', 'recipe', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup'].includes(pg)) route(true); })
     .catch(() => {});
 
   // 名札付きのキャラ（イラストの名札があればそれを、なければアプリで名札を描く）
@@ -187,6 +188,8 @@
         </div>
       </section>
 
+      <div id="bk-remind"></div>
+
       <section class="card pick" aria-labelledby="pick-title">
         <h2 id="pick-title" class="section-title">${icon('star', 'icon--sm')}今日のおすすめ</h2>
         <div class="pick__visual ${pickPhoto ? 'pick__visual--photo' : ''}">
@@ -250,12 +253,14 @@
         <a class="btn btn--sub" href="#friends">仲間たちを紹介する</a>
       </section>
 
+      <a class="foot-backup card" href="#backup">${icon('download', 'icon--sm')}<span><strong>データの控え（バックアップ）</strong><small>記録や写真を守るために、ときどき控えを取りましょう</small></span></a>
       <footer class="foot">
         <p>パン日和（ぱんびより）</p>
         <p class="foot__note">イラストはアプリのキャラクターです。実物のパンの写真には「写真」、記事とは別のイメージ写真には「イメージ写真」と表示します。</p>
       </footer>
     `;
     setupMeruLane();
+    PanCalendar.mountReminder(document.getElementById('bk-remind'));
     document.getElementById('saying-next').addEventListener('click', () => {
       sayingOffset++;
       const box = document.getElementById('saying');
@@ -421,7 +426,6 @@
 
   /* ---------- 画面：まだ作っていない機能（準備中） ---------- */
   const COMING = {
-    calendar:  { chara: 'campagne',  stage: 6, meru: ['play', 'wiggle'], text: 'パンを作った日をカレンダーでふり返れます。作った日にはパンの写真が表示されます。' }
   };
 
   function renderComing(id) {
@@ -462,9 +466,11 @@
     else if (page === 'bread') PanRecipes.renderBread(param);
     else if (page === 'favorites') PanRecipes.renderFavorites();
     else if (page === 'suggest') PanSuggest.render();
+    else if (page === 'calendar') PanCalendar.render();
+    else if (page === 'backup') PanCalendar.renderBackup();
     else if (COMING[page]) renderComing(page);
     else renderHome();
-    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
+    if (!page || page === 'home' || !['friends', 'columns', 'column', 'records', 'recnew', 'recedit', 'rec', 'collage', 'recipes', 'recipe', 'myrecipe', 'myrecipenew', 'myrecipeedit', 'world', 'bread', 'favorites', 'suggest', 'calendar', 'backup'].concat(Object.keys(COMING)).includes(page)) headTitle = null;
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }

@@ -428,8 +428,8 @@ button.btn--sub, label.btn--sub { border: 2px solid var(--wheat); }
 .rec-row__meta { font-size: 14px; color: var(--text-sub); }
 
 /* 入力画面 */
-.rec-form { display: grid; gap: 14px; margin-top: 16px; }
-.rec-form__sec { padding: 16px; display: grid; gap: 14px; }
+.rec-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+.rec-form__sec { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .rec-form__h { font-size: 18px; color: var(--brown); }
 .rec-hint { font-size: 13px; color: var(--text-sub); }
 .rec-busy { font-size: 15px; color: var(--brown); }
@@ -767,3 +767,55 @@ span.friends__tagged { height: auto; }
 .sg-arr__body small { font-size: 12px; color: #5C7A4A; font-weight: 700; }
 .sg-arr__body strong { font-size: 16px; color: var(--brown-dark); }
 .sg-arr__body span { font-size: 13px; line-height: 1.6; color: var(--text-sub); }
+
+/* =========================================================
+   第6段階：パンカレンダー・データの控え
+   ========================================================= */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-title { font-size: 22px; color: var(--brown-dark); }
+.cal-nav { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--wheat); background: #fff; font: inherit; font-size: 28px; font-weight: 700; color: var(--brown); cursor: pointer; line-height: 1; }
+.cal-sum { text-align: center; margin: 8px 0 12px; font-size: 15px; }
+.cal-sum strong { font-size: 22px; color: #E07B53; }
+.cal { padding: 10px 8px 12px; }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-week { text-align: center; font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+.cal-week .is-sun, .cal-cell.is-sun .cal-cell__no { color: #C8505A; }
+.cal-week .is-sat, .cal-cell.is-sat .cal-cell__no { color: #4A72B0; }
+.cal-cell { position: relative; aspect-ratio: 1 / 1; border: 0; border-radius: 10px; background: #FFFAF2; padding: 0; font: inherit; overflow: hidden; color: var(--text); }
+.cal-cell:disabled { opacity: 1; cursor: default; }
+.cal-cell--empty { background: transparent; }
+.cal-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cal-cell .cal-cell__icon { inset: 18%; width: 64%; height: 64%; object-fit: contain; }
+.cal-cell__no { position: absolute; left: 4px; top: 2px; font-size: 13px; font-weight: 700; }
+.cal-cell.has-rec { cursor: pointer; box-shadow: 0 0 0 2px var(--wheat); }
+.cal-cell.has-rec .cal-cell__no { background: rgba(255,255,255,.9); border-radius: 6px; padding: 0 4px; }
+.cal-cell.is-today { box-shadow: 0 0 0 2px #E07B53; }
+.cal-cell.is-sel { box-shadow: 0 0 0 3px var(--brown); }
+.cal-cell__count { position: absolute; right: 3px; bottom: 3px; background: var(--brown); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 6px; }
+.cal-day, .cal-month { display: grid; gap: 8px; margin-top: 16px; }
+.cal-rec { display: flex; align-items: center; gap: 12px; overflow: hidden; color: inherit; text-decoration: none; }
+.cal-rec__img { width: 76px; height: 76px; flex: none; background: #FBF1E1; display: grid; place-items: center; }
+.cal-rec__img img { width: 100%; height: 100%; object-fit: cover; }
+.cal-rec__img .cal-rec__icon { width: 60%; height: 60%; object-fit: contain; }
+.cal-rec__body { display: grid; gap: 2px; padding: 8px 8px 8px 0; }
+.cal-rec__body small { font-size: 12px; color: var(--text-sub); }
+.cal-rec__body strong { font-size: 16px; color: var(--brown-dark); }
+.cal-rec__body .stars { font-size: 13px; color: #E8A93B; }
+#cal-today { margin-top: 16px; }
+
+.bk-progress { font-weight: 700; color: var(--brown); text-align: center; }
+#bk-ready { display: grid; gap: 10px; }
+#bk-ready[hidden] { display: none; }
+#bk-ready .btn { margin-top: 0; }
+.rc-sec label.btn { cursor: pointer; }
+.greet__meru { width: 100px; }
+.bk-remind { display: flex; gap: 10px; align-items: flex-start; padding: 14px; margin-top: 14px; background: #FFF3E6; }
+.bk-remind__meru { width: 74px; flex: none; }
+.bk-remind p { line-height: 1.7; font-size: 15px; }
+.bk-remind__btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+.bk-remind__btns .btn { margin-top: 0; padding: 10px 14px; font-size: 15px; }
+.foot-backup { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 18px; color: inherit; text-decoration: none; }
+.foot-backup .icon { flex: none; width: 26px; height: 26px; color: var(--brown); }
+.foot-backup span { display: grid; gap: 2px; }
+.foot-backup strong { color: var(--brown-dark); }
+.foot-backup small { font-size: 12px; color: var(--text-sub); }

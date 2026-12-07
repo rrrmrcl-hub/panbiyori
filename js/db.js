@@ -138,6 +138,18 @@ const PanDB = (function () {
       catch (e) { return null; }
     },
 
+    // バックアップ用：ある保管場所の中身をぜんぶ取り出す／そのまま入れる
+    async listAll(store) {
+      return tx([store], 'readonly', (t) => req2p(t.objectStore(store).getAll())).then((l) => l || []);
+    },
+    async allKeys(store) {
+      return tx([store], 'readonly', (t) => req2p(t.objectStore(store).getAllKeys())).then((l) => new Set(l || []));
+    },
+    async putAll(store, items) {
+      if (!items.length) return;
+      return tx([store], 'readwrite', (t) => { const s = t.objectStore(store); items.forEach((x) => s.put(x)); });
+    },
+
     // 写真が消されにくくなるようブラウザにお願いする（対応している端末だけ）
     async persist() {
       try { return navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : false; }
