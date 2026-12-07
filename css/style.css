@@ -828,3 +828,16 @@ span.friends__tagged { height: auto; }
 .rc-info .lv, .sg-main__level .lv, .pick__level .lv { font-size: 14px; padding: 1px 12px; }
 .rc-time { font-size: 12px; color: var(--text-sub); }
 .rc-src .btn { margin-top: 0; } .rc-src .rc-mini { word-break: break-all; margin-top: 0; }
+
+/* みつけたレシピ（ウェブのレシピへのリンク） */
+.seg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 12px; }
+.seg--3 .seg__btn { font-size: 13px; padding-left: 2px; padding-right: 2px; }
+.lk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lk-item { padding: 14px 16px; display: grid; gap: 6px; }
+.lk-item__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lk-item__head small { margin-left: auto; font-size: 12px; color: var(--text-sub); }
+.lk-item__cat { font-size: 12px; font-weight: 700; color: #5C7A4A; background: #EEF4E7; border-radius: 999px; padding: 0 10px; }
+.lk-item__new { font-size: 11px; font-weight: 700; color: #fff; background: #E07B53; border-radius: 999px; padding: 0 8px; }
+.lk-item__title { font-size: 17px; color: var(--brown-dark); line-height: 1.5; }
+.lk-item__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lk-item__btns .btn { margin-top: 0; font-size: 14px; padding: 10px 6px; }

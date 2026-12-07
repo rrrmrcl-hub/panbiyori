@@ -15,7 +15,39 @@ const PanRecipes = (function () {
   function cleanup() { urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
 
   // 画面の状態（一覧の絞りこみ、分量の個数）
-  const state = { cat: 'all', tab: 'all', area: 'all', favType: 'all', counts: {} };
+  const state = { cat: 'all', tab: 'all', area: 'all', favType: 'all', counts: {}, linkCat: 'all' };
+
+  /* ---------- みつけたレシピ（ウェブのレシピへのリンク集。料理名・サイト名・URLだけ） ---------- */
+  let links = null;
+  async function loadLinks() {
+    if (links) return links;
+    try { const r = await fetch('data/recipe-links.json', { cache: 'no-cache' }); links = await r.json(); }
+    catch (e) { links = { items: [], categories: [] }; }
+    return links;
+  }
+  async function foundBody() {
+    const d = await loadLinks();
+    const items = (d.items || []).slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || '') || b.id.localeCompare(a.id));
+    const cats = (d.categories || []).filter((c) => items.some((x) => x.cat === c));
+    const list = items.filter((x) => state.linkCat === 'all' || x.cat === state.linkCat);
+    const isNew = (x) => x.addedAt && (Date.now() - Date.parse(x.addedAt)) < 8 * 86400000;
+    return `
+      <p class="rc-mini">こむぎ先生が、毎週ウェブで見つけたパンのレシピを紹介します。作り方は元のサイトで見てね。気に入ったら「わたしのレシピ」に書きとめておけます。</p>
+      ${cats.length ? `<div class="chips rc-chips" role="group" aria-label="分類で探す">
+        <button type="button" class="chip ${state.linkCat === 'all' ? 'is-on' : ''}" data-lcat="all">すべて</button>
+        ${cats.map((c) => `<button type="button" class="chip ${state.linkCat === c ? 'is-on' : ''}" data-lcat="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+      ${list.length ? `<ul class="lk-list">${list.map((x) => `
+        <li class="lk-item card">
+          <div class="lk-item__head"><span class="lk-item__cat">${esc(x.cat)}</span>${isNew(x) ? '<span class="lk-item__new">NEW</span>' : ''}<small>${esc(x.site)}</small></div>
+          <strong class="lk-item__title">${esc(x.title)}</strong>
+          <div class="lk-item__btns">
+            <a class="btn btn--main" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">サイトで見る ↗</a>
+            <button type="button" class="btn btn--sub" data-copy="${esc(x.id)}">わたしのレシピに書く</button>
+          </div>
+        </li>`).join('')}</ul>` : '<p class="bubble">まだ見つけたレシピはありません。</p>'}
+      ${d.updatedAt ? `<p class="rc-note">最後に集めた日：${esc(d.updatedAt)}。レシピの文章や写真は、それぞれのサイトのものです。</p>` : ''}`;
+  }
+
 
   const catById = (id) => RECIPE_CATEGORIES.find((c) => c.id === id) || { name: 'そのほか', icon: 'recipe' };
   const recipeById = (id) => RECIPES.find((r) => r.id === id);
@@ -134,8 +166,11 @@ const PanRecipes = (function () {
     cleanup();
     topBar('パンのレシピ');
     const mine = state.tab === 'mine';
+    const found = state.tab === 'found';
     let body;
-    if (mine) {
+    if (found) {
+      body = await foundBody();
+    } else if (mine) {
       let list = [];
       try { list = await PanDB.listMyRecipes(); } catch (e) { /* 保存場所が使えないときは空 */ }
       const cards = await Promise.all(list.map(async (r) => {
@@ -173,15 +208,22 @@ const PanRecipes = (function () {
       ${topBar('パンのレシピ')}
       <section class="greet greet--page">
         ${charaImg(charaById('shokupan'), 'greet__chara')}
-        <div class="bubble"><p>${mine ? 'あなたのレシピ帳です。書いたレシピも、分量を個数に合わせて計算できますよ。' : '作ってみたいパンをえらんでね。分量は、作りたい個数に合わせて変えられます。'}</p></div>
+        <div class="bubble"><p>${found ? 'ウェブで見つけた、気になるパンのレシピです。' : mine ? 'あなたのレシピ帳です。書いたレシピも、分量を個数に合わせて計算できますよ。' : '作ってみたいパンをえらんでね。分量は、作りたい個数に合わせて変えられます。'}</p></div>
       </section>
-      <div class="seg seg--2" role="tablist">
-        <button type="button" class="seg__btn ${mine ? '' : 'is-on'}" data-tab="all" role="tab" aria-selected="${!mine}">こむぎ先生のレシピ</button>
-        <button type="button" class="seg__btn ${mine ? 'is-on' : ''}" data-tab="mine" role="tab" aria-selected="${mine}">わたしのレシピ</button>
+      <div class="seg seg--3" role="tablist">
+        ${[['all', 'こむぎ先生'], ['found', 'みつけたレシピ'], ['mine', 'わたしのレシピ']].map(([id, n]) =>
+          `<button type="button" class="seg__btn ${state.tab === id ? 'is-on' : ''}" data-tab="${id}" role="tab" aria-selected="${state.tab === id}">${n}</button>`).join('')}
       </div>
       ${body}`;
     app.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderList(); }));
     app.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; renderList(); }));
+    app.querySelectorAll('[data-lcat]').forEach((b) => b.addEventListener('click', () => { state.linkCat = b.dataset.lcat; renderList(); }));
+    app.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+      const x = (links.items || []).find((i) => i.id === b.dataset.copy);
+      if (!x) return;
+      form = { forId: null, data: { ...blankForm(), name: x.title.replace(/（.*?）/g, ''), srcUrl: x.url, srcName: x.site } };
+      location.hash = '#myrecipenew';
+    }));
   }
 
   /* ---------- 画面：レシピ詳細（こむぎ先生のレシピ・わたしのレシピ共通） ---------- */

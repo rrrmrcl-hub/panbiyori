@@ -1,0 +1,103 @@
+{
+  "_説明": "「みつけたレシピ」。ウェブで見つけたパンのレシピの、料理名・サイト名・URL・分類・追加日だけを保存します（本文・写真・分量は保存しない）。週に1回、Claudeの定期タスクが5個くらいずつ足します。",
+  "categories": [
+    "本格",
+    "初心者",
+    "韓国",
+    "酵母・発酵",
+    "話題",
+    "季節・行事",
+    "世界のパン"
+  ],
+  "updatedAt": "2026-12-07",
+  "items": [
+    {
+      "id": "l001",
+      "title": "パン・ド・セーグル（辻調監修・上級者向け）",
+      "site": "パナソニック",
+      "url": "https://panasonic.jp/cooking/recipe/1500.html",
+      "cat": "本格",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l002",
+      "title": "チャバッタ",
+      "site": "パナソニック",
+      "url": "https://panasonic.jp/cooking/recipe/0247.html",
+      "cat": "本格",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l003",
+      "title": "基本の丸パン",
+      "site": "ママパン楽天市場店",
+      "url": "https://www.rakuten.ne.jp/gold/mamapan/event/beginner/",
+      "cat": "初心者",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l004",
+      "title": "レンジ発酵！シンプルちぎりパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/204408877880443284",
+      "cat": "初心者",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l005",
+      "title": "マヌルパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/394875598717059449",
+      "cat": "韓国",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l006",
+      "title": "カムジャパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/articles/2924",
+      "cat": "韓国",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l007",
+      "title": "低温長時間発酵で作るカンパーニュ",
+      "site": "東芝ライフスタイル",
+      "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/282",
+      "cat": "酵母・発酵",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l008",
+      "title": "レーズン酵母（酵母液の起こし方）",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/394875119844983969",
+      "cat": "酵母・発酵",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l009",
+      "title": "レーズン酵母のレーズンパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/395886976189858169",
+      "cat": "酵母・発酵",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l010",
+      "title": "塩パン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/articles/2920",
+      "cat": "話題",
+      "addedAt": "2026-12-07"
+    },
+    {
+      "id": "l011",
+      "title": "クロワッサンロール（ニューヨークロール）",
+      "site": "All About",
+      "url": "https://allabout.co.jp/gm/gc/500564/",
+      "cat": "話題",
+      "addedAt": "2026-12-07"
+    }
+  ]
+}
