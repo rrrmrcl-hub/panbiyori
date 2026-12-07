@@ -20,7 +20,7 @@
   RECIPES.push(
     /* ---------- 行事のパン ---------- */
     {
-      id: 'kuromame', cat: 'season', name: '黒豆の和風パン', photo: null, chara: 'campagne', season: 'お正月',
+      id: 'kuromame', cat: 'season', name: '黒豆の和風パン', photo: 'n-kuromame', chara: 'campagne', season: 'お正月',
       level: 1, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
       ferment: STD_FERMENT, bakeTemp: '190℃', bakeTime: '12〜14分',
       lead: 'おせちの黒豆を混ぜこんだ、ほんのり甘いまるパン。お正月のあとの楽しみに。',
@@ -72,7 +72,7 @@
       komugi: 'ココアはパン生地の水分を吸うので、牛乳を少し多めにしていますよ。'
     },
     {
-      id: 'sakuraanpan', cat: 'kashi', name: '桜あんパン', photo: null, chara: 'melonpan', season: 'ひな祭り・春',
+      id: 'sakuraanpan', cat: 'kashi', name: '桜あんパン', photo: 'n-sakura', chara: 'melonpan', season: 'ひな祭り・春',
       level: 1, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
       ferment: STD_FERMENT, bakeTemp: '180℃', bakeTime: '12分',
       lead: 'あんパンのまん中に、桜の花の塩漬けをひとつ。ほんのり塩けで、春の香り。',
@@ -105,7 +105,7 @@
       komugi: '家族の数だけ、こいのぼりを焼いてみてね。'
     },
     {
-      id: 'flowerjam', cat: 'kashi', name: 'お花のジャムパン', photo: null, chara: 'melonpan', season: '母の日',
+      id: 'flowerjam', cat: 'kashi', name: 'お花のジャムパン', photo: 'n-jam', chara: 'melonpan', season: '母の日',
       level: 2, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
       ferment: STD_FERMENT, bakeTemp: '180℃', bakeTime: '12分',
       lead: '花びらの形に切りこみを入れて、まん中にジャム。母の日の贈りものにぴったり。',
@@ -143,7 +143,7 @@
       komugi: 'エピはフランス語で「麦の穂」。切って広げる瞬間が楽しいパンです。'
     },
     {
-      id: 'starcheese', cat: 'sozai', name: '星のチーズパン', photo: null, chara: 'hiyoko', season: '七夕',
+      id: 'starcheese', cat: 'sozai', name: '星のチーズパン', photo: 'n-star', chara: 'hiyoko', season: '七夕',
       level: 2, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
       ferment: STD_FERMENT, bakeTemp: '190℃', bakeTime: '12分',
       lead: 'チーズを包んで、はさみで切りこみを入れると、お星さまの形に。',
@@ -193,7 +193,7 @@
       komugi: 'こねこシェフの仲間を、たくさん焼いてあげてね。'
     },
     {
-      id: 'satsumaimo', cat: 'season', name: 'さつまいもパン', photo: null, chara: 'campagne', season: '敬老の日・秋',
+      id: 'satsumaimo', cat: 'season', name: 'さつまいもパン', photo: 'n-imo', chara: 'campagne', season: '敬老の日・秋',
       level: 1, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
       ferment: STD_FERMENT, bakeTemp: '180℃', bakeTime: '13分',
       lead: 'ほくほくのさつまいもを包んだ、おいもの形のパン。黒ごまがアクセントです。',

@@ -46,7 +46,7 @@ const RECIPES = [
     komugi: '食パンは、パン作りの基本がぜんぶ入っています。くり返し焼くほど上手になりますよ。'
   },
   {
-    id: 'yamagata', cat: 'shokupan', name: '山型食パン（イギリスパン）', photo: null, chara: 'shokupan',
+    id: 'yamagata', cat: 'shokupan', name: '山型食パン（イギリスパン）', photo: 'n-yamagata', chara: 'shokupan',
     level: 2, time: '約3時間30分', yield: { n: 1, unit: '斤', step: 1, note: '1斤型（ふたなし）を使います' },
     ferment: '一次 50〜60分／二次 40〜50分（30℃くらい）', bakeTemp: '200℃', bakeTime: '25〜30分',
     lead: 'ふたをせずに焼く、山がふたつの食パン。トーストすると外はサクッ、中はふんわり。',
@@ -335,7 +335,7 @@ const RECIPES = [
     komugi: '寝ているあいだに、パン生地ががんばってくれます。朝の焼きたては、しあわせですよ。'
   },
   {
-    id: 'butterroll', cat: 'hakko', name: '中種でつくるバターロール', photo: null, chara: 'shokupan',
+    id: 'butterroll', cat: 'hakko', name: '中種でつくるバターロール', photo: 'n-butterroll', chara: 'shokupan',
     level: 2, time: '約4時間', yield: { n: 8, unit: '個', step: 1 },
     ferment: '中種 90分／フロアタイム 20分／二次 40分（30℃くらい）', bakeTemp: '190℃', bakeTime: '11〜12分',
     lead: '粉の一部を先に発酵させる「中種法」。しっとりやわらかく、日持ちもよくなります。',
@@ -362,7 +362,7 @@ const RECIPES = [
 
   /* ---------- 米粉パン ---------- */
   {
-    id: 'komekochigiri', cat: 'komeko', name: '米粉入りちぎりパン', photo: null, chara: 'hiyoko',
+    id: 'komekochigiri', cat: 'komeko', name: '米粉入りちぎりパン', photo: 'n-chigiri', chara: 'hiyoko',
     level: 1, time: '約3時間', yield: { n: 9, unit: '個', step: 1, note: '18cmの角型で焼きます' },
     ferment: '一次 50〜60分／二次 40分（30℃くらい）', bakeTemp: '180℃', bakeTime: '18〜20分',
     lead: '粉の2割を米粉にかえて、もっちり、しっとり。手でちぎって食べるのが楽しいパン。',
@@ -382,7 +382,7 @@ const RECIPES = [
     komugi: 'この配合は小麦粉も使っています。小麦を使わないパンは、作り方がまったくちがうので注意してね。'
   },
   {
-    id: 'komekogoma', cat: 'komeko', name: '米粉と黒ごまのまるパン', photo: null, chara: 'hiyoko',
+    id: 'komekogoma', cat: 'komeko', name: '米粉と黒ごまのまるパン', photo: 'n-goma', chara: 'hiyoko',
     level: 1, time: '約2時間45分', yield: { n: 6, unit: '個', step: 1 },
     ferment: '一次 50分／二次 30分（30℃くらい）', bakeTemp: '200℃', bakeTime: '13分',
     lead: '黒ごまがたっぷり。米粉のもっちり感と、ごまの香ばしさのシンプルなまるパンです。',
