@@ -125,7 +125,7 @@ h1, h2, h3, p { margin: 0; }
   display: flex; align-items: center; gap: 6px;
   font-size: 19px; font-weight: 700; color: var(--brown);
 }
-.section-title--plain { margin: 28px 4px 12px; }
+.section-title--plain { margin: 20px 4px 12px; }
 .section-title--plain::before {
   content: ''; width: 8px; height: 22px; border-radius: 4px; background: var(--wheat);
 }
@@ -314,24 +314,30 @@ h1, h2, h3, p { margin: 0; }
 .pick__visual { overflow: hidden; }
 .pick__meru { position: absolute; left: 10px; bottom: -6px; width: 92px; }
 
-.meru-lane { position: relative; height: 128px; margin: 14px 0 4px; overflow: hidden; }
+.meru-lane { position: relative; height: 132px; margin: 6px 0 0; overflow: hidden; }
+/* 区切りの線（ヘッダーと同じステッチの点線）。メルちゃんはこの線の上に座る */
+.meru-lane::after {
+  content: ''; position: absolute; left: 8px; right: 8px; bottom: 16px;
+  border-top: 2.5px dashed #C9955A; z-index: 0;
+}
 .meru-lane__runner {
-  position: absolute; right: 24px; bottom: 0;
-  width: 120px; padding: 0; border: 0; background: none; cursor: pointer;
+  position: absolute; left: 50%; bottom: 8px; margin-left: -50px; z-index: 1;
+  width: 100px; padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.meru-lane__img { width: 120px; }
+.meru-lane__img { width: 100px; }
 .meru-lane__say {
-  position: absolute; left: 4px; top: 24px; max-width: calc(100% - 170px);
-  background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 6px 12px;
-  font-size: 14px; color: var(--brown-dark);
+  position: absolute; left: 50%; bottom: 30px; margin-left: 56px; z-index: 2;
+  width: calc(50% - 64px);
+  background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 6px 10px;
+  font-size: 13px; line-height: 1.5; color: var(--brown-dark);
   opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
 }
 .meru-lane__say.is-show { opacity: 1; transform: none; }
 .meru-lane__runner.is-run { animation: meru-run-in 1.8s cubic-bezier(.2, .7, .3, 1) both; }
 .meru-lane__runner.is-run img { animation: meru-trot .28s ease-in-out infinite alternate; }
 .meru-lane__runner.is-hop { animation: meru-hop .6s ease-out; }
-.meru-lane__runner.is-wag img { animation: meru-wag 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.meru-lane__runner.is-sit img { animation: meru-wag 2.4s ease-in-out infinite; transform-origin: 50% 95%; }
 
 .meru--hop { animation: meru-hop .7s ease-out 2; }
 .meru--peek { animation: meru-peek 1.4s ease-out both, meru-wag 3s ease-in-out 1.4s infinite; transform-origin: 50% 100%; }

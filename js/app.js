@@ -291,7 +291,7 @@
     if (!btn) return;
     const img = btn.querySelector('img');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sit = () => { img.src = 'img/meru/meru_tail.png'; img.alt = 'メルちゃん（しっぽを振る）'; btn.className = 'meru-lane__runner is-wag'; };
+    const sit = () => { img.src = 'img/meru/meru_sit.png'; img.alt = 'メルちゃん（にっこりおすわり）'; btn.className = 'meru-lane__runner is-sit'; };
     if (reduce) sit(); else btn.addEventListener('animationend', (e) => { if (e.animationName === 'meru-run-in') sit(); }, { once: false });
     let n = 0;
     btn.addEventListener('click', () => {
