@@ -428,5 +428,65 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Bread22.JPG",
     "source": "ウィキメディア・コモンズ"
+  },
+  "n-choco": {
+    "file": "img/photos/n-choco.jpg",
+    "alt": "ココアのパン",
+    "title": "Chocolate dirty pastry buns.jpg",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Chocolate_dirty_pastry_buns.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "n-face": {
+    "file": "img/photos/n-face.jpg",
+    "alt": "ねこの顔の形のパン",
+    "title": "Cat buns Hotel Nikko breakfast buffet Kaohsiung May 2026.jpg",
+    "author": "Heidi Meudt",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cat_buns_Hotel_Nikko_breakfast_buffet_Kaohsiung_May_2026.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "n-wreath": {
+    "file": "img/photos/n-wreath.png",
+    "alt": "編んだ生地のリースのパン",
+    "title": "Eierring.png",
+    "author": "Giacomo1970 at German Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Eierring.png",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "n-cinnamon": {
+    "file": "img/photos/n-cinnamon.jpg",
+    "alt": "シナモンロール",
+    "title": "Homemade Cinnamon rolls 06.jpg",
+    "author": "Pannet",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Homemade_Cinnamon_rolls_06.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "n-roll": {
+    "file": "img/photos/n-roll.jpg",
+    "alt": "型に並べて焼いた丸パン",
+    "title": "Dinner rolls 2 - Massachusetts.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Dinner_rolls_2_-_Massachusetts.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "n-chikuwa": {
+    "file": "img/photos/n-chikuwa.jpg",
+    "alt": "ちくわパン",
+    "title": "ちくわパン（どんぐり製）.JPG",
+    "author": "Gpx-evo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%81%A1%E3%81%8F%E3%82%8F%E3%83%91%E3%83%B3%EF%BC%88%E3%81%A9%E3%82%93%E3%81%90%E3%82%8A%E8%A3%BD%EF%BC%89.JPG",
+    "source": "ウィキメディア・コモンズ"
   }
 }
