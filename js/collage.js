@@ -137,7 +137,7 @@ const PanCollage = (function () {
       else { ctx.fillStyle = '#EFE3CF'; ctx.fillRect(x, y, w, h); }
       ctx.restore();
       if (!bmp && !forExport) {
-        ctx.fillStyle = '#A0866F'; ctx.font = '700 34px "M PLUS Rounded 1c", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#A0866F'; ctx.font = '500 34px "Kiwi Maru", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('写真をえらんでね', x + w / 2, y + h / 2);
       }
       if (st.frame === 'stitch') {
@@ -164,18 +164,18 @@ const PanCollage = (function () {
       ctx.textBaseline = 'top';
       if (st.text.showName || st.text.showDate) {
         if (st.text.showName) {
-          ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = '700 58px "M PLUS Rounded 1c", sans-serif';
+          ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = '500 58px "Kiwi Maru", sans-serif';
           const nm = wrapLines(ctx, st.text.name, W - PAD * 2 - 60 - (st.text.showDate ? 300 : 0), 1)[0] || '';
           ctx.fillText(nm, PAD + 34, ty);
         }
         if (st.text.showDate) {
-          ctx.fillStyle = dark ? '#E9C98B' : '#A0703F'; ctx.textAlign = 'right'; ctx.font = '700 36px "M PLUS Rounded 1c", sans-serif';
+          ctx.fillStyle = dark ? '#E9C98B' : '#A0703F'; ctx.textAlign = 'right'; ctx.font = '500 36px "Kiwi Maru", sans-serif';
           ctx.fillText(st.text.date, W - PAD - 34, ty + 16);
         }
         ty += 76;
       }
       if (st.text.showComment && st.text.comment.trim()) {
-        ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = '500 38px "M PLUS Rounded 1c", sans-serif';
+        ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = '400 38px "Kiwi Maru", sans-serif';
         wrapLines(ctx, st.text.comment.trim(), W - PAD * 2 - 68, 2).forEach((l, i) => ctx.fillText(l, PAD + 34, ty + i * 50));
       }
       ctx.textBaseline = 'alphabetic';
@@ -225,7 +225,7 @@ const PanCollage = (function () {
         <a class="btn btn--main" href="#rec-${esc(recId)}">記録にもどる</a>`;
       return;
     }
-    try { await document.fonts.load('700 58px "M PLUS Rounded 1c"'); await document.fonts.load('500 38px "M PLUS Rounded 1c"'); } catch (e) { /* 読み込めなくても続ける */ }
+    try { await document.fonts.load('500 58px "Kiwi Maru"'); await document.fonts.load('400 38px "Kiwi Maru"'); } catch (e) { /* 読み込めなくても続ける */ }
 
     const bitmaps = [], thumbs = [];
     for (const pid of rec.photos) {
