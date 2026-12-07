@@ -15,7 +15,7 @@
   --line: #F0E2CC;
   --radius: 22px;
   --shadow: 0 4px 14px rgba(139, 90, 43, .10);
-  --font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
 }
 
 * { box-sizing: border-box; }
