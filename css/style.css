@@ -16,7 +16,7 @@
   --radius: 22px;
   --shadow: 0 4px 14px rgba(139, 90, 43, .10);
   --font-round: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;   /* メニューは丸文字（依頼者の希望） */
-  --font: 'BIZ UDPGothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font: 'Noto Sans JP', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
 }
 
 * { box-sizing: border-box; }
