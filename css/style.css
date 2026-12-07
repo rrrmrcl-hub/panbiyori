@@ -54,19 +54,19 @@ h1, h2, h3, p { margin: 0; }
 .apphead {
   position: sticky; top: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
-  padding: env(safe-area-inset-top) 6px 10px;
-  background: #FFF8EC;
+  padding: env(safe-area-inset-top) 6px 12px;
+  background: #F8E9CF;            /* 下の画面より少し濃い小麦色にして、ふちが見えるように */
 }
 /* ヘッダーの下ふち：スカラップ（波形のレース）＋ステッチの線で、下の画面となじませる */
 .apphead::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px;
-  background: radial-gradient(circle at 11px 0, #FFF8EC 10.5px, transparent 11px) 0 0 / 22px 12px repeat-x;
-  filter: drop-shadow(0 3px 2px rgba(139, 90, 43, .13));
+  content: ''; position: absolute; left: 0; right: 0; bottom: -13px; height: 14px;
+  background: radial-gradient(circle at 12px 0, #F8E9CF 11.5px, transparent 12px) 0 0 / 24px 14px repeat-x;
+  filter: drop-shadow(0 3px 3px rgba(139, 90, 43, .22));
   pointer-events: none;
 }
 .apphead::before {
-  content: ''; position: absolute; left: 14px; right: 14px; bottom: 3px;
-  border-top: 2px dashed #E9C98B;
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px;
+  border-top: 2.5px dashed #C9955A;
   pointer-events: none;
 }
 .apphead__img { width: 100%; height: auto; aspect-ratio: 2172 / 724; }
