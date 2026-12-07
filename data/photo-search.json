@@ -1,19 +1,19 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。",
   "searches": [
-    { "key": "n-sakura",   "q": "sakura anpan" },
-    { "key": "n-epi",      "q": "pain d'épi" },
-    { "key": "n-cinnamon", "q": "cinnamon rolls" },
-    { "key": "n-corn",     "q": "corn mayonnaise bread Japanese" },
-    { "key": "n-chikuwa",  "q": "chikuwa bread" },
-    { "key": "n-wreath",   "q": "bread wreath" },
-    { "key": "n-imo",      "q": "sweet potato bread" },
-    { "key": "n-roll",     "q": "dinner rolls baked" },
-    { "key": "n-jam",      "q": "jam bun bread" },
-    { "key": "n-face",     "q": "animal shaped bread buns" },
-    { "key": "n-star",     "q": "star shaped bread" },
-    { "key": "n-choco",    "q": "chocolate bread bun" },
-    { "key": "n-cocoa",    "q": "cocoa bread rolls" },
-    { "key": "n-kuromame", "q": "black soybean bread" }
+    { "key": "x-epi",       "q": "épi bread" },
+    { "key": "x-epi2",      "q": "pain épi baguette" },
+    { "key": "x-yamagata",  "q": "English bread loaf" },
+    { "key": "x-yamagata2", "q": "Japanese white bread loaf unsliced" },
+    { "key": "x-roll",      "q": "Japanese bakery butter roll" },
+    { "key": "x-roll2",     "q": "soft dinner rolls spiral" },
+    { "key": "x-komeko",    "q": "rice flour bread Japan" },
+    { "key": "x-sakura",    "q": "cherry blossom anpan" },
+    { "key": "x-corn",      "q": "corn bread bun mayonnaise" },
+    { "key": "x-imo",       "q": "sweet potato bun Japanese bakery" },
+    { "key": "x-sesame",    "q": "black sesame bun" },
+    { "key": "x-chigiri",   "q": "milk bread pull apart square pan" },
+    { "key": "x-usagi",     "q": "rabbit shaped bread bun" },
+    { "key": "x-dog",       "q": "dog shaped bread bun" }
   ]
 }
