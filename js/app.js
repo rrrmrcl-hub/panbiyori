@@ -261,7 +261,7 @@
       </section>
 
       <section class="friends" aria-labelledby="friends-title">
-        <h2 id="friends-title" class="section-title section-title--plain menu-head">アプリの仲間たち${meru('peekside', 'menu-head__meru', 'peek')}</h2>
+        <h2 id="friends-title" class="section-title section-title--plain">アプリの仲間たち</h2>
         <div class="friends__row">
           ${CHARACTERS.map((c) => `
             <a class="friends__item" href="#friends-${c.id}" aria-label="${esc(c.name)}">
@@ -329,6 +329,8 @@
       say.textContent = MERU_SAYS[n % MERU_SAYS.length];
       say.classList.add('is-show');
       n++;
+      // 文字が2行に折れるときは足あとをしまって1行に収める
+      requestAnimationFrame(() => { if (h.offsetHeight > 60) h.classList.add('head-deco--tight'); });
     });
   }
 
@@ -495,6 +497,32 @@
     renderHead();
     if (keepScroll !== true && (page !== 'friends' || !param)) window.scrollTo(0, 0);
   }
+
+  // 見出しの飾り（足あと＋ポーズのちがうメルちゃん。依頼者の決定：案1）
+  // 画面に見出しが出たら、上から順にポーズを変えて付ける（あとから出る見出しにも付ける）
+  const PAW = '<svg class="menu-head2__paw" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="13" rx="5" ry="4"/><circle cx="4" cy="7" r="2.2"/><circle cx="8" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="16" cy="7" r="2.2"/></svg>';
+  const HEAD_POSES = ['play', 'wink', 'happy', 'tail', 'sit', 'bread', 'lie', 'run'];
+  function decorateHeads() {
+    const heads = app.querySelectorAll('.section-title:not(.menu-head2):not([data-deco]), .today-box__title:not([data-deco])');
+    if (!heads.length) return;
+    // 画面ごとに始まりのポーズをずらす（どの画面も同じ順にならないように）
+    const page = (location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]) || 'home';
+    let n = app.querySelectorAll('[data-deco]').length + [...page].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    heads.forEach((h) => {
+      h.setAttribute('data-deco', '');
+      h.classList.add('head-deco');
+      const paws = document.createElement('span');
+      paws.className = 'menu-head2__paws';
+      paws.innerHTML = PAW + PAW;
+      const small = h.querySelector(':scope > small');
+      h.insertBefore(paws, small || null);
+      h.insertAdjacentHTML('beforeend', meru(HEAD_POSES[n % HEAD_POSES.length], 'head-deco__meru'));
+      n++;
+      // 文字が2行に折れるときは足あとをしまって1行に収める
+      requestAnimationFrame(() => { if (h.offsetHeight > 60) h.classList.add('head-deco--tight'); });
+    });
+  }
+  new MutationObserver(decorateHeads).observe(app, { childList: true, subtree: true });
 
   // 記録の画面（js/records.js）からも使えるように、表示の道具を渡す
   window.PanUI = { app, esc, icon, meru, topBar, alertBox, charaById, charaImg, stars, photo: (k) => photoCredits[k], columns: () => shownColumns(), fmtDate };

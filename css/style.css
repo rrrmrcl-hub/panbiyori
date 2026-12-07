@@ -1010,3 +1010,14 @@ span.friends__tagged { height: auto; }
 .menu-head2__paw { width: 14px; height: 14px; fill: #D9B98A; }
 .menu-head2__paws .menu-head2__paw:nth-child(2) { transform: translateY(-4px) rotate(10deg); }
 .menu-head2__meru { margin-left: auto; height: 46px; width: auto; margin-right: 34px; margin-bottom: -4px; }
+
+/* 見出しの飾り（足あと＋メルちゃん、すべての見出し：js/app.js decorateHeads） */
+.head-deco { flex-wrap: nowrap; }
+.head-deco .menu-head2__paws { flex-shrink: 0; gap: 3px; margin-left: 2px; }
+.head-deco .menu-head2__paw { width: 12px; height: 12px; }
+.head-deco__meru { flex-shrink: 0; margin-left: auto; height: 40px; width: 54px; object-fit: contain; object-position: right bottom; margin-top: -8px; margin-bottom: -6px; }
+.today-box__title small { flex-shrink: 0; white-space: nowrap; }
+.today-box:has(.head-deco__meru) { position: relative; margin-top: 30px; }
+.today-box__title .head-deco__meru { position: absolute; top: -32px; right: 18px; margin: 0; height: 40px; width: 54px; object-position: center bottom; }
+.today-box__title.head-deco { white-space: nowrap; }
+.head-deco--tight .menu-head2__paws { display: none; }
