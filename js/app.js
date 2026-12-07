@@ -53,9 +53,9 @@
     : `<span class="chara-tagged ${cls}">${charaImg(c, 'chara-tagged__img')}<span class="nametag" style="--tag:${c.tagColor || '#FBEFC9'}">${esc(c.name)}</span></span>`;
 
   // 難易度を★で表示
-  const stars = (n) =>
-    `<span class="stars" aria-label="難易度 ${n} / 3">${[1, 2, 3].map((i) =>
-      `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</span>`;
+  // 難易度（★だと評価に見えるので、ことばのラベルで表示：依頼者の希望）
+  const LEVELS = { 1: 'やさしい', 2: 'ふつう', 3: 'じっくり' };
+  const stars = (n) => `<span class="lv lv--${n}" aria-label="難易度 ${LEVELS[n] || ''}">${LEVELS[n] || ''}</span>`;
 
   // 時間帯に合わせたあいさつ
   function greeting() {

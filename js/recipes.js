@@ -164,7 +164,7 @@ const PanRecipes = (function () {
               <span class="rc-card__visual">${thumb(r.photo, r.chara, r.name)}</span>
               <span class="rc-card__body"><span class="rc-card__cat">${esc(catById(r.cat).name)}</span>
                 <strong>${esc(r.name)}</strong>
-                <span class="rc-card__meta">${U().stars(r.level)}<span>${esc(r.time.replace(/（.*）/, ''))}</span></span></span>
+                <span class="rc-card__meta">${U().stars(r.level)}<span class="rc-time">⏱ ${esc(r.time.replace(/（.*）/, ''))}</span></span></span>
             </a>`).join('')}
         </div>
         <p class="rc-note">写真はパンのイメージです（このアプリのレシピで焼いたものではありません）。写真がないものはイラストで表示しています。</p>`;
@@ -376,7 +376,7 @@ const PanRecipes = (function () {
             <div class="mf-yield"><input class="input" type="number" inputmode="numeric" min="1" name="yieldN" value="${esc(f.yieldN)}">
             <select class="input" name="yieldUnit">${['個', '本', '枚', '斤', '台'].map((u) => `<option ${f.yieldUnit === u ? 'selected' : ''}>${u}</option>`).join('')}</select><span>分</span></div></div>
           <div class="field"><span class="field__label">難易度</span>
-            <div class="chips">${[[1, 'やさしい'], [2, 'ふつう'], [3, 'じっくり']].map(([lv, t]) => `<button type="button" class="chip ${f.level === lv ? 'is-on' : ''}" data-level="${lv}">${'★'.repeat(lv)} ${t}</button>`).join('')}</div></div>
+            <div class="chips">${[[1, 'やさしい'], [2, 'ふつう'], [3, 'じっくり']].map(([lv, t]) => `<button type="button" class="chip ${f.level === lv ? 'is-on' : ''}" data-level="${lv}">${t}</button>`).join('')}</div></div>
         </section>
         <section class="card rec-form__sec">
           <span class="field__label">材料と分量</span>

@@ -819,3 +819,11 @@ span.friends__tagged { height: auto; }
 .foot-backup span { display: grid; gap: 2px; }
 .foot-backup strong { color: var(--brown-dark); }
 .foot-backup small { font-size: 12px; color: var(--text-sub); }
+
+/* 難易度のラベル（★をやめて、ことばで表示） */
+.lv { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.6; padding: 0 9px; border-radius: 999px; white-space: nowrap; }
+.lv--1 { background: #E6F0DC; color: #4F7A3A; }
+.lv--2 { background: #FBEFC9; color: #8A6512; }
+.lv--3 { background: #FADBD3; color: #A2472F; }
+.rc-info .lv, .sg-main__level .lv, .pick__level .lv { font-size: 14px; padding: 1px 12px; }
+.rc-time { font-size: 12px; color: var(--text-sub); }
