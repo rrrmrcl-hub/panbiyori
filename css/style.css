@@ -54,12 +54,23 @@ h1, h2, h3, p { margin: 0; }
 .apphead {
   position: sticky; top: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
-  padding: env(safe-area-inset-top) 6px 2px;
-  background: rgba(255, 248, 236, .96);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: env(safe-area-inset-top) 6px 10px;
+  background: #FFF8EC;
+}
+/* ヘッダーの下ふち：スカラップ（波形のレース）＋ステッチの線で、下の画面となじませる */
+.apphead::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px;
+  background: radial-gradient(circle at 11px 0, #FFF8EC 10.5px, transparent 11px) 0 0 / 22px 12px repeat-x;
+  filter: drop-shadow(0 3px 2px rgba(139, 90, 43, .13));
+  pointer-events: none;
+}
+.apphead::before {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 3px;
+  border-top: 2px dashed #E9C98B;
+  pointer-events: none;
 }
 .apphead__img { width: 100%; height: auto; aspect-ratio: 2172 / 724; }
-.apphead--small { padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.apphead--small { padding-bottom: 12px; }
 .apphead__bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; }
 .apphead--small .apphead__img { width: auto; height: 54px; margin: 0 auto; }
 .apphead__back {
@@ -537,3 +548,22 @@ textarea.input { line-height: 1.6; resize: vertical; }
 .cl-list .btn { margin: 0; }
 .insta__pick { display: flex; gap: 16px; font-weight: 700; font-size: 15px; }
 .insta__pick input { width: 22px; height: 22px; vertical-align: middle; accent-color: #8B5A2B; }
+
+/* ---------- 名札（案A：いただいたイラストの名札） ---------- */
+.chara--tag { height: auto; }
+.chara-tagged { display: inline-flex; flex-direction: column; align-items: center; }
+.chara-tagged__img { width: 78%; height: auto; }
+.nametag {
+  margin-top: -10px; position: relative;
+  background: var(--tag); color: #5A3A1E;
+  font-weight: 700; font-size: 13px; line-height: 1.5; white-space: nowrap;
+  padding: 2px 14px 3px;
+  border-radius: 10px 14px 9px 13px / 12px 9px 13px 10px;   /* 筆で塗ったような、少しゆがんだ形 */
+  transform: rotate(-2deg);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .85);
+}
+.friends__item { flex: 0 0 120px; }
+.friends__tagged { width: 112px; height: 112px; object-fit: contain; }
+span.friends__tagged { height: auto; }
+.friend__img.chara--tag, span.friend__img { width: 110px; height: auto; }
+.greet__chara.chara--tag { width: 128px; }

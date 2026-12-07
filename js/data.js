@@ -4,28 +4,30 @@
    ========================================================= */
 
 /* キャラクター
+   tagImg   : 名札付きのイラスト（いただいたキャラ紹介の画像から原寸で切り抜き）
+   tagColor : 名札付きのイラストがないキャラの名札の色（アプリで同じ雰囲気に描く）
    img   : 画像ファイル（いただいたイラストから切り抜いたもの）
    round : 丸い枠で表示するキャラ（背景付きの絵から切り抜いたため） */
 const CHARACTERS = [
-  { id: 'komugi',    name: 'こむぎ先生',       role: 'パン作りの先生',               img: 'img/chara/komugi.png',
+  { id: 'komugi',    name: 'こむぎ先生',       role: 'パン作りの先生',               img: 'img/chara/komugi.png', tagImg: 'img/chara-tag/komugi.png',
     talk: 'いっしょに楽しくパンを作りましょうね。わからないことは、いつでも聞いてくださいね。', main: true },
-  { id: 'shokupan',  name: 'しょくぱんくん',   role: '基本のパンとコツを教えてくれる', img: 'img/chara/shokupan.png',
+  { id: 'shokupan',  name: 'しょくぱんくん',   role: '基本のパンとコツを教えてくれる', img: 'img/chara/shokupan.png', tagImg: 'img/chara-tag/shokupan.png',
     talk: '基本のこね方や発酵のコツなら、ぼくにまかせて！' },
-  { id: 'croissant', name: 'クロワッサンさん', role: 'アレンジやおしゃれなパンが得意', img: 'img/chara/croissant.png',
+  { id: 'croissant', name: 'クロワッサンさん', role: 'アレンジやおしゃれなパンが得意', img: 'img/chara/croissant.png', tagImg: 'img/chara-tag/croissant.png',
     talk: 'いつものパンも、ひと工夫でぐっとおしゃれになるのよ。' },
-  { id: 'melonpan',  name: 'メロンパンちゃん', role: '季節のパンや世界のパンを紹介',   img: 'img/chara/melonpan.png',
+  { id: 'melonpan',  name: 'メロンパンちゃん', role: '季節のパンや世界のパンを紹介',   img: 'img/chara/melonpan.png', tagImg: 'img/chara-tag/melonpan.png',
     talk: '季節のパンや、世界のめずらしいパンを紹介するね♪' },
-  { id: 'bagel',     name: 'ベーグルくん',     role: 'ベーグル作りを応援（仮）',       img: 'img/chara/bagel.png',
+  { id: 'bagel',     name: 'ベーグルくん',     role: 'ベーグル作りを応援（仮）',       img: 'img/chara/bagel.png', tagImg: 'img/chara-tag/bagel.png',
     talk: 'もちもちのベーグル、いっしょに作ってみよう！' },
-  { id: 'france',    name: 'フランスぱんさん', role: 'ハード系パンを紹介（仮）',       img: 'img/chara/france.png',
+  { id: 'france',    name: 'フランスぱんさん', role: 'ハード系パンを紹介（仮）',       img: 'img/chara/france.png', tagImg: 'img/chara-tag/france.png',
     talk: 'パリッと香ばしいハード系パンの世界へようこそ。' },
-  { id: 'campagne',  name: 'カンパーニュさん', role: 'パンの歴史や文化にくわしい（仮）', img: 'img/chara/campagne.png',
+  { id: 'campagne',  name: 'カンパーニュさん', role: 'パンの歴史や文化にくわしい（仮）', img: 'img/chara/campagne.png', tagImg: 'img/chara-tag/campagne.png',
     talk: 'パンの歴史や文化のお話なら、本を読んで調べておきましたよ。' },
-  { id: 'koneko',    name: 'こねこシェフ',     role: '一緒にパン作りを楽しむ仲間',     img: 'img/chara/koneko.png', round: true,
+  { id: 'koneko',    name: 'こねこシェフ',     role: '一緒にパン作りを楽しむ仲間',     img: 'img/chara/koneko.png', round: true, tagColor: '#E3E6F5',
     talk: 'めん棒を持って準備ばんたん！いっしょに楽しもうにゃ。' },
-  { id: 'meru',      name: 'メルちゃん',       role: '遊び好きでいたずら好きな犬', img: 'img/meru/meru_normal.png',
+  { id: 'meru',      name: 'メルちゃん',       role: '遊び好きでいたずら好きな犬', img: 'img/meru/meru_normal.png', tagColor: '#FCE1C2',
     talk: 'パンのいいにおいがするワン！ いっしょに遊ぼう！' },
-  { id: 'hiyoko',    name: 'ひよこさん',       role: 'みんなの応援係',           img: 'img/chara/hiyoko.png', round: true,
+  { id: 'hiyoko',    name: 'ひよこさん',       role: 'みんなの応援係',           img: 'img/chara/hiyoko.png', round: true, tagColor: '#FBEFC9',
     talk: 'がんばるみんなを応援してるよ！' }
 ];
 

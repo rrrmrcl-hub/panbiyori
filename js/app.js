@@ -46,6 +46,11 @@
     .then((d) => { photoCredits = d || {}; const pg = location.hash.replace(/^#\/?/, '').split(/[-/]/)[0]; if (!pg || pg === 'home' || pg.startsWith('column')) route(true); })
     .catch(() => {});
 
+  // 名札付きのキャラ（イラストの名札があればそれを、なければアプリで名札を描く）
+  const charaTagged = (c, cls = '') => c.tagImg
+    ? `<img class="chara chara--tag ${cls}" src="${c.tagImg}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
+    : `<span class="chara-tagged ${cls}">${charaImg(c, 'chara-tagged__img')}<span class="nametag" style="--tag:${c.tagColor || '#FBEFC9'}">${esc(c.name)}</span></span>`;
+
   // 難易度を★で表示
   const stars = (n) =>
     `<span class="stars" aria-label="難易度 ${n} / 3">${[1, 2, 3].map((i) =>
@@ -158,7 +163,7 @@
 
     app.innerHTML = `
       <section class="greet" aria-label="こむぎ先生のあいさつ">
-        ${charaImg(komugi, 'greet__chara')}
+        ${charaTagged(komugi, 'greet__chara')}
         <div class="bubble">
           <p class="bubble__date">${todayLabel()}</p>
           <p class="bubble__hello">${g.hello}</p>
@@ -222,9 +227,8 @@
         <h2 id="friends-title" class="section-title section-title--plain menu-head">アプリの仲間たち${meru('peekside', 'menu-head__meru', 'peek')}</h2>
         <div class="friends__row">
           ${CHARACTERS.map((c) => `
-            <a class="friends__item" href="#friends-${c.id}">
-              ${charaImg(c, 'friends__img')}
-              <span>${esc(c.name)}</span>
+            <a class="friends__item" href="#friends-${c.id}" aria-label="${esc(c.name)}">
+              ${charaTagged(c, 'friends__tagged')}
             </a>`).join('')}
         </div>
         <a class="btn btn--sub" href="#friends">仲間たちを紹介する</a>
@@ -289,7 +293,7 @@
       <ul class="friend-list">
         ${CHARACTERS.map((c) => `
           <li id="f-${c.id}" class="card friend ${c.id === focusId ? 'is-focus' : ''}">
-            ${charaImg(c, 'friend__img')}
+            ${charaTagged(c, 'friend__img')}
             <div>
               <h2 class="friend__name">${esc(c.name)}${c.main ? '<span class="tag">メイン</span>' : ''}</h2>
               <p class="friend__role">${esc(c.role)}</p>
