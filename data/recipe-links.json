@@ -123,6 +123,22 @@
       "url": "https://delishkitchen.tv/recipes/292385813583364506",
       "cat": "ダイエット",
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "l015",
+      "title": "いちごのクリスマスリースパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/215748584518190239",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "l016",
+      "title": "クイック・シュトーレン",
+      "site": "パナソニック",
+      "url": "https://panasonic.jp/cooking/recipe/0501.html",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-08"
     }
   ]
 }
