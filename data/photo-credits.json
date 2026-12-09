@@ -648,5 +648,35 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Gaufre_de_Li%C3%A8ge.001_-_Brussel.jpg",
     "source": "ウィキメディア・コモンズ"
+  },
+  "z-pierogi": {
+    "file": "img/photos/z-pierogi.jpg",
+    "alt": "お皿に盛ったピエロギ（ピエロギ・ルスキエ）",
+    "title": "Pierogi ruskie, Nowe Warpno.jpg",
+    "author": "MOs810",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pierogi_ruskie,_Nowe_Warpno.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-mandazi": {
+    "file": "img/photos/z-mandazi.jpg",
+    "alt": "うつわに入った三角形のマンダジ",
+    "title": "Bowl of mandazi.jpg",
+    "author": "The original uploader was ChildofMidnight at English Wikipedia.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_mandazi.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-tortilla": {
+    "file": "img/photos/z-tortilla.jpg",
+    "alt": "重ねた小麦粉のトルティーヤ",
+    "title": "Tortillas de harina sonorenses.jpg",
+    "author": "Sonora1999",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tortillas_de_harina_sonorenses.jpg",
+    "source": "ウィキメディア・コモンズ"
   }
 }
