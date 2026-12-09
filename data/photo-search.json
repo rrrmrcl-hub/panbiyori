@@ -1,53 +1,41 @@
 {
-  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-08 図鑑を広げる）",
+  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-09 図鑑の毎週の追加）",
   "searches": [
     {
-      "key": "z-naan",
-      "q": "naan tandoor"
+      "key": "z-pierogi",
+      "q": "incategory:Pierogi"
     },
     {
-      "key": "z-naan2",
-      "q": "incategory:Naan"
+      "key": "z-pierogi2",
+      "q": "pierogi ruskie"
     },
     {
-      "key": "z-jiaozi",
-      "q": "incategory:Jiaozi boiled"
+      "key": "z-pierogi3",
+      "q": "pierogi boiled plate"
     },
     {
-      "key": "z-jiaozi2",
-      "q": "shuijiao boiled dumplings"
+      "key": "z-mandazi",
+      "q": "incategory:Mandazi"
     },
     {
-      "key": "z-baozi",
-      "q": "incategory:Baozi"
+      "key": "z-mandazi2",
+      "q": "mandazi"
     },
     {
-      "key": "z-baozi2",
-      "q": "baozi steamer"
+      "key": "z-mandazi3",
+      "q": "maandazi"
     },
     {
-      "key": "z-manju",
-      "q": "incategory:Manjū"
+      "key": "z-tortilla",
+      "q": "incategory:Flour_tortillas"
     },
     {
-      "key": "z-manju2",
-      "q": "酒饅頭"
+      "key": "z-tortilla2",
+      "q": "flour tortillas tortilla de harina"
     },
     {
-      "key": "z-pirozhki",
-      "q": "incategory:Pirozhki"
-    },
-    {
-      "key": "z-pirozhki2",
-      "q": "pirozhki fried"
-    },
-    {
-      "key": "z-waffle",
-      "q": "incategory:Liège_waffles"
-    },
-    {
-      "key": "z-waffle2",
-      "q": "Belgian waffle Brussels"
+      "key": "z-tortilla3",
+      "q": "tortillas de harina sonora"
     }
   ]
 }
