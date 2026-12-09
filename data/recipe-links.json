@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "items": [
     {
       "id": "l001",
@@ -139,6 +139,22 @@
       "url": "https://panasonic.jp/cooking/recipe/0501.html",
       "cat": "季節・行事",
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "l017",
+      "title": "大豆粉パン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/391103336524284972",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "l018",
+      "title": "オートミール食パン",
+      "site": "東芝ライフスタイル",
+      "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/852",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-09"
     }
   ]
 }
