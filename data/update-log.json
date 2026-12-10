@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-08T22:02:39.017Z",
-  "lastSuccess": "2026-12-08T22:02:39.017Z",
+  "lastRun": "2026-12-10T22:24:21.874Z",
+  "lastSuccess": "2026-12-10T22:24:21.874Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -76,7 +76,7 @@
       "feed": "https://www.da-chiara-pan.com/feed",
       "found": 30,
       "matched": 15,
-      "added": 1,
+      "added": 0,
       "error": ""
     },
     {
@@ -86,12 +86,19 @@
       "status": "ok",
       "feed": "https://everydaybread.jp/feed/",
       "found": 10,
-      "matched": 7,
-      "added": 6,
+      "matched": 8,
+      "added": 1,
       "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-10T22:24:21.874Z",
+      "result": "すべて成功",
+      "added": 1,
+      "ok": 8,
+      "total": 8
+    },
     {
       "at": "2026-12-08T22:02:39.017Z",
       "result": "すべて成功",
