@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "items": [
     {
       "id": "l001",
@@ -155,6 +155,14 @@
       "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/852",
       "cat": "ダイエット",
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "l019",
+      "title": "パネトーネ",
+      "site": "東芝ライフスタイル",
+      "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/822",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-12"
     }
   ]
 }
