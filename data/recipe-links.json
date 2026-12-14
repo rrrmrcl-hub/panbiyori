@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "items": [
     {
       "id": "l001",
@@ -163,6 +163,22 @@
       "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/822",
       "cat": "季節・行事",
       "addedAt": "2026-12-12"
+    },
+    {
+      "id": "l020",
+      "title": "混ぜて焼くだけ サイリウムパン",
+      "site": "クラシル",
+      "url": "https://www.kurashiru.com/recipes/ebdb9a50-6492-4ff0-afc8-98578b1287f9",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "l021",
+      "title": "サイリウム入り蒸しパン（レンジ）",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/313559614060757433",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-14"
     }
   ]
 }
