@@ -179,6 +179,22 @@
       "url": "https://delishkitchen.tv/recipes/313559614060757433",
       "cat": "ダイエット",
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "l022",
+      "title": "ごろごろさつまいもパン",
+      "site": "クラシル",
+      "url": "https://www.kurashiru.com/recipes/106b3065-5b41-42be-9951-1744e745f6aa",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "l023",
+      "title": "さつまいもたっぷり蒸しパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/211669134956561628",
+      "cat": "初心者",
+      "addedAt": "2026-12-14"
     }
   ]
 }
