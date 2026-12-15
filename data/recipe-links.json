@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "items": [
     {
       "id": "l001",
@@ -195,6 +195,14 @@
       "url": "https://delishkitchen.tv/recipes/211669134956561628",
       "cat": "初心者",
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "l024",
+      "title": "雪景色のクグロフ",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/218522789928240166",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-15"
     }
   ]
 }
