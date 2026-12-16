@@ -340,6 +340,21 @@
       "key": "z-tortilla",
       "title": "File:Tortillas de harina sonorenses.jpg",
       "alt": "重ねた小麦粉のトルティーヤ"
+    },
+    {
+      "key": "z-manakish",
+      "title": "File:Zaatar Mankousheh.jpg",
+      "alt": "ザアタルをぬって焼いたマナキーシュ"
+    },
+    {
+      "key": "z-empanada",
+      "title": "File:Empanadas de carne al horno, doradas y recién salidas.jpg",
+      "alt": "お皿にならべた焼きたてのエンパナーダ"
+    },
+    {
+      "key": "z-stroopwafel",
+      "title": "File:Stroopwafels 01.jpg",
+      "alt": "お皿に重ねたストロープワッフル"
     }
   ]
 }
