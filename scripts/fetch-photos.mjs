@@ -11,12 +11,26 @@ const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').repl
 const { photos } = JSON.parse(await readFile('data/photos.json', 'utf8'));
 await mkdir('img/photos', { recursive: true });
 const credits = {};
+// コモンズが混みあって「少し待って」の画面（HTML）を返したときは、待ってから最大5回やり直します
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function getJson(url) {
+  for (let i = 1; ; i++) {
+    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    const text = await res.text();
+    try { return JSON.parse(text); } catch (e) {
+      if (i >= 5) throw new Error(`コモンズから読めませんでした（${res.status}）`);
+      console.log(`… 混みあっているので ${i * 10} 秒待ちます（${res.status}）`);
+      await wait(i * 10000);
+    }
+  }
+}
 
 for (const p of photos) {
   const api = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
     action: 'query', format: 'json', titles: p.title, prop: 'imageinfo', iiprop: 'url|extmetadata|mime', iiurlwidth: '1280'
   });
-  const data = await (await fetch(api, { headers: { 'User-Agent': UA } })).json();
+  const data = await getJson(api);
+  await wait(300);
   const page = Object.values(data.query.pages)[0];
   const ii = page.imageinfo?.[0];
   if (!ii) { console.log(`× ${p.key}: 見つかりません ${p.title}`); continue; }
