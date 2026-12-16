@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "items": [
     {
       "id": "l001",
@@ -203,6 +203,22 @@
       "url": "https://delishkitchen.tv/recipes/218522789928240166",
       "cat": "季節・行事",
       "addedAt": "2026-12-15"
+    },
+    {
+      "id": "l025",
+      "title": "フライパンで焼く 豆腐米粉パン",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/152002",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "l026",
+      "title": "焼きオートミールドーナツ",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/434657796043047402",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-16"
     }
   ]
 }
