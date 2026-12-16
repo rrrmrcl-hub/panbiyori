@@ -678,5 +678,35 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Tortillas_de_harina_sonorenses.jpg",
     "source": "ウィキメディア・コモンズ"
+  },
+  "z-manakish": {
+    "file": "img/photos/z-manakish.jpg",
+    "alt": "ザアタルをぬって焼いたマナキーシュ",
+    "title": "Zaatar Mankousheh.jpg",
+    "author": "Elie.ghob",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zaatar_Mankousheh.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-empanada": {
+    "file": "img/photos/z-empanada.jpg",
+    "alt": "お皿にならべた焼きたてのエンパナーダ",
+    "title": "Empanadas de carne al horno, doradas y recién salidas.jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Empanadas_de_carne_al_horno,_doradas_y_reci%C3%A9n_salidas.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-stroopwafel": {
+    "file": "img/photos/z-stroopwafel.jpg",
+    "alt": "お皿に重ねたストロープワッフル",
+    "title": "Stroopwafels 01.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg",
+    "source": "ウィキメディア・コモンズ"
   }
 }
