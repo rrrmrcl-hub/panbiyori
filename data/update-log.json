@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-14T22:14:37.182Z",
-  "lastSuccess": "2026-12-14T22:14:37.182Z",
+  "lastRun": "2026-12-16T21:45:36.944Z",
+  "lastSuccess": "2026-12-16T21:45:36.944Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -87,11 +87,18 @@
       "feed": "https://everydaybread.jp/feed/",
       "found": 10,
       "matched": 4,
-      "added": 1,
+      "added": 0,
       "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-16T21:45:36.944Z",
+      "result": "一部失敗",
+      "added": 0,
+      "ok": 6,
+      "total": 8
+    },
     {
       "at": "2026-12-14T22:14:37.182Z",
       "result": "一部失敗",
