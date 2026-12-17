@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "id": "l001",
@@ -219,6 +219,22 @@
       "url": "https://delishkitchen.tv/recipes/434657796043047402",
       "cat": "ダイエット",
       "addedAt": "2026-12-16"
+    },
+    {
+      "id": "l027",
+      "title": "抹茶のクリスマスツリーちぎりパン",
+      "site": "クラシル",
+      "url": "https://www.kurashiru.com/recipes/5cdf81bc-fb15-442f-9320-2b854fa57d3e",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "l028",
+      "title": "ドライフルーツのベラベッカ",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/226341146731741453",
+      "cat": "世界のパン",
+      "addedAt": "2026-12-17"
     }
   ]
 }
