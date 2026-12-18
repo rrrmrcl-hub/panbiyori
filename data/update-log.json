@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-16T21:45:36.944Z",
-  "lastSuccess": "2026-12-16T21:45:36.944Z",
+  "lastRun": "2026-12-18T21:41:43.967Z",
+  "lastSuccess": "2026-12-18T21:41:43.967Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -39,23 +39,23 @@
       "id": "onekitchen",
       "name": "One Kitchen（おねのパン焼きブログ）",
       "approved": true,
-      "status": "error",
+      "status": "ok",
       "feed": "https://onekitchen-blog.com/feed/",
-      "found": 0,
-      "matched": 0,
+      "found": 10,
+      "matched": 10,
       "added": 0,
-      "error": "fetch failed"
+      "error": ""
     },
     {
       "id": "kokeshiro",
       "name": "こけしろブログ",
       "approved": true,
-      "status": "error",
+      "status": "ok",
       "feed": "https://kokeshiroblog.com/feed/",
-      "found": 0,
-      "matched": 0,
+      "found": 227,
+      "matched": 15,
       "added": 0,
-      "error": "fetch failed"
+      "error": ""
     },
     {
       "id": "hotate",
@@ -76,7 +76,7 @@
       "feed": "https://www.da-chiara-pan.com/feed",
       "found": 30,
       "matched": 15,
-      "added": 0,
+      "added": 1,
       "error": ""
     },
     {
@@ -92,6 +92,13 @@
     }
   ],
   "history": [
+    {
+      "at": "2026-12-18T21:41:43.967Z",
+      "result": "すべて成功",
+      "added": 1,
+      "ok": 8,
+      "total": 8
+    },
     {
       "at": "2026-12-16T21:45:36.944Z",
       "result": "一部失敗",
@@ -184,5 +191,5 @@
       "total": 4
     }
   ],
-  "result": "一部失敗"
+  "result": "すべて成功"
 }
