@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "items": [
     {
       "id": "l001",
@@ -235,6 +235,14 @@
       "url": "https://delishkitchen.tv/recipes/226341146731741453",
       "cat": "世界のパン",
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "l029",
+      "title": "おからパウダーのチョコチップスコーン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/152519604206305574",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-18"
     }
   ]
 }
