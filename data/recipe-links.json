@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "items": [
     {
       "id": "l001",
@@ -243,6 +243,14 @@
       "url": "https://delishkitchen.tv/recipes/152519604206305574",
       "cat": "ダイエット",
       "addedAt": "2026-12-18"
+    },
+    {
+      "id": "l030",
+      "title": "クリスマスのホワイトフルーツサンド",
+      "site": "All About",
+      "url": "https://allabout.co.jp/gm/gc/450210/",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-19"
     }
   ]
 }
