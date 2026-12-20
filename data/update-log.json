@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-18T21:41:43.967Z",
-  "lastSuccess": "2026-12-18T21:41:43.967Z",
+  "lastRun": "2026-12-20T21:52:50.237Z",
+  "lastSuccess": "2026-12-20T21:52:50.237Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -65,7 +65,7 @@
       "feed": "https://hotate678.com/feed/",
       "found": 10,
       "matched": 10,
-      "added": 0,
+      "added": 1,
       "error": ""
     },
     {
@@ -76,7 +76,7 @@
       "feed": "https://www.da-chiara-pan.com/feed",
       "found": 30,
       "matched": 15,
-      "added": 1,
+      "added": 0,
       "error": ""
     },
     {
@@ -87,11 +87,18 @@
       "feed": "https://everydaybread.jp/feed/",
       "found": 10,
       "matched": 4,
-      "added": 0,
+      "added": 4,
       "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-20T21:52:50.237Z",
+      "result": "すべて成功",
+      "added": 5,
+      "ok": 8,
+      "total": 8
+    },
     {
       "at": "2026-12-18T21:41:43.967Z",
       "result": "すべて成功",
