@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "items": [
     {
       "id": "l001",
@@ -251,6 +251,22 @@
       "url": "https://allabout.co.jp/gm/gc/450210/",
       "cat": "季節・行事",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "l031",
+      "title": "クリスマスチキンパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/222264279569531192",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-20"
+    },
+    {
+      "id": "l032",
+      "title": "一晩かけて作るオーバーナイトパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/183991815106462054",
+      "cat": "酵母・発酵",
+      "addedAt": "2026-12-20"
     }
   ]
 }
