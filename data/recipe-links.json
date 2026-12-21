@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "items": [
     {
       "id": "l001",
@@ -267,6 +267,22 @@
       "url": "https://delishkitchen.tv/recipes/183991815106462054",
       "cat": "酵母・発酵",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "l033",
+      "title": "オートミールのコーンツナピザ",
+      "site": "キッコーマン ホームクッキング",
+      "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00053065/",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "l034",
+      "title": "生おからたっぷりパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/203238924477268372",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-21"
     }
   ]
 }
