@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "items": [
     {
       "id": "l001",
@@ -283,6 +283,22 @@
       "url": "https://delishkitchen.tv/recipes/203238924477268372",
       "cat": "ダイエット",
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "l035",
+      "title": "かぼちゃちぎりパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/355612242332353630",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "l036",
+      "title": "ゆずあんぱん",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/169901770040934803",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-22"
     }
   ]
 }
