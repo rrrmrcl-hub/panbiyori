@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "items": [
     {
       "id": "l001",
@@ -299,6 +299,22 @@
       "url": "https://delishkitchen.tv/recipes/169901770040934803",
       "cat": "季節・行事",
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "l037",
+      "title": "おからスノーボール",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/85125",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "l038",
+      "title": "豆腐と米粉のトースト",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/171622",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-23"
     }
   ]
 }
