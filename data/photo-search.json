@@ -1,14 +1,14 @@
 {
-  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-16 図鑑の毎週の追加）",
+  "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-23 図鑑の毎週の追加）",
   "searches": [
-    {"key": "z-manakish", "q": "incategory:Manakish"},
-    {"key": "z-manakish2", "q": "manakish zaatar"},
-    {"key": "z-manakish3", "q": "manaeesh"},
-    {"key": "z-empanada", "q": "incategory:Empanadas_of_Argentina"},
-    {"key": "z-empanada2", "q": "empanadas argentinas"},
-    {"key": "z-empanada3", "q": "empanadas salteñas"},
-    {"key": "z-stroopwafel", "q": "incategory:Stroopwafels"},
-    {"key": "z-stroopwafel2", "q": "stroopwafel"},
-    {"key": "z-stroopwafel3", "q": "stroopwafels Gouda"}
+    {"key": "z-gozleme", "q": "incategory:Gözleme"},
+    {"key": "z-gozleme2", "q": "gözleme"},
+    {"key": "z-gozleme3", "q": "gozleme turkish flatbread"},
+    {"key": "z-puffpuff", "q": "incategory:Puff-puff"},
+    {"key": "z-puffpuff2", "q": "puff puff nigerian"},
+    {"key": "z-puffpuff3", "q": "bofrot"},
+    {"key": "z-pandesal", "q": "incategory:Pandesal"},
+    {"key": "z-pandesal2", "q": "pandesal"},
+    {"key": "z-pandesal3", "q": "pan de sal philippines bread"}
   ]
 }
