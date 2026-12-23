@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-20T21:52:50.237Z",
-  "lastSuccess": "2026-12-20T21:52:50.237Z",
+  "lastRun": "2026-12-23T01:20:25.716Z",
+  "lastSuccess": "2026-12-23T01:20:25.716Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -65,7 +65,7 @@
       "feed": "https://hotate678.com/feed/",
       "found": 10,
       "matched": 10,
-      "added": 1,
+      "added": 0,
       "error": ""
     },
     {
@@ -87,11 +87,18 @@
       "feed": "https://everydaybread.jp/feed/",
       "found": 10,
       "matched": 4,
-      "added": 4,
+      "added": 0,
       "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-23T01:20:25.716Z",
+      "result": "すべて成功",
+      "added": 0,
+      "ok": 8,
+      "total": 8
+    },
     {
       "at": "2026-12-20T21:52:50.237Z",
       "result": "すべて成功",
