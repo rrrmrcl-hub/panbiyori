@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "items": [
     {
       "id": "l001",
@@ -315,6 +315,22 @@
       "url": "https://macaro-ni.jp/171622",
       "cat": "ダイエット",
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "l039",
+      "title": "黒豆塩パン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/250119792294363482",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "l040",
+      "title": "ブリオッシュ",
+      "site": "東芝ライフスタイル",
+      "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/820",
+      "cat": "本格",
+      "addedAt": "2026-12-24"
     }
   ]
 }
