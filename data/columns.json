@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:20:25.716Z",
+  "updatedAt": "2026-12-25T01:17:13.588Z",
   "items": [
     {
       "id": "c19o1lpt",
@@ -1184,7 +1184,7 @@
       "source": "fukutomo",
       "sourceName": "ふくともパンブログ",
       "date": "2021-05-30T09:12:47.000Z",
-      "minutes": null,
+      "minutes": 1,
       "category": "other",
       "approved": true,
       "firstSeen": "2026-12-06T21:45:47.068Z"
