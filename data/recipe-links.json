@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "items": [
     {
       "id": "l001",
@@ -331,6 +331,14 @@
       "url": "https://www.toshiba-lifestyle.com/jp/microwaves/recipes/detail/820",
       "cat": "本格",
       "addedAt": "2026-12-24"
+    },
+    {
+      "id": "l041",
+      "title": "オートミール入りおから蒸しパン",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/108787",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-25"
     }
   ]
 }
