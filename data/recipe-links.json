@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "items": [
     {
       "id": "l001",
@@ -339,6 +339,14 @@
       "url": "https://macaro-ni.jp/108787",
       "cat": "ダイエット",
       "addedAt": "2026-12-25"
+    },
+    {
+      "id": "l042",
+      "title": "お祝いの紅白メロンパン",
+      "site": "cotta",
+      "url": "https://www.cotta.jp/special/article/?p=4203",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-26"
     }
   ]
 }
