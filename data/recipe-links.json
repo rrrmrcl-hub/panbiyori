@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "items": [
     {
       "id": "l001",
@@ -347,6 +347,14 @@
       "url": "https://www.cotta.jp/special/article/?p=4203",
       "cat": "季節・行事",
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "l043",
+      "title": "ウールロールパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/355299832048387218",
+      "cat": "話題",
+      "addedAt": "2026-12-27"
     }
   ]
 }
