@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-25T01:17:13.588Z",
-  "lastSuccess": "2026-12-25T01:17:13.588Z",
+  "lastRun": "2026-12-27T00:40:45.824Z",
+  "lastSuccess": "2026-12-27T00:40:45.824Z",
   "sources": [
     {
       "id": "nissyoku",
@@ -8,8 +8,8 @@
       "approved": true,
       "status": "ok",
       "feed": "https://news.nissyoku.co.jp/archives/news-keyword/bread-special/feed",
-      "found": 10,
-      "matched": 10,
+      "found": 9,
+      "matched": 9,
       "added": 0,
       "error": ""
     },
@@ -86,12 +86,19 @@
       "status": "ok",
       "feed": "https://everydaybread.jp/feed/",
       "found": 10,
-      "matched": 4,
+      "matched": 2,
       "added": 0,
       "error": ""
     }
   ],
   "history": [
+    {
+      "at": "2026-12-27T00:40:45.824Z",
+      "result": "すべて成功",
+      "added": 0,
+      "ok": 8,
+      "total": 8
+    },
     {
       "at": "2026-12-25T01:17:13.588Z",
       "result": "すべて成功",
