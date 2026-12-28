@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "id": "l001",
@@ -355,6 +355,22 @@
       "url": "https://delishkitchen.tv/recipes/355299832048387218",
       "cat": "話題",
       "addedAt": "2026-12-27"
+    },
+    {
+      "id": "l044",
+      "title": "大豆粉入り 糖質オフレーズンパン",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/158699",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "l045",
+      "title": "オートミールのバナナ蒸しパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/373981866950132807",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-28"
     }
   ]
 }
