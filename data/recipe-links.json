@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "items": [
     {
       "id": "l001",
@@ -371,6 +371,22 @@
       "url": "https://delishkitchen.tv/recipes/373981866950132807",
       "cat": "ダイエット",
       "addedAt": "2026-12-28"
+    },
+    {
+      "id": "l046",
+      "title": "パイシートで作るガレット・デ・ロワ",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/232989693963141599",
+      "cat": "世界のパン",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "l047",
+      "title": "ちぎりメロンパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/232429434102088804",
+      "cat": "初心者",
+      "addedAt": "2026-12-29"
     }
   ]
 }
