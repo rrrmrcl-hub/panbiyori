@@ -1,6 +1,66 @@
 {
-  "updatedAt": "2026-12-27T00:40:45.824Z",
+  "updatedAt": "2026-12-29T03:41:03.385Z",
   "items": [
+    {
+      "id": "cwy80mq",
+      "title": "パン特集2026",
+      "url": "https://news.nissyoku.co.jp/special/1345515",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-12-27T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": true,
+      "firstSeen": "2026-12-29T03:41:03.385Z"
+    },
+    {
+      "id": "c5alf19",
+      "title": "パン特集：敷島製パン 国産小麦比率20％達成 前倒しクリア",
+      "url": "https://news.nissyoku.co.jp/news/goto20261215113147798",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-12-27T15:00:00.000Z",
+      "minutes": null,
+      "category": "material",
+      "approved": true,
+      "firstSeen": "2026-12-29T03:41:03.385Z"
+    },
+    {
+      "id": "clvlelh",
+      "title": "パン特集：フジパン ブランド専任制で開発強化",
+      "url": "https://news.nissyoku.co.jp/news/goto20261215114550207",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-12-27T15:00:00.000Z",
+      "minutes": null,
+      "category": "material",
+      "approved": true,
+      "firstSeen": "2026-12-29T03:41:03.385Z"
+    },
+    {
+      "id": "c1ghwz68",
+      "title": "パン特集：山崎製パン 売上げ・利益とも過去最高",
+      "url": "https://news.nissyoku.co.jp/news/aoyagi20261220020011988",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-12-27T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": true,
+      "firstSeen": "2026-12-29T03:41:03.385Z"
+    },
+    {
+      "id": "cf42w5c",
+      "title": "◆パン特集：26年販売額は前年並み 底堅い食パン需要",
+      "url": "https://news.nissyoku.co.jp/news/aoyagi20261220022930261",
+      "source": "nissyoku",
+      "sourceName": "日本食糧新聞（パン特集）",
+      "date": "2026-12-27T15:00:00.000Z",
+      "minutes": null,
+      "category": "other",
+      "approved": true,
+      "firstSeen": "2026-12-29T03:41:03.385Z"
+    },
     {
       "id": "c19o1lpt",
       "title": "比較と検証の先にあった、クロワッサンの確かな変化",
