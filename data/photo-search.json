@@ -1,14 +1,21 @@
 {
   "_説明": "ウィキメディア・コモンズで写真の候補を探すための検索語。候補は _review/photos/ に保存され、確認してから使います。（2026-12-30 図鑑の毎週の追加）",
   "searches": [
-    {"key": "z-brioche", "q": "incategory:Brioche"},
-    {"key": "z-brioche2", "q": "brioche à tête"},
-    {"key": "z-brioche3", "q": "brioche bread loaf"},
-    {"key": "z-beignet", "q": "incategory:Beignets"},
-    {"key": "z-beignet2", "q": "beignets New Orleans powdered sugar"},
-    {"key": "z-beignet3", "q": "Cafe du Monde beignets"},
-    {"key": "z-xiaolongbao", "q": "incategory:Xiaolongbao"},
-    {"key": "z-xiaolongbao2", "q": "xiaolongbao"},
-    {"key": "z-xiaolongbao3", "q": "小籠包"}
+    {
+      "key": "z-brioche",
+      "q": "incategory:Brioches"
+    },
+    {
+      "key": "z-brioche2",
+      "q": "brioche tete"
+    },
+    {
+      "key": "z-brioche3",
+      "q": "brioche parisienne"
+    },
+    {
+      "key": "z-brioche4",
+      "q": "incategory:\"Brioche à tête\""
+    }
   ]
 }
