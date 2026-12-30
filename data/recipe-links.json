@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "items": [
     {
       "id": "l001",
@@ -387,6 +387,22 @@
       "url": "https://delishkitchen.tv/recipes/232429434102088804",
       "cat": "初心者",
       "addedAt": "2026-12-29"
+    },
+    {
+      "id": "l048",
+      "title": "低糖質 ブランのプチパン",
+      "site": "クラシル",
+      "url": "https://www.kurashiru.com/recipes/52a1452c-19d8-4a06-b72f-5b5bb4c81ee4",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "id": "l049",
+      "title": "フライパンで作る 低糖質よもぎ蒸しパン",
+      "site": "クラシル",
+      "url": "https://www.kurashiru.com/recipes/36c00cdc-d88c-4c7c-b3c3-5f9dee82c6fa",
+      "cat": "ダイエット",
+      "addedAt": "2026-12-30"
     }
   ]
 }
