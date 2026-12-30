@@ -738,5 +738,35 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pinoy_Pandesal.jpg",
     "source": "ウィキメディア・コモンズ"
+  },
+  "z-brioche": {
+    "file": "img/photos/z-brioche.jpg",
+    "alt": "チョコチップを入れて型で焼いたブリオッシュ",
+    "title": "Brioche aux pépites de chocolat.jpg",
+    "author": "Jebulon",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Brioche_aux_p%C3%A9pites_de_chocolat.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-beignet": {
+    "file": "img/photos/z-beignet.jpg",
+    "alt": "粉砂糖をたっぷりかけた四角いベニエ",
+    "title": "Cafe du Monde, French Market, New Orleans 22 November 2025 - Beignets.jpg",
+    "author": "Jeremy Thompson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cafe_du_Monde,_French_Market,_New_Orleans_22_November_2025_-_Beignets.jpg",
+    "source": "ウィキメディア・コモンズ"
+  },
+  "z-xiaolongbao": {
+    "file": "img/photos/z-xiaolongbao.jpg",
+    "alt": "せいろにならんだショーロンポー",
+    "title": "Xiao Long Bao by Junhao!.jpg",
+    "author": "Junhao!",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Xiao_Long_Bao_by_Junhao!.jpg",
+    "source": "ウィキメディア・コモンズ"
   }
 }
