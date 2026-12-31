@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "items": [
     {
       "id": "l001",
@@ -403,6 +403,22 @@
       "url": "https://www.kurashiru.com/recipes/36c00cdc-d88c-4c7c-b3c3-5f9dee82c6fa",
       "cat": "ダイエット",
       "addedAt": "2026-12-30"
+    },
+    {
+      "id": "l050",
+      "title": "ひつじさんのもこもこマフィン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/239507512875811154",
+      "cat": "季節・行事",
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "l051",
+      "title": "ハムとチーズのねじりパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/238231766425403777",
+      "cat": "初心者",
+      "addedAt": "2026-12-31"
     }
   ]
 }
