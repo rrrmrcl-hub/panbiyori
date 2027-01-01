@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "items": [
     {
       "id": "l001",
@@ -419,6 +419,14 @@
       "url": "https://delishkitchen.tv/recipes/238231766425403777",
       "cat": "初心者",
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "l052",
+      "title": "おからパウダーで作る おからパン",
+      "site": "macaroni",
+      "url": "https://macaro-ni.jp/46537",
+      "cat": "ダイエット",
+      "addedAt": "2027-01-01"
     }
   ]
 }
