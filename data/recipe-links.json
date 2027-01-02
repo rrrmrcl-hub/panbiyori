@@ -10,7 +10,7 @@
     "世界のパン",
     "ダイエット"
   ],
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "items": [
     {
       "id": "l001",
@@ -427,6 +427,14 @@
       "url": "https://macaro-ni.jp/46537",
       "cat": "ダイエット",
       "addedAt": "2027-01-01"
+    },
+    {
+      "id": "l053",
+      "title": "もちふわ きなこパン",
+      "site": "デリッシュキッチン",
+      "url": "https://delishkitchen.tv/recipes/516148214571729319",
+      "cat": "初心者",
+      "addedAt": "2027-01-02"
     }
   ]
 }
